@@ -35,3 +35,17 @@
 
 ## Principio de seguridad
 No subir secretos, tokens, claves, credenciales, datos personales ni información sensible. Antes de incorporar un proyecto: revisar licencia, actividad, dependencias, permisos, riesgos de cadena de suministro, requisitos de hardware y coste operativo.
+
+## Corte del radar — 2026-12-02
+
+Actualización documental en la rama `research/catalogo-open-source`:
+
+- [00 — Criterios y método](00-criterios-y-metodo.md): estados separados de catálogo, esquema de metadatos geoespaciales y referencias oficiales NIST/ITIL.
+- [04 — Ciberseguridad defensiva](04-ciberseguridad-defensiva.md): Pipelock preseleccionado, con fallos de CI pendientes de análisis.
+- [05 — Satélites y geoespacial](05-satelites-y-geoespacial.md): STAC de Copernicus, dataset SAR Level-0 sin FDBAQ, s1isp, SNAP, MintPy y estudio InSAR colombiano.
+- [07 — Automatización y agentes](07-automatizacion-y-agentes.md): descarte temporal documentado de SwarmClaw.
+- [08 — Audio, vídeo y YouTube](08-audio-video-youtube.md): Concat preseleccionado para edición local y MCP.
+- [09 — ERP, web e ITSM](09-erp-web-itsm.md): referencias Odoo y transición oficial ITIL Version 5.
+- [10 — Auditoría de activos propios](10-auditoria-activos-propios.md): inventario de los 18 repositorios visibles, ramas de Cybertron, ARTEX y Rerun.
+
+No se subieron imágenes, escenas raster, archivos geoespaciales voluminosos ni binarios. Los recursos externos permanecen como referencias; los estados `preseleccionado`, `validado` y `aprobado` no equivalen a despliegue ni certificación.
