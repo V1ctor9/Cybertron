@@ -76,7 +76,7 @@ No diseñar vigilancia individual ni identificación biométrica. El alcance es 
 
 ### Procesadores InSAR
 
-- **SNAP:** upstream canónico https://github.com/senbox-org/snap-engine. El proyecto homónimo en GitLab figura como mirror; conservar GitHub como upstream y GitLab como espejo secundario. Licencia GPL-3.0-only. Último commit GitHub observado 01-12-2026; el mirror GitLab muestra tag de engine 14.0.2 (05-10-2026), mientras la descarga de escritorio consultada anuncia SNAP 14.0.0 (18-08-2026): reconciliar versión del engine y del instalador antes de fijar un entorno. Requiere recursos locales considerables para stacks SLC; no se ejecutó.
+- **SNAP:** upstream canónico https://github.com/senbox-org/snap-engine. El proyecto homónimo en GitLab figura como mirror; conservar GitHub como upstream y GitLab como espejo secundario. Licencia GPL-3.0-only. Último commit GitHub observado 01-12-2026; el instalador oficial publicó SNAP 14.0.0 el 18-08-2026; el Update Center publicó paquetes 14.0.2 el 06-10-2026 y el anuncio de STEP confirma la actualización 14.0.2 el 08-10-2026. Son la versión base y una actualización posterior, no una discrepancia de producto. Fijar instalador y módulos con el mismo nivel de actualización. Requiere recursos locales considerables para stacks SLC; no se ejecutó.
 - **MintPy:** https://github.com/insarlab/MintPy. Licencia GPL-3.0-or-later; release v1.6.4 del 25-07-2026; último commit consultado 07-11-2026, firmado. Herramienta de series temporales InSAR/SBAS; no sustituye la preparación SLC ni el generador de interferogramas. Python y dependencias científicas; no se verificó lock completo, SBOM ni auditoría OSV/CVE. No se ejecutó.
 - Ambos quedan **preseleccionados**, no validados ni aprobados.
 
@@ -84,9 +84,13 @@ No diseñar vigilancia individual ni identificación biométrica. El alcance es 
 
 - **Castillo-Cardona et al.**, *Applicability of L-Band and C-Band InSAR for Detecting Slow-Moving Landslides in Vegetated Tropical Andes*, Sensors 26(19), 6094, 25-09-2026, 32 páginas, Open Access CC BY. PDF/artículo: https://www.mdpi.com/1424-8220/26/19/6094
 - **Área:** Venecia y Valparaíso, Antioquia; no Cauca/Valle. Es referencia metodológica transferible, no validación local para Ojo de Dios.
-- **Método:** 58 escenas Sentinel-1 IW dual-pol descendentes y 32 SAOCOM-1; periodo enero 2024–agosto 2025; se utilizó VV para interferogramas; SBAS, SRTM DEM, GACOS; 275 interferogramas Sentinel-1 con umbrales temporales/espaciales de 60 días/180 m. pyGMTSAR para Sentinel-1; ISCE + MintPy para SAOCOM; pixel efectivo 32 m y 48 m tras multilooking.
+- **Método:** 58 escenas Sentinel-1 IW dual-pol descendentes y 32 SAOCOM-1; periodo enero 2024–agosto 2025; se utilizó VV para interferogramas; SBAS, SRTM DEM, GACOS; 275 interferogramas Sentinel-1 con umbrales temporales/espaciales de 60 días/180 m. Aunque la tabla indica 6 días como revisit nominal de la constelación A/B, la nota del artículo aclara que durante ese estudio S1B no operaba y el intervalo efectivo fue 12 días. pyGMTSAR para Sentinel-1; ISCE + MintPy para SAOCOM; pixel efectivo 32 m y 48 m tras multilooking.
 - **Hallazgo:** la coherencia mediana Sentinel-1 fue 0.415/0.478 en los dos sitios frente a 0.714/0.751 para SAOCOM-1 L-band, especialmente en vegetación densa. La comparación no aísla perfectamente el efecto de longitud de onda: los tamaños de pixel, redes de interferogramas y pipelines difieren.
 - **Limitaciones:** sin GNSS, inclinómetros ni extensómetros; las magnitudes no son velocidades validadas. La ventana de 19 meses cubre solo tres temporadas lluviosas; datos disponibles bajo solicitud. Revisar secciones 3.1–3.4 y 5.2–5.4 antes de aplicar el método.
+
+### Reconciliación de endpoint STAC
+
+La documentación oficial consultada hoy indica como endpoint canónico `https://stac.dataspace.copernicus.eu/v1/` y señala que el endpoint legacy `https://catalogue.dataspace.copernicus.eu/stac` se deprecó desde el 17-11-2025. No se ha confirmado que el anuncio de migración para enero de 2027 citado en un radar anterior corresponda a esta API general; mantenerlo como aviso separado hasta reconciliar el servicio exacto.
 
 ### Regla de almacenamiento SAR
 
