@@ -5,7 +5,7 @@ Fuentes y decisiones documentales para los servicios tecnológicos de Cybertron,
 ## Odoo — documentación oficial
 
 - **Documentación Odoo 18.0:** https://www.odoo.com/documentation/18.0/
-- **Documentación Odoo 19.2:** https://www.odoo.com/documentation/19.0/
+- **Documentación Odoo 19.0 (rama mayor; las revisiones SaaS 19.x pueden tener calendario y alcance propios):** https://www.odoo.com/documentation/19.0/
 - **Documentación Odoo 20.0:** https://www.odoo.com/documentation/20.0/
 - **Matriz de versiones soportadas:** https://www.odoo.com/documentation/20.0/es/administration/supported_versions.html
 
