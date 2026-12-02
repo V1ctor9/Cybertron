@@ -41,3 +41,53 @@ Base tecnológica candidata para Ojo de Dios y el Atlas Marino. Priorizar fuente
 
 ## Salvaguardas
 No diseñar vigilancia individual ni identificación biométrica. El alcance es análisis territorial y ambiental civil, con minimización de datos y supervisión humana.
+
+## Radar 2026-12-02 — Sentinel-1 SAR, InSAR y procesamiento
+
+### Catálogo operativo y metadatos Sentinel-1
+
+- **API STAC documentada por CDSE:** https://stac.dataspace.copernicus.eu/v1/
+- **Documentación:** https://documentation.dataspace.copernicus.eu/APIs/STAC.html
+- **Browser:** https://browser.stac.dataspace.copernicus.eu/
+- Colecciones disponibles para Sentinel-1 incluyen productos GRD y SLC en los modos que el catálogo publique. En el item guardar el identificador exacto del producto, plataforma, datetime UTC, órbita/pass, órbita relativa, modo IW/EW/SM/WV, polarizaciones, ángulo de incidencia cuando exista, geometría, CRS, baseline de procesamiento, assets de datos y thumbnail, checksum y licencia.
+- **GRD IW High Resolution:** resolución nominal aproximada 20 × 22 m, pixel spacing 10 m y swath aproximado 251.8 km. No confundir pixel spacing con resolución efectiva. GRD es intensidad detectada; no conserva la fase compleja necesaria para InSAR.
+- **SLC:** conserva la información compleja/fase y es el producto de partida habitual para interferometría. Para cambios de retrodispersión, agua y clasificación se pueden usar GRD, según objetivo y correcciones.
+- La política Sentinel es de datos gratuitos y abiertos, con atribución y condiciones legales Copernicus/ESA. El metadato STAC puede declarar `license: other`; no convertirlo en un identificador SPDX inventado. Revisar el aviso legal antes de redistribuir previews o derivados.
+- **Resultado de búsqueda de escenas de este corte:** no se obtuvo una lista verificable de IDs de productos operacionales sobre Cauca/Valle mediante la consulta automatizada del catálogo. Por tanto no se declara ninguna escena concreta como adquirida/validada. La búsqueda por área y fecha queda pendiente de ejecutar con el browser/API y registrar cada item, su órbita y polarización.
+
+### Dataset especial: Sentinel-1C/D sin compresión FDBAQ
+
+- **Fuente:** ESA/Copernicus, anuncio del 03-11-2026: https://sentinels.copernicus.eu/data-products/-/asset_publisher/fp37fc19FN8F/content/copernicus-sentinel-1-sar-dataset-acquired-without-onboard-fdbaq-compression
+- **Dataset:** 65 productos Level-0 sin la compresión FDBAQ nominal; ecos I/Q originales de 10 bits; adquisiciones de commissioning Sentinel-1C y Sentinel-1D. Modos Stripmap (S2/S4/S6) y Extra-Wide (EW); no se usó IW por límites de tasa de datos. No es un conjunto listo para cartografía de deformación.
+- **Ubicación oficial:** `s3://eodata/Sentinel-1/SAR/S1CD_Uncompressed/`; requiere cuenta CDSE registrada y credenciales S3 válidas.
+- **Ejemplo de catálogo de producto:** UPID 6A38, S1C, S4-DH, 2025-04-12T11:05:30Z, sitio “Panama Channel”, centro 8.79° N, 79.43° W. La tabla también contiene “Andes South” en Chile; no se identificó un centro de escena en Cauca o Valle del Cauca en el inventario publicado.
+- **Documento técnico:** Azcueta et al., *An Open Sentinel-1 Uncompressed SAR Dataset with FDBAQ Compression Performance Benchmarks*, Remote Sensing 18(21), 3682, 27 páginas, 27-10-2026. Open Access CC BY 4.0; PDF desde https://www.mdpi.com/2072-4292/18/21/3682. Consultar sección 2.5 y Appendix A para UPID, sensor, modo/polarización, hora UTC y coordenadas; sección 5 para acceso. Dataset abierto, pero requiere S3 credentials.
+- **Utilidad:** investigación de señal cruda, compresión, decodificación y ML de procesamiento a bordo; no sustituye las escenas GRD/SLC IW que necesita Ojo de Dios.
+
+### Decodificador Level-0
+
+- **Proyecto:** s1isp — https://github.com/avalentino/s1isp
+- **Upstream:** GitHub del autor; no se encontró release GitHub publicada. Último commit consultado 05-11-2026: https://github.com/avalentino/s1isp/commit/b40ba344c5871e90034cef62387417458f714e2b
+- **Función:** decodifica Instrument Source Packets dentro de archivos RAW de productos Sentinel-1 Level-0; complementa el dataset sin FDBAQ.
+- **Licencia:** Apache-2.0, archivo LICENSE y SPDX verificados.
+- **Estado/requisitos:** Beta; versión de desarrollo 0.1.dev0; Python >=3.11, Cython, NumPy, bpack y tqdm. Dependencias declaradas, no se verificó lock completo ni SBOM. CI del último commit consultado muestra build/test/lint/docs satisfactorios en Ubuntu, Windows y macOS; no equivale a validar todos los productos del dataset.
+- **Seguridad:** no se encontró SECURITY.md; último commit sin firma verificada. No se ejecutó ni instaló.
+- **Decisión:** **preseleccionado para investigación Level-0**, no para el pipeline operativo de Ojo de Dios hasta validar con muestras y comparar decodificación.
+
+### Procesadores InSAR
+
+- **SNAP:** upstream canónico https://github.com/senbox-org/snap-engine. El proyecto homónimo en GitLab figura como mirror; conservar GitHub como upstream y GitLab como espejo secundario. Licencia GPL-3.0-only. Último commit GitHub observado 01-12-2026; el mirror GitLab muestra tag de engine 14.0.2 (05-10-2026), mientras la descarga de escritorio consultada anuncia SNAP 14.0.0 (18-08-2026): reconciliar versión del engine y del instalador antes de fijar un entorno. Requiere recursos locales considerables para stacks SLC; no se ejecutó.
+- **MintPy:** https://github.com/insarlab/MintPy. Licencia GPL-3.0-or-later; release v1.6.4 del 25-07-2026; último commit consultado 07-11-2026, firmado. Herramienta de series temporales InSAR/SBAS; no sustituye la preparación SLC ni el generador de interferogramas. Python y dependencias científicas; no se verificó lock completo, SBOM ni auditoría OSV/CVE. No se ejecutó.
+- Ambos quedan **preseleccionados**, no validados ni aprobados.
+
+### Estudio colombiano para metodología
+
+- **Castillo-Cardona et al.**, *Applicability of L-Band and C-Band InSAR for Detecting Slow-Moving Landslides in Vegetated Tropical Andes*, Sensors 26(19), 6094, 25-09-2026, 32 páginas, Open Access CC BY. PDF/artículo: https://www.mdpi.com/1424-8220/26/19/6094
+- **Área:** Venecia y Valparaíso, Antioquia; no Cauca/Valle. Es referencia metodológica transferible, no validación local para Ojo de Dios.
+- **Método:** 58 escenas Sentinel-1 IW dual-pol descendentes y 32 SAOCOM-1; periodo enero 2024–agosto 2025; se utilizó VV para interferogramas; SBAS, SRTM DEM, GACOS; 275 interferogramas Sentinel-1 con umbrales temporales/espaciales de 60 días/180 m. pyGMTSAR para Sentinel-1; ISCE + MintPy para SAOCOM; pixel efectivo 32 m y 48 m tras multilooking.
+- **Hallazgo:** la coherencia mediana Sentinel-1 fue 0.415/0.478 en los dos sitios frente a 0.714/0.751 para SAOCOM-1 L-band, especialmente en vegetación densa. La comparación no aísla perfectamente el efecto de longitud de onda: los tamaños de pixel, redes de interferogramas y pipelines difieren.
+- **Limitaciones:** sin GNSS, inclinómetros ni extensómetros; las magnitudes no son velocidades validadas. La ventana de 19 meses cubre solo tres temporadas lluviosas; datos disponibles bajo solicitud. Revisar secciones 3.1–3.4 y 5.2–5.4 antes de aplicar el método.
+
+### Regla de almacenamiento SAR
+
+No descargar ni versionar escenas completas en este repositorio. Guardar aquí solo IDs/URLs canónicas, metadatos, licencia, checksums calculados tras una descarga autorizada, parámetros reproducibles y enlaces a quicklooks permitidos. Las miniaturas de artículos o del catálogo nunca sustituyen al producto original.
