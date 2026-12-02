@@ -77,3 +77,11 @@ Fuentes: [comparación dev](https://github.com/V1ctor9/rerun/compare/dev...rerun
 - No se verificaron todos los CVE/OSV, SBOM, firmas, artefactos y checks de CI de los 18 repositorios.
 - No se modificaron repositorios fuera del catálogo documental. Este archivo se conserva únicamente en la rama autorizada research/catalogo-open-source.
 - Próxima prioridad humana: ARTEX5 (apertura confinada y allow-list obligatoria), ARTEX/ARTEX4 (bind localhost y tags inmutables), Rerun (revisión de 554 commits y licencia EE), y decidir si los bots de repositorios pueden enviar texto a proveedores externos.
+
+## Revalidación MCP de Browser Use — 2026-12-02
+
+- Fork propio [V1ctor9/browser-use](https://github.com/V1ctor9/browser-use): pyproject.toml y server.json declaran versión 1.0.8; último commit inventariado 22-11-2026.
+- Upstream [browser-use/browser-use](https://github.com/browser-use/browser-use): server.json declara versión 1.0.11; el fork no está al día con esa versión.
+- Ambos server.json publican el paquete PyPI browser-use con runtimeHint uvx, argumento --cli-mcp y transporte stdio. El módulo cli_mcp.py importa mcp.server.stdio; la guía del servidor declara que el código ejecutado puede leer el entorno del proceso y los archivos accesibles.
+- OX Security incluye browser-use/browser-use en su sección de componentes de transporte/raíz sin parche arquitectónico, pero no asigna CVE específico a Browser Use. Esto es una alerta de configuración/arquitectura, no prueba de explotación del fork propio.
+- Recomendación: no cargar MCP configs de terceros ni permitir que un agente escriba libremente command/args; fijar versión/hash y limitar el proceso. Revisar la diferencia de versión con upstream antes de cualquier actualización. No se cambió el fork.
