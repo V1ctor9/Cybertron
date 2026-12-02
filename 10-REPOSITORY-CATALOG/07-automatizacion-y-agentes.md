@@ -27,3 +27,13 @@ Candidatos para Cybertron AI Manager, procesos internos y automatización audiov
 
 ## Make
 Make sigue siendo útil para el flujo actual de Semillitas. Estas herramientas son alternativas o complementos; no migrar por moda. Comparar coste real, operaciones, límites gratuitos y facilidad de mantenimiento.
+
+## Corte 2026-12-02 — Descartado temporalmente: SwarmClaw
+
+- **Upstream:** https://github.com/swarmclawai/swarmclaw (GitHub).
+- **Función declarada:** runtime de agentes con integraciones, automatización y herramientas MCP.
+- **Licencia:** MIT, LICENSE raíz verificada.
+- **Actividad:** release v1.9.40 y último commit consultado del 30-06-2026; sin actividad reciente visible en el corte actual.
+- **Inconsistencias:** package.json declara 1.9.40 mientras package-lock.json conserva 1.9.38. El Compose consultado usa imagen `ghcr.io/swarmclawai/swarmclaw:latest` y publica 3456 y 3457 en todas las interfaces por defecto. No se encontró SECURITY.md en la raíz.
+- **Costes/riesgos:** múltiples integraciones y proveedores implican credenciales, APIs y cuotas separadas; no se verificaron precios, límites ni aislamiento por herramienta. No se evaluó CI ni se ejecutó.
+- **Decisión:** **descartado en este corte**, no por indicios de malware, sino por mantenimiento detenido, versión/lockfile desalineados y exposición predeterminada de puertos con tag mutable. Reconsiderar solo tras una release mantenida, lockfile coherente, bind local por defecto y auditoría de permisos/secretos.
