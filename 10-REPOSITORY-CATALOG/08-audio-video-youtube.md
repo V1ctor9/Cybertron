@@ -44,3 +44,7 @@ Candidatos para Semillitas de la Biblia y futuros canales. Verificar licencias d
 - **Costes:** editor y modelos disponibles sin cuota de API obligatoria; descarga consume almacenamiento y ancho de banda. No se verificó coste de modelos externos porque el flujo descrito es local.
 - **Aplicación:** buen candidato para montaje 1080p y subtítulos de Semillitas; no genera por sí mismo ilustraciones ni guiones. Confirmar que la voz/modelo deseado tenga soporte español y derechos de publicación antes de adoptarlo.
 - **Decisión:** **preseleccionado**, no validado ni aprobado. No instalar ni dar permisos MCP hasta revisar una versión fijada, rutas, modelo de voz y política de publicación.
+
+## Nota de seguridad transversal — MCP STDIO
+
+Concat expone integración MCP local. Antes de conectar el servidor a un cliente, tratar su entrada de configuración como ejecutable: usar versión fija, validar command/args, proteger el archivo MCP contra escritura no autorizada y limitar el proceso a una carpeta de trabajo sin secretos. El riesgo documentado por OX Security el 15-04-2026 afecta la frontera de lanzamiento de procesos en configuraciones STDIO cuando el atacante puede influir en ellas; no es una vulnerabilidad específica demostrada en Concat. Fuente: https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/
