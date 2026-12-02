@@ -24,6 +24,8 @@
 - [06 — Energía marina y renovables](06-energia-marina-y-renovables.md)
 - [07 — Automatización y agentes visuales](07-automatizacion-y-agentes.md)
 - [08 — Audio, vídeo y producción audiovisual](08-audio-video-youtube.md)
+- [09 — ERP, web e ITSM](09-erp-web-itsm.md)
+- [10 — Auditoría de activos propios](10-auditoria-activos-propios.md)
 
 ## Prioridades Cybertron
 1. Cybertron AI Manager y laboratorio local de IA.
@@ -43,6 +45,7 @@ Actualización documental en la rama `research/catalogo-open-source`:
 - [00 — Criterios y método](00-criterios-y-metodo.md): estados separados de catálogo, esquema de metadatos geoespaciales y referencias oficiales NIST/ITIL.
 - [04 — Ciberseguridad defensiva](04-ciberseguridad-defensiva.md): Pipelock preseleccionado, con fallos de CI pendientes de análisis.
 - [05 — Satélites y geoespacial](05-satelites-y-geoespacial.md): STAC de Copernicus, dataset SAR Level-0 sin FDBAQ, s1isp, SNAP, MintPy y estudio InSAR colombiano.
+- [06 — Energía marina y renovables](06-energia-marina-y-renovables.md): Sentinel-1 Level-2 Ocean (viento, espectros de swell y velocidad radial) como fuente complementaria para el Atlas.
 - [07 — Automatización y agentes](07-automatizacion-y-agentes.md): descarte temporal documentado de SwarmClaw.
 - [08 — Audio, vídeo y YouTube](08-audio-video-youtube.md): Concat preseleccionado para edición local y MCP.
 - [09 — ERP, web e ITSM](09-erp-web-itsm.md): referencias Odoo y transición oficial ITIL Version 5.
