@@ -29,3 +29,14 @@ Candidatos para el Atlas Nacional de Potencial Energético Marino de Colombia y 
 
 ## Regla
 Las simulaciones son herramientas de evaluación, no prueba de viabilidad. Toda cifra de producción, coste o capacidad debe estar respaldada por datos, metodología y validación local.
+
+## Dato satelital complementario — Sentinel-1 Level-2 Ocean (OCN), 2026-12-02
+
+- **Fuente oficial de especificación:** https://sentiwiki.copernicus.eu/web/s1-products
+- **Componentes disponibles:** Ocean Wind field (OWI), Ocean Swell spectra (OSW) y Surface Radial Velocity (RVL), según modo de adquisición.
+- **Variables:** OWI estima velocidad y dirección del viento a 10 m; OSW proporciona espectros bidimensionales de oleaje/swell; RVL es velocidad radial superficial derivada de SAR.
+- **Aplicación al Atlas:** usar OWI y OSW como observaciones complementarias para contrastar modelos de viento y oleaje en Caribe/Pacífico; RVL como señal radial para análisis oceanográfico, no como sustituto directo de corrientes vectoriales, mareógrafos o ADCP.
+- **Cobertura:** los productos Level-2 se derivan de escenas Sentinel-1 en modos SM/IW/EW/WV, con disponibilidad de componentes dependiente del modo. La documentación indica OSW para TOPS IW/EW desde octubre de 2025, inicialmente con espectros inter/intra-burst, no espectros de swell completos.
+- **Licencia/acceso:** aplica la política Copernicus Sentinel de datos gratuitos y abiertos con atribución; consultar las condiciones del producto y disponibilidad real en CDSE antes de redistribuir derivados.
+- **Limitaciones:** no es un atlas de recurso energético ni entrega potencia undimotriz/corrientes mareales directamente. Requiere validación con boyas, ADCP, mareógrafos y modelos oceánicos.
+- **Estado:** fuente **preseleccionada**; no se descargaron productos ni se identificaron escenas OCN concretas sobre el área del Atlas.
