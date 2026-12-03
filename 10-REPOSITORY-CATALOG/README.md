@@ -52,3 +52,11 @@ Actualización documental en la rama `research/catalogo-open-source`:
 - [10 — Auditoría de activos propios](10-auditoria-activos-propios.md): inventario de los 18 repositorios visibles, ramas de Cybertron, ARTEX y Rerun.
 
 No se subieron imágenes, escenas raster, archivos geoespaciales voluminosos ni binarios. Los recursos externos permanecen como referencias; los estados `preseleccionado`, `validado` y `aprobado` no equivalen a despliegue ni certificación.
+
+
+## Corte del radar — 2026-12-03
+
+- [04 — Ciberseguridad defensiva](04-ciberseguridad-defensiva.md): guía conjunta oficial CISA/NSA/ASD/NCSC sobre adopción segura de agentes, PDF gratuito.
+- [05 — Satélites y geoespacial](05-satelites-y-geoespacial.md): endpoint STAC oficial sigue vigente; no se obtuvieron IDs nuevos de escenas Sentinel-1 sobre Cauca/Valle en este corte.
+- [08 — Audio, vídeo y YouTube](08-audio-video-youtube.md): CutVoke preseleccionado como alternativa MIT local/MCP a Concat; preview v0.3.6 con limitaciones declaradas.
+- [10 — Auditoría de activos propios](10-auditoria-activos-propios.md): revalidación de commits de Cybertron, ARTEX5, ARTEX-Pro, Rerun y análisis del pack open-higgsfield-skills.
