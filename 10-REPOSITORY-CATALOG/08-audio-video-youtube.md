@@ -48,3 +48,18 @@ Candidatos para Semillitas de la Biblia y futuros canales. Verificar licencias d
 ## Nota de seguridad transversal — MCP STDIO
 
 Concat expone integración MCP local. Antes de conectar el servidor a un cliente, tratar su entrada de configuración como ejecutable: usar versión fija, validar command/args, proteger el archivo MCP contra escritura no autorizada y limitar el proceso a una carpeta de trabajo sin secretos. El riesgo documentado por OX Security el 15-04-2026 afecta la frontera de lanzamiento de procesos en configuraciones STDIO cuando el atacante puede influir en ellas; no es una vulnerabilidad específica demostrada en Concat. Fuente: https://www.ox.security/blog/mcp-supply-chain-advisory-rce-vulnerabilities-across-the-ai-ecosystem/
+
+
+## Radar 2026-12-03 — CutVoke (preseleccionado)
+
+- Upstream canónico: https://github.com/frankShan001/CutVoke (GitHub). Proyecto distinto de Concat.
+- Función: editor local para Windows/macOS/Linux con timeline no destructiva, subtítulos ASR opcionales, exportación FFmpeg y servidor MCP/CLI/API para proponer y aplicar cambios sobre el mismo proyecto editable.
+- Versión observada: v0.3.6, publicada como preview congelada; el README advierte que no representa el estado actual de main y que el formato de proyecto ha seguido cambiando. En la consulta: 585 commits y 60 estrellas; señales secundarias, no prueba de calidad.
+- Licencia: código MIT. Los paquetes de escritorio incluyen FFmpeg bajo GPLv3 según README; verificar avisos y obligaciones de cada binario/codec antes de redistribuir. Modelos opcionales faster-whisper y servicios de IA conectados tienen licencias, costes y políticas independientes.
+- Requisitos: build desde fuente requiere Python >=3.10, Node >=20 y ffmpeg/ffprobe; los paquetes portables incluyen FFmpeg. No publica mínimo fiable de RAM/VRAM. Aceleración por hardware depende de plataforma y no garantiza buen rendimiento en Intel integrada.
+- Privacidad/costes: edición y render local; sin cuenta ni cuota del editor. El agente MCP conectado puede ser un servicio cloud con costes y tratamiento de datos propio. MCP STDIO debe quedar en configuración local protegida y proceso limitado a proyectos autorizados.
+- Pruebas/limitaciones declaradas: existen directorios de tests y registros de aceptación; preview v0.3.6 advierte problemas intermitentes de reproducción/teclado, desalineación de keyframes y captions portrait recortados en pruebas Linux; otras plataformas y paridad preview/export no están verificadas. No se ejecutó.
+- Seguridad: el MCP local expone herramientas de edición/exportación; no conceder acceso a carpetas generales ni credenciales. Fijar versión, proteger command/args y revisar permisos antes de conectarlo a un agente.
+- Aplicación: candidato para cortes y subtítulos de Semillitas con revisión humana; evaluar primero con medios sintéticos y copia del proyecto. Para portátil de 11 GB RAM/Intel integrada no se garantiza rendimiento; comenzar solo con 1080p y ASR pequeño si una evaluación local autorizada lo permite.
+- Decisión: preseleccionado, no validado ni aprobado. No instalar en este radar.
+- Fuentes primarias: README, LICENSE, SECURITY.md, CHANGELOG y release v0.3.6 del upstream: https://github.com/frankShan001/CutVoke
