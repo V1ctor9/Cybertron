@@ -52,3 +52,12 @@ Fuentes primarias: README, go.mod, go.sum, release y checks del commit enlazados
 - **Riesgo:** si una fuente no confiable puede modificar el archivo MCP o una UI/API acepta command/args arbitrarios, puede convertir una conexión a herramienta en ejecución local. Una allow-list solo del nombre del ejecutable no basta si permite intérpretes/flags como npx -c.
 - **Controles obligatorios para Cybertron AI Manager/AEGIS:** proteger la configuración MCP con permisos de escritura mínimos; exigir revisión humana de cada cambio; fijar paquete, versión y hash; no aceptar configuraciones desde issues, repos, prompts o registries sin revisión; usar usuario/namespace aislado, filesystem mínimo y secretos fuera del entorno; bloquear egress por defecto; registrar comandos/args sin secretos; preferir transporte remoto autenticado cuando sea adecuado y esté revisado. El firewall de egress (p. ej. Pipelock) es complementario y **no impide por sí solo** que el host lance un proceso local desde una configuración STDIO.
 - **Estado:** alerta de arquitectura, no CVE confirmado en el fork V1ctor9/browser-use. Requiere revisión de configuración y versiones; no se ejecutó ningún servidor MCP.
+
+
+## Guía oficial — adopción cuidadosa de agentes de IA (2026-12-03)
+
+- Documento: Careful adoption of agentic AI services, publicado el 01-05-2026 por ASD/ACSC, CISA, NSA, Canadian Centre for Cyber Security, NCSC-NZ y NCSC-UK. Página oficial y PDF gratuito (957.58 KB): https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+- Contenido: gobierno de agentes, límites de autonomía, identidad por agente, control humano, evaluación de riesgos, monitoreo, gestión de terceros y seguridad de herramientas.
+- Recomendaciones expresas: iniciar con tareas de bajo riesgo/no sensibles; mantener allow-list aprobada de herramientas y versiones; registrar uso de herramientas; revocar permisos ante comportamiento inesperado; separar roles y exigir aprobación humana para decisiones de alto impacto.
+- Aplicación Cybertron: catálogo confiable de MCP/skills con upstream, versión, hash, licencia, permisos y responsable; separar Orchestrator/Reader/Actuator; impedir que agentes eleven sus propios privilegios; aprobación humana para escrituras, publicación, despliegue y operaciones de seguridad.
+- Estado: guía oficial gratuita y orientativa; no es certificación ni norma ISO.
