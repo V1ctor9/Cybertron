@@ -85,3 +85,30 @@ Fuentes: [comparación dev](https://github.com/V1ctor9/rerun/compare/dev...rerun
 - Ambos server.json publican el paquete PyPI browser-use con runtimeHint uvx, argumento --cli-mcp y transporte stdio. El módulo cli_mcp.py importa mcp.server.stdio; la guía del servidor declara que el código ejecutado puede leer el entorno del proceso y los archivos accesibles.
 - OX Security incluye browser-use/browser-use en su sección de componentes de transporte/raíz sin parche arquitectónico, pero no asigna CVE específico a Browser Use. Esto es una alerta de configuración/arquitectura, no prueba de explotación del fork propio.
 - Recomendación: no cargar MCP configs de terceros ni permitir que un agente escriba libremente command/args; fijar versión/hash y limitar el proceso. Revisar la diferencia de versión con upstream antes de cualquier actualización. No se cambió el fork.
+
+
+## Revalidación del radar — 2026-12-03 08:25 Colombia
+
+### Cambios y hechos confirmados
+
+- Cybertron: el commit más reciente recuperado para main sigue siendo 4eb6156291ccb6d7c72bbd447b777aa2a9f44fc5, fechado 2023-10-22, y modifica PruebaAnimales.java. La rama autorizada research/catalogo-open-source tiene el commit documental 32b4a2ddc41d3cc8e0cb39d668f193fe5174ee62, fechado 2026-12-02. No hay evidencia de que AI Manager o AEGIS estén desplegados.
+- ARTEX5: último commit recuperado sigue siendo 224f4f85e223b422c9b63e01229cf2783e6b14fa, 2026-11-20; solo ajusta formato en un test. No acredita ejecución ni éxito del conjunto de pruebas. Los hallazgos previos de rutas/symlinks, allow-list fail-open, workflow manual de release y transferencia opcional a DeepSeek siguen pendientes de nueva revisión; no se declara corrección.
+- ARTEX-Pro: último commit recuperado 9a0785aaeaba90e12b4e32e73b292fbf1b8ee4e2, 2026-11-17. Modifica instrucciones/esquema de informes de entrega y tests de plantilla, especialmente la sección Burp y la distinción entre solicitudes sugeridas y pruebas realmente enviadas. El commit no demuestra que los tests se ejecutaran. Licencia global, dependencias y workflows no se revalidaron en este corte.
+- Rerun: fork V1ctor9/rerun sigue con último commit recuperado 6b27c8924e6e805c588f2850f5ff1b0cfee23010, 2026-11-20. Upstream rerun-build/rerun tiene commit nuevo el 2026-12-03: 962d5de913ce60f7e39e922fd4424592cce35953, sobre el manejo de códigos de inicio de sesión Anthropic rechazados. El número exacto de commits de divergencia no se revalidó; no repetir 554 como cifra vigente.
+- Repositorios V1ctor9: el inventario previo de 18 repositorios continúa visible. open-higgsfield-skills conserva último commit observado 2026-10-30 (5a1a2d4), que ajusta exportación H.264 y subtítulos; no es novedad de código de hoy. jan-gtpmiPC no pudo leerse por el conector en este corte; queda sin auditoría de contenido/licencia.
+
+### Revisión de open-higgsfield-skills (activo propio / espejo a reconciliar)
+
+- Repositorio V1ctor9: https://github.com/V1ctor9/open-higgsfield-skills. README y LICENSE recuperados en el commit 5a1a2d4. El copyright de LICENSE identifica a Kyle Durepos (mojomast) y el README enlaza al demo de mojomast/open-higgsfield-skills; tratar https://github.com/mojomast/open-higgsfield-skills como upstream aparente y el repo V1ctor9 como copia/mirror hasta verificar formalmente la relación Git.
+- Tipo: pack de 37 Agent Skills y workflows ComfyUI para generar imágenes/vídeos con modelos de pesos descargables; no contiene los pesos.
+- Licencia: texto/scripts MIT en LICENSE; archivos de terceros y workflows conservan licencias por componente. Pesos con licencias propias, varias sin verificar; LTX-2 usa Lightricks LTX-2 Community License (no OSI) y FLUX.2 Klein 9B se marca como probablemente no comercial. No asumir que el pipeline completo es comercialmente utilizable.
+- Hardware/coste: tiers declarados 16/24/40 GB VRAM; demo del autor ejecutada en Colab con RTX PRO 6000 de 96 GB, descarga aproximada de 99 GB y 8.5 compute units. No es apropiado para el portátil de 11 GB RAM e Intel integrada como ejecución local integral. Cloud GPU implica coste y transferencia de medios/modelos.
+- Pruebas/limitaciones: el README dice que la mayoría de workflows no se han ejecutado end-to-end en GPU; validación estática de scripts, rutas y grafos. La demo no ejercitó todos los skills; 19 de 111 archivos de modelos no tenían URL resuelta en el estado descrito por el upstream. No instalar ni ejecutar.
+- Decisión: preseleccionado solo como referencia de arquitectura/workflows, con alta barrera de hardware, verificación de pesos y gasto cloud; no aprobado para producción ni para contenido comercial sin revisar cada model card.
+
+### Alcance y limitaciones de este corte
+
+- No se ejecutó software, no se instalaron dependencias, no se escanearon redes ni objetivos externos.
+- No se revalidaron hoy todos los Compose de ARTEX/ARTEX4/artex-global ni el número exacto de divergencia de Rerun.
+- No se obtuvo una lista de IDs de productos Sentinel-1 para Cauca/Valle en este corte; no declarar escenas adquiridas. API STAC oficial: https://stac.dataspace.copernicus.eu/v1/.
+- No se ejecutó escaneo OSV/CVE completo de los repositorios propios.
