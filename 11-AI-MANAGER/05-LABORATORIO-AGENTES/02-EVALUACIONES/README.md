@@ -1,3 +1,7 @@
 # Evaluaciones
 
 Guardar aquí fichas de revisión documental y técnica. Cada evaluación debe identificar versión/commit, fecha, fuentes, licencia, dependencias, permisos, política de datos, riesgos y decisión. Diferenciar hallazgos confirmados, declaraciones del proveedor e hipótesis.
+
+## Evaluaciones realizadas
+
+- [OpenWork — auditoría documental (2026-12-03)](./openwork-auditoria-documental-2026-12-03.md): candidato no aprobado para instalación/conexión en el laboratorio Windows actual; issue abierto de permisos y sandbox fuerte no acreditada en Windows.
