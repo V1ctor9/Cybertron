@@ -35,3 +35,8 @@ Organizar los agentes de IA de Cybertron, sus responsabilidades, permisos y repo
 
 ## Limitación
 Esta estructura documenta la arquitectura y los permisos previstos. No instala agentes, no concede permisos a aplicaciones externas ni crea conexiones OAuth. Cada conexión externa debe autorizarse en su propia interfaz de GitHub por el usuario.
+
+## Repositorios upstream y laboratorio
+
+- [Catálogo de repositorios oficiales de agentes IA](04-catalogo-repositorios-agentes.md)
+- [Cybertron AI Agent Lab](../05-LABORATORIO-AGENTES/README.md)
