@@ -1,0 +1,27 @@
+name: Cybertron repository health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Basic repository health
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report repository context
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REF: ${{ github.ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "Cybertron health check"
+          echo "Repository: $REPOSITORY"
+          echo "Ref: $REF"
+          echo "Trigger: $EVENT"
+          echo "This workflow is informational and makes no repository changes."
