@@ -1,0 +1,25 @@
+name: Read-only repository inventory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: List tracked project files
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Generate file inventory in job log
+        run: |
+          echo "Tracked files (read-only inventory):"
+          git ls-files
+          echo
+          echo "No files are modified, deleted, uploaded, or deployed."
