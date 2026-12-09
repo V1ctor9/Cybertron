@@ -147,3 +147,78 @@ Esta ficha recoge repositorios/directorios que ayudan a descubrir servicios grat
 - Se confirmó ausencia de archivo LICENSE recuperable en ripienaar/free-for-dev mediante GitHub Contents API (404); no es una conclusión legal sobre cada contribución, sino que no se identificó una licencia de repositorio en la ruta estándar.
 - No se descargó ni ejecutó código; no se inspeccionaron workflows o dependencias en profundidad; no se generó SBOM; no se hicieron escaneos dinámicos ni pruebas de disponibilidad desde una cuenta.
 - Ningún proveedor ni servicio queda declarado seguro, garantizado o aprobado para producción por esta revisión.
+
+
+## 7. Segunda fase — revisión estática remota de DigitalPlatDev/Domain-OSS
+Fecha: 2026-12-08
+Repositorio upstream: https://github.com/DigitalPlatDev/Domain-OSS
+Rama revisada: main
+Commit reciente visible consultado: 7eac16f470a1890b6cdc70abe272771879665bb6 (2026-07-16)
+Repositorio público, no archivado. La conexión GitHub de Cybertron dispone de lectura, no de escritura, sobre este repositorio.
+
+### Identidad, licencia y arquitectura declarada
+- README, LICENSE, pyproject.toml, SECURITY.md, CONTRIBUTING.md y CI workflow consultados.
+- Licencia: AGPL-3.0-only. Puede usarse y modificarse bajo sus condiciones; si Cybertron ofrece a usuarios una versión modificada como servicio de red, debe ofrecerles el código fuente correspondiente. Antes de incorporar código en productos propios, revisar obligaciones AGPL y compatibilidad con la estrategia de distribución.
+- Python >=3.11; dependencias declaradas: cryptography, dnspython, Flask, Flask-Login, Flask-SQLAlchemy, gunicorn, PyMySQL, pyotp, requests y segno; extras dev: pytest, pytest-cov y ruff.
+- Arquitectura declarada: Flask, SQLite por defecto o MySQL, panel web, worker de tareas, adaptadores Cloudflare/PowerDNS/BIND, API REST, webhooks, ACME DNS-01, Terraform provider y métricas Prometheus.
+- No es registrador, registry ni servidor DNS autoritativo; es un panel de gestión que se conecta a proveedores externos. DNSSEC está implementado en el adaptador Cloudflare; BIND/PowerDNS gestionan firma en su propia infraestructura.
+- README recomienda bind local 127.0.0.1 y proxy HTTPS para acceso público; Docker publica panel solo en 127.0.0.1:8080 y elimina capabilities, con no-new-privileges.
+
+### Workflow y evidencia CI
+- .github/workflows/ci.yml usa permisos mínimos declarados contents: read.
+- Job Python: checkout@v4, setup-python@v5, instala .[dev], ejecuta ruff check y pytest con coverage.
+- Job Terraform provider: setup-go@v5, ejecuta go test ./....
+- GitHub Actions run ID 29510796469 asociado al commit consultado: conclusión success; jobs python y terraform-provider ambos success.
+- Esto demuestra que esa ejecución CI concreta terminó correctamente, no que el software esté libre de vulnerabilidades ni que todos los despliegues funcionen.
+
+### Revisión puntual de controles y riesgos a comprobar
+1. Webhooks / SSRF — domain_oss/notifications.py:
+   - webhook_url_is_safe() resuelve hostname con socket.getaddrinfo y rechaza direcciones no globales; requests.post no sigue redirecciones.
+   - Punto de revisión pendiente: posible ventana DNS-rebinding/TOCTOU entre la resolución validada y la resolución que realiza requests al conectar. No se declara vulnerabilidad confirmada; preparar prueba unitaria/integración que compruebe la IP realmente conectada y el comportamiento ante cambios DNS.
+   - ALLOW_PRIVATE_WEBHOOKS=1 omite el bloqueo de IP privada para HTTPS; debe permanecer desactivado en producción salvo necesidad controlada.
+2. Límites de peticiones — domain_oss/security.py:
+   - rate_limited usa defaultdict/deque en memoria del proceso. Bajo múltiples workers/instancias, el límite puede no ser compartido y puede reiniciarse al reiniciar procesos. No tratarlo como limitador perimetral suficiente; valorar proxy/WAF o backend compartido.
+3. Auditoría de IP — security.py:
+   - audit() toma X-Forwarded-For directamente. Verificar que la aplicación solo confía en cabeceras reenviadas por un proxy confiable correctamente configurado; si se puede enviar directamente, el dato puede ser falsificado.
+4. Cifrado de credenciales:
+   - Fernet deriva la clave desde SECRET_KEY mediante SHA-256; la documentación indica que perder/cambiar SECRET_KEY impide recuperar credenciales cifradas. Backup conjunto de DB y secreto obligatorio; evaluar procedimiento de rotación y gestión externa de secretos.
+5. Adaptador Cloudflare:
+   - usa API token Bearer y timeout; DNSSEC get/set opera sobre endpoint de zona. Antes de usar, crear token restringido a zona y permisos mínimos requeridos. No se probó con cuenta/token real.
+6. Despliegue:
+   - .env.example muestra COOKIE_SECURE=0 como valor de desarrollo; producción detrás de HTTPS debe establecer COOKIE_SECURE=1. El README y SECURITY.md recalcan HTTPS reverse proxy, secreto aleatorio, token DNS restringido, backups y firewall.
+7. Dependencias y cadena de suministro:
+   - pyproject fija rangos amplios, no versiones exactas. No se generó SBOM ni se contrastaron CVE en esta fase. Revisar lockfiles/actualización reproducible y acciones de terceros antes de instalación.
+8. Alcance de DNSSEC:
+   - no asumir soporte universal. La propia documentación declara gestión DNSSEC solo mediante Cloudflare en este panel; BIND/PowerDNS deben configurarse y operarse por separado.
+
+### Estado técnico actualizado
+- Documentación y configuración: revisadas parcialmente.
+- Inspección estática remota: parcial (README, configuración, workflow, security.py, notifications.py, adaptador Cloudflare, documentación de testing/operations).
+- CI observada: una ejecución satisfactoria, run 29510796469.
+- Pruebas locales: NO ejecutadas por ChatGPT.
+- Pruebas dinámicas/seguridad: NO ejecutadas.
+- SBOM/CVE: NO generados/revisados.
+- Dictamen: PRESELECCIONADO PARA LABORATORIO AISLADO, NO VALIDADO, NO APROBADO PARA PRODUCCIÓN.
+
+### Ficha de trabajo para Codex Desktop (requiere que el usuario abra el repo local y autorice)
+Objetivo: completar auditoría estática y pruebas locales sin desplegar ni conectar proveedores reales.
+Alcance: rama de trabajo separada; no tocar main ni introducir credenciales.
+Pasos:
+1. Revisar README, SECURITY, pyproject, workflows, docker compose, todos los módulos domain_oss/providers, notifications.py, security.py, rutas API/admin, migraciones, tests y Terraform provider.
+2. Ejecutar revisión de dependencias/SBOM y escáneres locales confiables; documentar herramienta y versión, sin enviar código privado a servicios externos.
+3. Ejecutar pytest, ruff, go test y docker compose config --quiet en entorno aislado sin secretos ni acceso a cuentas reales.
+4. Añadir pruebas para DNS rebinding/SSRF en webhooks, X-Forwarded-For detrás de proxy, rate limit con varios workers, rotación/recuperación de SECRET_KEY, autorización por zona y límites de API.
+5. Verificar que el worker y los trabajos reintentados no dupliquen escrituras DNS y que fallos parciales sean recuperables.
+6. Revisar pinning de GitHub Actions por SHA, permisos de workflows y dependencias transitivas.
+Entregables: diff, comandos exactos, resultados, versiones, hallazgos con rutas/líneas, SBOM y límites de validación. No modificar comportamiento productivo ni publicar cambios hasta revisión humana.
+Criterios de aceptación: todas las pruebas existentes pasan; nuevas pruebas reproducen y verifican los límites de seguridad; sin secretos en diff/logs; dependencias documentadas; CI reproducible; hallazgos críticos resueltos o aceptados explícitamente.
+
+### Fuentes de documentación primaria consultadas
+- https://github.com/DigitalPlatDev/Domain-OSS
+- https://github.com/DigitalPlatDev/Domain-OSS/blob/main/.github/workflows/ci.yml
+- https://github.com/DigitalPlatDev/Domain-OSS/blob/main/SECURITY.md
+- https://github.com/DigitalPlatDev/Domain-OSS/blob/main/docs/TESTING.md
+- https://github.com/DigitalPlatDev/Domain-OSS/blob/main/docs/OPERATIONS.md
+- https://developers.cloudflare.com/pages/platform/limits/
+- https://developers.cloudflare.com/dns/dnssec/
+- https://desec.readthedocs.io/
