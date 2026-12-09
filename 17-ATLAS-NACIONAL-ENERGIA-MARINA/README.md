@@ -39,14 +39,20 @@ La expansión de generación hidroeléctrica queda excluida como línea de desar
 - 10-INTEGRACION-PALMIRA-DATA-CENTER
 - 11-REGISTRO-DE-HALLAZGOS
 
+## Primera priorización territorial
+Consultar [priorización territorial inicial](12-PRIORIZACION-TERRITORIAL/README.md) y la [segunda tanda documental](11-REGISTRO-DE-HALLAZGOS/2026-12-09-tanda-02.md). La primera región de análisis detallado será Valle del Cauca y Cauca; se comparará con La Guajira y los litorales Caribe/Pacífico sin asumir que un recurso cartografiado sea un proyecto viable.
+
 ## Relación con Cybertron
 Conectar los resultados con Palmira Data Center, Cybertron Materials, Cybertron Research Center y Ojo de Dios, evitando duplicar expedientes.
 
 ## Fuentes de inicio
 - UPME geovisores: https://www.upme.gov.co/simec/geovisores/
-- UPME potenciales y reservas: https://www.upme.gov.co/simec/oferta-y-demanda/potenciales-y-reservas/
-- IDEAM atlas interactivo: https://atlas.ideam.gov.co/
+- UPME inventario FNCER: https://sig.upme.gov.co/portal/apps/experiencebuilder/experience/?id=4f113f1bbf0f424b80d0a6f87b835d15&page=FNCER---UPME
+- IDEAM Atlas: https://www.ideam.gov.co/nuestra-entidad/meteorologia/clima/atlas
+- IDEAM servicio de mapas de potencial energético: https://visualizador.ideam.gov.co/gisserver/rest/services/Clima_Potencial_Energetico/MapServer
+- UPME predicción espacial de radiación solar: https://sig.upme.gov.co/portal/apps/experiencebuilder/experience/?id=5c48f9c11e9f4cd6a9d7f928549d2a39&page=Inicio
 - SGC geotermia: https://www2.sgc.gov.co/Noticias/Paginas/Lo-que-debe-saber-sobre-la-energia-geotermica-en-Colombia-y-el-volcan-Azufral.aspx
 - UPME Atlas de biomasa residual: https://www.upme.gov.co/simec/oferta-y-demanda/atlas-del-potencial-energetico-de-la-biomasa-residual-en-colombia/
+- UPME PIBE Pacífico: https://www.upme.gov.co/simec/planeacion-energetica/pibe-pacifico/
 
 **Última actualización documental:** 2026-12-09.
