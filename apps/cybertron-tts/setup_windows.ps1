@@ -30,7 +30,7 @@ CYBERTRON_TTS_API_KEY=$secret
 MAX_TEXT_CHARS=12000
 SYNTHESIS_TIMEOUT_SECONDS=240
 TTS_OUTPUT_DIR=$PSScriptRoot\generated
-"@ | Set-Content -Encoding UTF8 ".env"
+"@ | Set-Content -Encoding ASCII ".env"
   Write-Host "Se creo .env con una clave privada. No la compartas ni la subas a GitHub." -ForegroundColor Yellow
 }
 
