@@ -1,0 +1,7 @@
+.env
+.venv/
+models/
+generated/
+__pycache__/
+*.pyc
+*.wav
