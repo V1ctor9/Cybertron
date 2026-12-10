@@ -1,22 +1,19 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import os
 import re
 import sys
+import wave
 from pathlib import Path
 
 from google import genai
+from google.genai import types
 
 
-DEFAULT_MODEL = "gemini-3.8-flash-tts"
+DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
 DEFAULT_VOICE = "Leda"
-DEFAULT_STYLE = (
-    "Narración infantil en español latinoamericano, cálida, cercana y expresiva; "
-    "ritmo pausado y claro, pronunciación natural, tono amable de cuentacuentos; "
-    "transmite asombro y ternura sin exagerar ni sonar artificial."
-)
+DEFAULT_LANGUAGE = "es-US"
 
 
 def safe_name(value: str) -> str:
@@ -33,7 +30,7 @@ def main() -> int:
     parser.add_argument("--output-name", help="Nombre del WAV de salida.")
     parser.add_argument("--model", default=os.getenv("GEMINI_TTS_MODEL", DEFAULT_MODEL))
     parser.add_argument("--voice", default=os.getenv("GEMINI_TTS_VOICE", DEFAULT_VOICE))
-    parser.add_argument("--style", default=os.getenv("GEMINI_TTS_STYLE", DEFAULT_STYLE))
+    parser.add_argument("--language", default=os.getenv("GEMINI_TTS_LANGUAGE", DEFAULT_LANGUAGE))
     args = parser.parse_args()
 
     api_key = os.getenv("GEMINI_API_KEY")
@@ -51,45 +48,38 @@ def main() -> int:
         print("ERROR: el guion está vacío.", file=sys.stderr)
         return 2
 
-    client = genai.Client(
-        api_key=api_key,
-        http_options={"api_version": "v1beta"},
-    )
+    try:
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model=args.model,
+            contents=transcript,
+            config=types.GenerateContentConfig(
+                response_modalities=["AUDIO"],
+                speech_config=types.SpeechConfig(
+                    language_code=args.language,
+                    voice_config=types.VoiceConfig(
+                        prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                            voice_name=args.voice,
+                        )
+                    ),
+                ),
+            ),
+        )
+    except Exception as exc:
+        print(f"ERROR: falló la solicitud a Gemini TTS: {exc}", file=sys.stderr)
+        return 1
 
-    interaction = client.interactions.create(
-        model=args.model,
-        input=[{
-            "type": "user_input",
-            "content": [{
-                "type": "text",
-                "text": transcript,
-                "annotations": [{
-                    "type": "speech_metadata",
-                    "style": args.style,
-                }],
-            }],
-        }],
-        response_format={"type": "audio"},
-        generation_config={
-            "speech_config": [
-                {"voice": args.voice},
-            ],
-        },
-    )
+    audio_data = None
+    for candidate in response.candidates or []:
+        for part in candidate.content.parts or []:
+            if part.inline_data and part.inline_data.data:
+                audio_data = part.inline_data.data
+                break
+        if audio_data:
+            break
 
-    audio_data = getattr(getattr(interaction, "output_audio", None), "data", None)
     if not audio_data:
         print("ERROR: Gemini no devolvió datos de audio.", file=sys.stderr)
-        return 1
-
-    try:
-        audio_bytes = base64.b64decode(audio_data, validate=True)
-    except (ValueError, TypeError) as exc:
-        print(f"ERROR: respuesta de audio Base64 no válida: {exc}", file=sys.stderr)
-        return 1
-
-    if len(audio_bytes) < 44 or audio_bytes[:4] != b"RIFF" or audio_bytes[8:12] != b"WAVE":
-        print("ERROR: Gemini devolvió un archivo que no tiene cabecera WAV válida.", file=sys.stderr)
         return 1
 
     output_dir = Path(args.output_dir)
@@ -98,11 +88,26 @@ def main() -> int:
     if not output_name.lower().endswith(".wav"):
         output_name += ".wav"
     destination = output_dir / output_name
-    destination.write_bytes(audio_bytes)
+
+    try:
+        # Gemini 2.5 Flash TTS returns raw 24 kHz, 16-bit, mono PCM.
+        with wave.open(str(destination), "wb") as wav_file:
+            wav_file.setnchannels(1)
+            wav_file.setsampwidth(2)
+            wav_file.setframerate(24000)
+            wav_file.writeframes(audio_data)
+    except (wave.Error, OSError) as exc:
+        print(f"ERROR: no se pudo escribir el WAV: {exc}", file=sys.stderr)
+        return 1
+
+    if destination.stat().st_size <= 44:
+        destination.unlink(missing_ok=True)
+        print("ERROR: el WAV generado está vacío o incompleto.", file=sys.stderr)
+        return 1
 
     print(f"Audio WAV generado: {destination}")
-    print(f"Modelo: {args.model} | Voz: {args.voice}")
-    print(f"Tamaño: {len(audio_bytes)} bytes")
+    print(f"Modelo: {args.model} | Voz: {args.voice} | Idioma: {args.language}")
+    print(f"Tamaño: {destination.stat().st_size} bytes")
     return 0
 
 
