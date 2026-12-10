@@ -1,0 +1,82 @@
+name: Semillitas — Gemini Cloud TTS
+
+on:
+  push:
+    paths:
+      - "semillitas/approved/*.txt"
+  workflow_dispatch:
+    inputs:
+      script_file:
+        description: "Ruta del guion aprobado dentro de semillitas/approved/"
+        required: true
+        default: "semillitas/approved/episodio-001.txt"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semillitas-gemini-tts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/semillitas-gemini-tts/requirements.txt
+
+      - name: Install Gemini SDK
+        run: python -m pip install -r apps/semillitas-gemini-tts/requirements.txt
+
+      - name: Generate audio for approved script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCRIPT_FILE_INPUT: ${{ inputs.script_file }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p generated-audio
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            mapfile -t scripts < <(printf '%s\n' "$SCRIPT_FILE_INPUT")
+          else
+            mapfile -t scripts < <(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" --diff-filter=AM | grep -E '^semillitas/approved/[^/]+\.txt$' || true)
+          fi
+
+          if [[ ${#scripts[@]} -eq 0 ]]; then
+            echo "No se encontró ningún guion .txt aprobado para procesar."
+            exit 1
+          fi
+
+          for script in "${scripts[@]}"; do
+            case "$script" in
+              semillitas/approved/*.txt) ;;
+              *) echo "Ruta no permitida: $script"; exit 1 ;;
+            esac
+            if [[ ! -f "$script" ]]; then
+              echo "No existe el guion: $script"
+              exit 1
+            fi
+            output_name="$(basename "${script%.txt}").wav"
+            python apps/semillitas-gemini-tts/generate_tts.py \
+              --input "$script" \
+              --output-dir generated-audio \
+              --output-name "$output_name"
+          done
+
+      - name: Upload generated WAV files
+        uses: actions/upload-artifact@v4
+        with:
+          name: semillitas-audio-${{ github.run_number }}
+          path: generated-audio/*.wav
+          if-no-files-found: error
+          retention-days: 7
