@@ -9,15 +9,18 @@ Generador de narración en la nube para los guiones aprobados de Semillitas. Usa
 3. Crea el secreto con el nombre exacto `GEMINI_API_KEY` y pega allí la clave.
 4. No pegues la clave en ChatGPT, en archivos del repositorio, en incidencias ni en commits.
 
-El nivel gratuito publicado por Google incluye generación TTS sin coste para los modelos compatibles. Tiene límites de uso sujetos a cambios. En el nivel gratuito Google indica que el contenido puede utilizarse para mejorar sus productos; no envíes datos personales, privados o sensibles a esta API.
+Google indica que los proyectos elegibles pueden usar la capa gratuita de Gemini API sin configurar facturación. La disponibilidad de la capa gratuita depende del proyecto y puede variar. **Si AI Studio muestra que la capa gratuita no está disponible, detente: no añadas tarjeta ni actives facturación para este flujo.**
+
+Para el modelo TTS elegido, Google publica uso sin coste en la capa gratuita, sujeto a cuotas y límites. Google también indica que el contenido enviado en la capa gratuita puede utilizarse para mejorar sus productos. Envía únicamente guiones públicos/no sensibles; no incluyas datos personales ni confidenciales. Consulta la página de precios vigente antes de cualquier cambio.
 
 ## Voz inicial
 
-- Modelo: `gemini-3.8-flash-tts`.
-- Voz: `Leda` (descrita por Google como “Youthful”).
-- Estilo: narración infantil cálida, clara, pausada y expresiva en español latinoamericano.
+- Modelo: `gemini-2.5-flash-preview-tts`.
+- Voz: `Leda`.
+- Idioma solicitado: `es-US` (español de Estados Unidos; la pronunciación debe revisarse escuchando la muestra).
+- Salida: WAV, PCM mono, 24 kHz, 16 bits.
 
-La voz y el estilo son valores iniciales para la primera prueba; se pueden ajustar después de escuchar una muestra. El idioma se detecta automáticamente a partir del guion.
+La voz y el idioma son valores iniciales para la primera prueba. No se considera validada la calidad del español latinoamericano hasta escuchar el audio real.
 
 ## Flujo automatizado
 
@@ -51,8 +54,10 @@ python apps/semillitas-gemini-tts/generate_tts.py --input semillitas/approved/ep
 
 ## Límites y privacidad
 
-- El nivel gratuito tiene cuotas y límites que Google puede cambiar; no es una garantía de disponibilidad ilimitada.
-- El nivel gratuito indica que el contenido puede utilizarse para mejorar productos de Google. Evita incluir datos personales o confidenciales.
+- La capa gratuita tiene cuotas y límites que Google puede cambiar; no garantiza disponibilidad ilimitada.
+- La elegibilidad de la capa gratuita depende del proyecto. Si exige facturación o tarjeta, no continúes con este procedimiento.
+- Google indica que el contenido de la capa gratuita puede utilizarse para mejorar sus productos. No envíes datos personales ni confidenciales.
 - El audio queda como artefacto de GitHub Actions durante 7 días; descarga y archiva el WAV si se necesita conservarlo.
 - Este flujo no publica vídeos ni accede a YouTube/HeyGen. Solo produce el WAV.
+- ChatGPT no recibe ni almacena la clave API. GitHub Actions la lee desde el secreto configurado por el propietario del repositorio.
 - No se incluye ninguna clave API en el código.
