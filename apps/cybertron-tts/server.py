@@ -94,7 +94,7 @@ def synthesize(request: SpeechRequest):
     try:
         # One synthesis at a time keeps CPU and memory use predictable on low-spec PCs.
         with ENGINE_LOCK:
-            result = subprocess.run(command, input=text, text=True, capture_output=True,
+            result = subprocess.run(command, input=text, text=True, encoding="utf-8", capture_output=True,
                                     timeout=SYNTHESIS_TIMEOUT, check=False, cwd=str(BASE_DIR))
         if result.returncode != 0 or not output_path.is_file():
             detail = (result.stderr or result.stdout or "Piper failed without details.")[-1200:]
