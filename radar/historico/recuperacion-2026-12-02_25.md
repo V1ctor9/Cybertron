@@ -67,3 +67,19 @@ Esto no significa que esos días carecieran de hallazgos; significa que el conte
 Cada ejecución diaria debe terminar en un archivo fechado bajo radar/historico/AAAA-MM-DD-informe-diario.md y un enlace desde radar/README.md. La entrega solo se considera almacenada cuando el archivo se puede leer de vuelta desde GitHub y se registra su URL y commit SHA. Si la ejecución falla, registrar el fallo sin inventar hallazgos. GitLab queda para expedientes de desarrollo autorizados; no se usa como espejo de los informes diarios.
 
 **Estado global:** recuperación parcial. No afirmar que todos los informes del periodo están almacenados hasta recuperar y verificar cada uno.
+
+## Actualización de investigación y almacenamiento — 25-12-2026 (segunda revisión)
+
+Se amplió el archivo diario existente con una adenda documental posterior a la ejecución programada. No se creó un segundo informe con el mismo día.
+
+- [Informe diario 25 dic, con adenda](2026-12-25-informe-diario.md)
+- [Ficha Alfred/OpenUltron y shortlist](../areas/alfred-openultron-modelos-locales.md)
+- [Ficha geoespacial, GEDI y ATL08](../areas/geoespacial-amazonia-ojo-de-dios.md)
+- [Ficha Atlas, Materials y Corporate Intelligence](../areas/atlas-materials-corporate.md)
+- [Ficha ciencia y UAP](../areas/ciencia-astronomia-uap.md)
+
+**Cambios documentados:** LFM2.5-350M; Qwen3.5-0.8B GGUF; auditoría de dependencias, configuración de modelo, memoria y telemetría de OpenUltron; geometría y acceso GEDI/ATL08/OpenTopography; PDF oficial V1.0 de guía de contratación IA; mapa geológico SGC V2023; existencia del informe AARO FY2025.
+
+**Limitaciones conservadas:** no hay benchmark en el PC, CPU exacta pendiente, no se midió RAM de OpenUltron, cobertura de La Lindosa/Cerro Azul no consultada, guía colombiana con fecha del PDF incompleta y análisis AARO pendiente. No se descargó, instaló, ejecutó ni publicó nada externo.
+
+**Verificación GitHub:** tras cada actualización se debe leer de vuelta el archivo y guardar URL/commit SHA en el cierre del informe. La lista de commits se conserva en el registro de esta conversación; no se afirma verificación hasta completar la lectura posterior de todos los archivos.
