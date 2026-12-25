@@ -44,3 +44,22 @@ Proyecto civil y ambiental, no militar. No usar datos para targeting, vigilancia
 - Documentar licencias, fechas, resolución y restricciones.
 - Evaluar necesidad de Earthdata Login antes del acceso operativo.
 - No descargar ni procesar grandes conjuntos sin autorización.
+
+## 6. GEDI y comparación geométrica con ICESat-2 (25-12-2026)
+
+- GEDI L2A V003: producto HDF5 a nivel de huella; huella promedio aproximada de 25 m; ocho haces y métricas derivadas de formas de onda, incluidas elevación del terreno, altura de copa y métricas relativas.
+- GEDI L2B: métricas de cobertura y perfiles verticales de vegetación; también nivel de huella, no una malla continua.
+- ICESat-2 ATL08: segmentos de aproximadamente 100 m a lo largo de trayectorias; la longitud/estructura varía con señal y producto.
+- OpenTopography ofrece datos LiDAR alojados y DEM globales/regionales, pero el acceso de alta resolución está sujeto a límites de cuenta y reglas académicas. Para usuarios académicos internacionales puede requerirse solicitud de acceso.
+
+Fuentes:
+- NASA GEDI L2A V003: https://data.nasa.gov/dataset/gedi-l2a-elevation-and-height-metrics-data-global-footprint-level-v003
+- GEDI catálogo y acceso: https://gedi.umd.edu/data/download/
+- GEDI productos: https://gedi.umd.edu/data/products/
+- NSIDC ATL08: https://nsidc.org/openaltimetry/about
+- OpenTopography: https://opentopography.org/start
+- Política de acceso: https://opentopography.org/about/subscriptions
+
+**Regla de interpretación:** GEDI/ATL08 son observaciones orbitales discontinuas, no una nube LiDAR aerotransportada. Comprobar intersección real de huellas/trayectorias, fechas, calidad, vacíos y resolución en el polígono. Una huella no confirma una estructura arqueológica ni permite cartografiarla sin validación experta. No publicar coordenadas sensibles.
+
+**Estado:** productos y geometría DOCUMENTADOS; cobertura real de La Lindosa/Cerro Azul PENDIENTE.
