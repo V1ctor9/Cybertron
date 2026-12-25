@@ -48,3 +48,13 @@ Estado: documento localizado; análisis pendiente. “No identificado” no impl
 3. Completar incertidumbres y DOI de exoplanetas heredados.
 4. Actualizar estado espectroscópico de AT 2026alym desde TNS.
 5. Leer y resumir el informe FY2025 de AARO, citando conclusiones y limitaciones.
+
+## 6. Actualización documental UAP — AARO FY2025 (25-12-2026)
+
+La página oficial de AARO lista el “Fiscal Year 2025 Consolidated Annual Report on Unidentified Anomalous Phenomena”, añadido el 20-07-2026:
+https://www.aaro.mil/Congressional-Press-Products/
+
+NASA mantiene como informe final del estudio independiente el publicado el 14-09-2023:
+https://science.nasa.gov/uap/
+
+**Estado:** existencia y fecha de incorporación del informe AARO DOCUMENTADAS; lectura integral, síntesis de casos explicados/no resueltos y contraste de conclusiones PENDIENTES. “No identificado” no equivale a origen extraterrestre.
