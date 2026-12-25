@@ -1,22 +1,32 @@
 # Radar Tecnológico de Cybertron
 
-Corte documental: 25 de diciembre de 2026  
-Repositorio: V1ctor9/Cybertron  
-Rama: research/catalogo-open-source  
-Estado: recuperación histórica parcial; documentación inicial incorporada.
+**Corte documental:** 25 de diciembre de 2026  
+**Repositorio:** V1ctor9/Cybertron  
+**Rama:** research/catalogo-open-source  
+**Estado:** archivos históricos recuperados y verificados parcialmente; no todos los informes diarios antiguos están disponibles.
 
-## Propósito
-Este directorio reúne resultados recuperados del Radar, con enlaces a fuentes originales, estado de evidencia, riesgos, tareas y límites. Una ejecución programada no equivale a un archivo versionado.
+## Índice de informes diarios e históricos
 
-## Documentos
-- [Recuperación histórica y cronología](historico/recuperacion-2026-12-02_25.md)
-- [Software abierto, agentes y seguridad](areas/software-abierto-agentes-seguridad.md)
+- [Registro inicial parcial — 21 nov](historico/2026-11-21-registro-inicial-parcial.md)
+- [Auditoría ARTEX y agentes — 5 dic](historico/2026-12-05-auditoria-artes-agentes.md)
+- [Informe diario — 9 dic](historico/2026-12-09-informe-diario.md)
+- [Catálogo cósmico v1 — 10 dic](historico/2026-12-10-catalogo-cosmico-v1.md) · [CSV](historico/2026-12-10-catalogo-cosmico-v1.csv)
+- [Catálogo histórico v2 — 10 dic](historico/2026-12-10-catalogo-cosmico-v2.md) · [CSV](historico/2026-12-10-catalogo-cosmico-v2.csv)
+- [Informe recuperado — 11 dic](historico/2026-12-11-informe-diario-recuperado.md)
+- [Informe recuperado — 12 dic](historico/2026-12-12-informe-diario-recuperado.md)
+- [Informe recuperado — 13 dic](historico/2026-12-13-informe-diario-recuperado.md)
+- [Informe recuperado — 18 dic](historico/2026-12-18-informe-diario-recuperado.md)
+- [Informe diario — 25 dic](historico/2026-12-25-informe-diario.md)
+- [Estado de recuperación y cronología](historico/recuperacion-2026-12-02_25.md)
+
+## Documentación por área
+- [Software abierto, ARTEX, agentes y seguridad](areas/software-abierto-agentes-seguridad.md)
 - [Alfred, OpenUltron y modelos locales](areas/alfred-openultron-modelos-locales.md)
 - [Geoespacial, Amazonía y Ojo de Dios](areas/geoespacial-amazonia-ojo-de-dios.md)
 - [Ciencia, astronomía y UAP](areas/ciencia-astronomia-uap.md)
 - [Atlas, Materials y Corporate Intelligence](areas/atlas-materials-corporate.md)
 
-## Cobertura permanente
+## Cobertura permanente del Radar
 1. Cybertron, software abierto, agentes IA, automatización e infraestructura ligera.
 2. Canales YouTube y producción audiovisual; aprobación humana obligatoria antes de publicar o programar.
 3. AI Manager, ciberseguridad defensiva, ITIL/GLPI y auditoría.
@@ -32,7 +42,7 @@ Este directorio reúne resultados recuperados del Radar, con enlaces a fuentes o
 13. Acciones manuales y bloqueos por permisos.
 14. Alfred: modelos locales pequeños y auditoría de OpenUltron.
 
-## Reglas
+## Reglas de evidencia y operación
 - Separar fecha del evento, publicación y consulta cuando se conozcan.
 - Priorizar fuentes primarias y registrar contraste cuando exista.
 - Clasificar evidencia: hecho documentado, interpretación, análisis, hipótesis, pendiente o refutado.
@@ -40,9 +50,9 @@ Este directorio reúne resultados recuperados del Radar, con enlaces a fuentes o
 - Registrar licencias, costes, requisitos, riesgos y limitaciones.
 - No instalar, ejecutar, descargar, desplegar, modificar cuentas/repositorios ni publicar sin autorización expresa.
 - No registrar como completado algo sin prueba ni inferir cuotas.
-- Una entrega diaria solo se considera almacenada cuando existe un archivo en esta rama y se confirma el commit.
+- Una entrega diaria solo se considera almacenada cuando existe archivo en esta rama, lectura de vuelta y commit comprobado.
 
 ## Estado de recuperación
-El registro de automatización permite comprobar ejecuciones del 2 al 25 de diciembre de 2026, pero no devuelve el texto íntegro de cada informe anterior. Este paquete documenta los hallazgos cuyo contenido y enlaces se pudieron recuperar. Los días sin informe recuperable están señalados; no se rellenan con suposiciones.
+El historial de automatización confirma ejecuciones del 2 al 25 de diciembre, con el 22 como fallido. El contenido de todos esos días no se pudo recuperar. La cronología y las fechas con contenido disponible están detalladas en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
 
 GitHub es el inventario documental central. GitLab queda reservado para expedientes que requieran desarrollo, ramas de trabajo y revisión técnica; no se replica allí cada informe diario.
