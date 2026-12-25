@@ -1,6 +1,6 @@
 # Radar Tecnológico de Cybertron
 
-**Corte documental:** 25 de diciembre de 2026  
+**Corte documental:** 25 de diciembre de 2026 (adenda de investigación y fichas de área actualizadas)  
 **Repositorio:** V1ctor9/Cybertron  
 **Rama:** research/catalogo-open-source  
 **Estado:** archivos históricos recuperados y verificados parcialmente; no todos los informes diarios antiguos están disponibles.
@@ -16,7 +16,7 @@
 - [Informe recuperado — 12 dic](historico/2026-12-12-informe-diario-recuperado.md)
 - [Informe recuperado — 13 dic](historico/2026-12-13-informe-diario-recuperado.md)
 - [Informe recuperado — 18 dic](historico/2026-12-18-informe-diario-recuperado.md)
-- [Informe diario — 25 dic](historico/2026-12-25-informe-diario.md)
+- [Informe diario y adenda de investigación — 25 dic](historico/2026-12-25-informe-diario.md)
 - [Estado de recuperación y cronología](historico/recuperacion-2026-12-02_25.md)
 
 ## Documentación por área
