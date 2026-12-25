@@ -1,71 +1,69 @@
-# Recuperación histórica del Radar — 2 al 25 de diciembre de 2026
+# Recuperación histórica del Radar — diciembre de 2026
 
-Fecha de corte: 25-12-2026. Zona horaria de la automatización: America/Bogota.  
-Importante: estado de ejecución no equivale a informe íntegro recuperado.
+**Fecha de corte:** 25-12-2026  
+**Zona horaria:** America/Bogota  
+**Fuente de cronología:** registro de la automatización Radar tecnológico diario.  
+**Regla:** estado de ejecución no equivale a contenido de informe recuperado. No se rellenan días con hallazgos inventados.
 
-## 1. Cronología registrada
-El registro de la automatización muestra ejecuciones programadas:
-- 02 al 21 de diciembre: completadas.
-- 22 de diciembre: fallida.
-- 23, 24 y 25 de diciembre: completadas.
+## Archivos históricos disponibles en esta carpeta
 
-La automatización seguía activa. La siguiente ejecución figuraba para el 26-12-2026 a las 08:00, hora de Colombia, al consultar el estado el día 25.
+| Fecha | Archivo | Tipo de recuperación |
+|---|---|---|
+| 21 nov 2026 | [Registro inicial parcial](2026-11-21-registro-inicial-parcial.md) | Nombres de proyectos recuperados; faltan enlaces y detalles |
+| 05 dic 2026 | [Auditoría ARTEX y agentes](2026-12-05-auditoria-artes-agentes.md) | Copia amplia del documento original de biblioteca |
+| 09 dic 2026 | [Informe del 9 de diciembre](2026-12-09-informe-diario.md) | Copia del informe completo ya versionado en entradas |
+| 10 dic 2026 | [Catálogo cósmico v1](2026-12-10-catalogo-cosmico-v1.md) · [CSV v1](2026-12-10-catalogo-cosmico-v1.csv) | Artefactos originales recuperados |
+| 10 dic 2026 | [Catálogo histórico v2](2026-12-10-catalogo-cosmico-v2.md) · [CSV v2](2026-12-10-catalogo-cosmico-v2.csv) | Artefactos originales recuperados |
+| 11 dic 2026 | [Informe del 11 de diciembre](2026-12-11-informe-diario-recuperado.md) | Resumen parcial; no se recuperó el MD/CSV v3 original |
+| 12 dic 2026 | [Informe del 12 de diciembre](2026-12-12-informe-diario-recuperado.md) | Resumen parcial con DOI de estudio LiDAR |
+| 13 dic 2026 | [Informe del 13 de diciembre](2026-12-13-informe-diario-recuperado.md) | Resumen parcial con DOI JWST |
+| 18 dic 2026 | [Informe del 18 de diciembre](2026-12-18-informe-diario-recuperado.md) | Resumen parcial de hallazgos LiDAR, MAPHSA, NOMAD, GLPI, Materials y NASA |
+| 25 dic 2026 | [Informe del 25 de diciembre](2026-12-25-informe-diario.md) | Resultado completo recuperado del registro de la automatización, normalizado a Markdown |
 
-## 2. Contenido histórico recuperado
+## Cronología de ejecuciones registradas
 
-### A. Software abierto y agentes
-Se recuperó un documento de trabajo guardado en la biblioteca el 05-12-2026:
-- Comparación de siete variantes de ARTEX: ARTEX, ARTEX2, ARTEX3, ARTEX4, ARTEX5, ARTEX-Pro y artex-global.
-- Revisión adicional de ECC, browser-use y open-higgsfield-skills.
-- Comparación de procedencia, estructuras, commits, licencias y diferencias.
-- Riesgos de seguridad y recomendación de no integrar cambios hasta escoger la línea canónica.
-- No se preparó código ni se modificaron repositorios.
+El registro de la automatización contiene ejecuciones completadas los días 2–21 de diciembre, excepto el 22, que figura como fallida; 23, 24 y 25 de diciembre figuran completadas. También aparece una ejecución fallida el 28 de noviembre. El historial consultado tiene paginación adicional; la ausencia de otros días en la página no demuestra que no hubiera ejecuciones.
 
-Detalle: [Software abierto, agentes y seguridad](../areas/software-abierto-agentes-seguridad.md).
+### Fechas con contenido recuperado
+- **5 dic:** auditoría ARTEX y herramientas de agentes desde documento de biblioteca; no se confirmó que fuera la salida íntegra de la tarea programada.
+- **9 dic:** informe completo conservado en GitHub en entradas/2026-12-09-radar.md y copiado aquí.
+- **10 dic:** catálogo astronómico v1/v2 y sus CSV; son entregas del área científica, no necesariamente el informe general completo del día.
+- **11 dic:** Cosmic Discovery v3 (11 registros, 18 campos), MG B2016+112, Roman, Gaia DR4, 3I/ATLAS, UPME y ANM/SGC; reconstrucción parcial. No se recuperó el original v3 ni los enlaces/DOI de varios hallazgos.
+- **12 dic:** PURSUE novena entrega, LiDAR Brasil, ENSO, Roman L2, Gaia, EONET y UPME; reconstrucción parcial. El DOI de Nature se recuperó.
+- **13 dic:** Resolución ANM 4679, seis agendas MinCiencias y JWST GO 8155; reconstrucción parcial. DOI JWST recuperado.
+- **18 dic:** LiDAR de Valledupar/Manizales/Ciudad Perdida, MAPHSA, NOMAD, GLPI API V1, guía Colombia Compra Eficiente, minerales del Valle y NASA Exoplanet Archive; reconstrucción parcial.
+- **25 dic:** salida guardada de la automatización recuperada y documentada con más detalle.
 
-### B. Catálogo astronómico
-Se recuperaron artefactos locales creados el 10-12-2026:
-- Cybertron_Cosmic_Discovery_Catalogo_v1.md y CSV.
-- Cybertron_Cosmic_Discovery_Catalogo_Historico_v2.md.
-- Cybertron_Cosmic_Discovery_Registro_Historico_v2.csv.
+### Fechas sin contenido de informe recuperable en esta revisión
+- **2–4 dic:** ejecuciones registradas como completadas; texto del informe no recuperado.
+- **6–8 dic:** ejecuciones registradas como completadas; texto del informe no recuperado.
+- **14–17 dic:** ejecuciones registradas como completadas; no se recuperó contenido de los informes.
+- **19–21 dic:** ejecuciones registradas como completadas; no se recuperó contenido de los informes.
+- **22 dic:** ejecución registrada como fallida.
+- **23–24 dic:** ejecuciones registradas como completadas; texto de los informes no recuperado.
 
-Contienen Gaia DR4, candidatos a agujeros negros dormidos, exoplanetas y el transitorio AT 2026alym/ZTF26acjpzbu. El catálogo advierte que candidatos y objetos confirmados no deben mezclarse y que faltan referencias e incertidumbres para algunos parámetros.
+Esto no significa que esos días carecieran de hallazgos; significa que el contenido no se pudo recuperar en esta revisión.
 
-Detalle: [Ciencia, astronomía y UAP](../areas/ciencia-astronomia-uap.md).
+## Otros hallazgos históricos recuperados
 
-### C. Informe recuperado del 25 de diciembre
-Hallazgos y estado:
-- NSIDC/NASA Earthdata Harmony: recorte de ATL08 V7 por polígono, fechas y variables; la cobertura efectiva de La Lindosa y Cerro Azul quedó pendiente.
-- OpenHands Software Agent SDK: versión identificada 1.73.1 y requisito declarado Python 3.12+; preseleccionado, sin instalación ni pruebas.
-- Atlas: anuncio de nueve proyectos eólicos en La Guajira (~2,1 GW anunciados) y avance comunicado del 75 % de Línea Colectora (465 km); falta verificar proyectos y capacidad conectada.
-- Corporate Intelligence: guía colombiana de adquisición de soluciones IA, tratada como borrador pendiente de versión definitiva.
-- Ojo de Dios: NASA FIRMS documentado; integración bloqueada por MAP_KEY no solicitada.
-- UAP: no se analizó un nuevo expediente en esa ejecución.
-- Materials: sin evidencia primaria suficiente para atribuir reservas de esmeraldas, diamantes u otros materiales tecnológicos al Valle.
-- YouTube: sin novedad técnica contrastada; aprobación humana obligatoria.
-- GitHub: no se modificaron repositorios; no se revisaron íntegramente secretos, dependencias, reglas de protección o CI/CD.
+- **21 nov:** se conservan únicamente los nombres Projectmem, MCP Scanner, OpenTRAP, SEA-Stack, LocalEmu, LocalAI 5.0.1, SpectrAccess y Synctoon; no se recuperaron URLs ni conclusiones.
+- **9 dic:** PURSUE octava tanda (43 registros en índice secundario), ICESat-2/ATLAS V7, boletín IDEAM del 8 dic, NASA/JPL CNEOS y mapa metalogénico SGC/ANM 2022 (68 unidades, 14 cinturones, 57 distritos in situ y 31 aluviales). No se confirmaron sitios arqueológicos, reservas ni hipótesis extraterrestres.
+- **11 dic:** Cosmic Discovery v3 informó 11 registros; cinco designaciones quedaron pendientes de respaldo primario. MG B2016+112 se reportó a 175 pc (~570 años luz), sin confirmar binariedad; Roman publicó siete vistas iniciales; Gaia DR4 se citó con ~8.200 candidatos; 3I/ATLAS con diámetro modelado ~2,2 km (rango 1,78–3,20 km, no medición directa); UPME 5.462,71 MW (4.333,24 operación; 1.129,48 pruebas).
+- **12 dic:** PURSUE novena entrega (81 registros: 67 Guerra, 12 FAA, 2 NARA; 78 documentos y 3 audios; inspección individual pendiente). Estudio LiDAR brasileño: 432 estructuras, 396 no documentadas previamente, estimación 24.000–30.000, área 4.497 km² en Acre/Amazonas; DOI https://doi.org/10.1038/s41586-026-10835-7. No corresponde a Colombia. ENSO: >81% continuidad hasta T1-2027 y 58% neutralidad abril-junio, URL exacta pendiente. Roman llegó a L2 el 8 dic; Gaia ~9.600 candidatos; EONET 42 eventos (25 incendios, 11 hielo, 4 volcanes, 2 tormentas); UPME 5.462,71 MW, 637,85 MW distribuidos.
+- **13 dic:** Resolución ANM 4679 del 7 dic, Diario Oficial 53.175, sustituye 1006/2023; enlace oficial pendiente. Seis agendas MinCiencias 2026–2030 presentadas 4–6 dic; enlace pendiente. JWST GO 8155, ApJ Letters, 9 dic, 13 candidatos a llamaradas en 11 fuentes jóvenes de Orión; DOI https://doi.org/10.3847/2041-8213/aec1da.
+- **18 dic:** Valledupar MDT LiDAR 1 m / 5.429,8 ha; Manizales MDT 5 m / 44.086 ha; Ciudad Perdida ~671 ha; MAPHSA 32.596 registros y fase amazónica 2026–2029, base aún no pública; NOMAD offline Apache-2.0 (~4 GB RAM/5 GB almacenamiento) e IT-Nomad-Lab MIT; GLPI API V1 lectura por defecto; guía IA Colombia Compra Eficiente 2026, versión por confirmar; ANM Valle: caliza, cromo, bauxita y arena silícea; NASA anunció 11 planetas el 17 dic y catálogo 6.488. Enlace recuperado para Valledupar: https://www.colombiaenmapas.gov.co/?servicio=7234&t=23&u=0.
+- **25 dic:** ATL08 V7/Harmony, OpenHands SDK 1.73.1, proyectos eólicos de La Guajira, guía IA Colombia Compra Eficiente, FIRMS con MAP_KEY pendiente y líneas de materiales, YouTube, UAP y seguridad de repositorios. Véase el informe fechado.
 
-Enlaces:
-- NSIDC Harmony/ICESat-2: https://nsidc.org/data/user-resources/help-center/what-subsetting-and-reformatting-services-are-available-icesat-2-data
-- Aviso NSIDC 03-12-2026: https://nsidc.org/data/user-resources/data-announcements/user-notice-variable-subsetting-now-available-select-atlasicesat-2-data-sets
-- OpenHands SDK: https://github.com/All-Hands-AI/OpenHands
-- NASA FIRMS: https://firms.modaps.eosdis.nasa.gov/
-- AARO: https://www.aaro.mil/Congressional-Press-Products/
+## Artefactos documentales por área
 
-## 3. Qué no se pudo recuperar
-Aunque el registro de la automatización marca ejecuciones completadas, el contenido íntegro de los informes del 2 al 24 de diciembre no está disponible en el resultado histórico consultado. La búsqueda de archivos de la biblioteca tampoco encontró un conjunto de informes diarios completos por fecha.
+- [Software abierto, ARTEX, agentes y seguridad](../areas/software-abierto-agentes-seguridad.md)
+- [Alfred, OpenUltron y modelos pequeños](../areas/alfred-openultron-modelos-locales.md)
+- [Geoespacial, Amazonía y Ojo de Dios](../areas/geoespacial-amazonia-ojo-de-dios.md)
+- [Ciencia, astronomía y UAP](../areas/ciencia-astronomia-uap.md)
+- [Atlas, Materials y Corporate Intelligence](../areas/atlas-materials-corporate.md)
 
-Esto no significa que esos días carecieran de hallazgos; significa que el texto de esos informes no se pudo recuperar en esta revisión. El día 22 figura como fallido.
+## Regla de almacenamiento futuro
 
-## 4. Artefactos documentales relacionados
-- Auditoría y comparativa ARTEX/agentes: archivo de biblioteca “Markdown pegado.md”, cargado 05-12-2026.
-- Catálogo astronómico v1 y CSV: cargados 10-12-2026.
-- Catálogo astronómico histórico v2 y registro CSV: cargados 10-12-2026.
-Estos artefactos son documentos locales de la biblioteca; este índice de GitHub no afirma que los binarios se hayan subido también.
+Cada ejecución diaria debe terminar en un archivo fechado bajo radar/historico/AAAA-MM-DD-informe-diario.md y un enlace desde radar/README.md. La entrega solo se considera almacenada cuando el archivo se puede leer de vuelta desde GitHub y se registra su URL y commit SHA. Si la ejecución falla, registrar el fallo sin inventar hallazgos. GitLab queda para expedientes de desarrollo autorizados; no se usa como espejo de los informes diarios.
 
-## 5. Acciones de recuperación pendientes
-1. Recuperar desde conversaciones originales los informes completos de días 2–24 que no están incluidos aquí.
-2. Extraer hallazgos, URLs, licencias, riesgos, tareas y estados sin duplicar.
-3. Crear archivo fechado por ejecución recuperada y actualizar el índice.
-4. Para cada ejecución futura, guardar el informe en esta rama y comprobar el commit.
-5. Mantener GitLab para expedientes de desarrollo, no como espejo automático de informes.
+**Estado global:** recuperación parcial. No afirmar que todos los informes del periodo están almacenados hasta recuperar y verificar cada uno.
