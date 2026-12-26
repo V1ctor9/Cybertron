@@ -61,3 +61,13 @@ No se instaló ni ejecutó software. No se preparó código ni se modificaron re
 
 ## 4. Siguiente paso
 Decidir entre BaaRai/ARTEX (madurez técnica observada) y RuoJi6/ARTEX (procedencia del mantenedor). Solo después preparar propuesta aislada, con revisión y autorización expresa.
+
+## 5. LightAgent v1.0.0 — preselección documental (26-12-2026)
+
+Repositorio tercero confirmado: https://github.com/wanxingai/LightAgent  
+Release v1.0.0 (15-11-2026): https://github.com/wanxingai/LightAgent/releases  
+Licencia declarada: Apache-2.0.
+
+Framework Python modular con herramientas, MCP, memoria opcional, LightSwarm, LightFlow, LightDAG y runtime durable con políticas/aprobaciones. La documentación indica que no incluye sandbox de código integrado; los efectos externos requieren idempotencia y controles externos. Los extras (MCP, Mem0, tracing, storage, signing) agregan dependencias y algunos servicios.
+
+Estado: PRESELECCIONADO para auditoría comparativa, no aprobado ni probado para Cybertron. Pendiente revisar dependencias, aislamiento, permisos por herramienta, persistencia, proveedores, privacidad y consumo en PC modesto. No instalar ni ejecutar sin autorización.
