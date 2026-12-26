@@ -83,3 +83,16 @@ Se amplió el archivo diario existente con una adenda documental posterior a la 
 **Limitaciones conservadas:** no hay benchmark en el PC, CPU exacta pendiente, no se midió RAM de OpenUltron, cobertura de La Lindosa/Cerro Azul no consultada, guía colombiana con fecha del PDF incompleta y análisis AARO pendiente. No se descargó, instaló, ejecutó ni publicó nada externo.
 
 **Verificación GitHub:** tras cada actualización se debe leer de vuelta el archivo y guardar URL/commit SHA en el cierre del informe. La lista de commits se conserva en el registro de esta conversación; no se afirma verificación hasta completar la lectura posterior de todos los archivos.
+
+
+## Actualización de ejecución — 26-12-2026
+
+Se ejecutó nueva investigación documental y se archivó el informe diario completo:
+- [Informe diario 26 dic](2026-12-26-informe-diario.md)
+- [Ficha Alfred/OpenUltron actualizada](../areas/alfred-openultron-modelos-locales.md)
+
+**Novedades registradas:** shortlist compacta con Qwen3-0.6B GGUF, LFM2-350M, SmolLM2-135M/360M y Gemma 3 270M; comprobación de Ollama Windows y llama.cpp; auditoría documental del repositorio correcto codeWithNitish01/OpenUltron; release Android pre-release 1.0.7-test del 26 dic; distinción del homónimo devexsolutions/openultron.
+
+**Pendientes:** CPU exacta/build Windows; benchmark en español y medición real de RAM/velocidad; revisión detallada de permisos/telemetría/proveedores; cobertura geográfica ATL08 aún no consultada.
+
+**Almacenamiento:** archivo diario, README y ficha Alfred leídos de vuelta tras escritura. URLs y commit SHA se registran en el cierre de la ejecución. No se modificó main, código, workflows, secretos, protecciones, CI/CD ni GitLab.
