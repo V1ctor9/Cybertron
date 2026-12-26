@@ -17,7 +17,8 @@
 - [Informe recuperado — 13 dic](historico/2026-12-13-informe-diario-recuperado.md)
 - [Informe recuperado — 18 dic](historico/2026-12-18-informe-diario-recuperado.md)
 - [Informe diario — 25 dic](historico/2026-12-25-informe-diario.md)
-- [Informe diario — 26 dic](historico/2026-12-26-informe-diario.md)
+- [Informe diario — 26 dic (histórico Markdown conservado)](historico/2026-12-26-informe-diario.md)
+- [Informe diario — 26 dic (texto plano UTF-8)](historico/2026-12-26-informe-diario.txt)
 - [Estado de recuperación y cronología](historico/recuperacion-2026-12-02_25.md)
 
 ## Documentación por área
@@ -52,6 +53,7 @@
 - No instalar, ejecutar, descargar, desplegar, modificar cuentas/repositorios ni publicar sin autorización expresa.
 - No registrar como completado algo sin prueba ni inferir cuotas.
 - Una entrega diaria solo se considera almacenada cuando existe archivo en esta rama, lectura de vuelta y commit comprobado.
+- Los informes diarios nuevos se archivan como .txt UTF-8, uno por fecha. Los históricos .md previos se conservan sin conversión ni sobrescritura; no borrar ni mover duplicados sin orden explícita del usuario.
 
 ## Estado de recuperación
 El historial de automatización confirma ejecuciones registradas hasta el 25 de diciembre; el estado de la ejecución del 26 debe verificarse por separado. El contenido de todos esos días no se pudo recuperar. La cronología y las fechas con contenido disponible están detalladas en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
