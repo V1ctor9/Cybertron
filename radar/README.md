@@ -1,6 +1,6 @@
 # Radar Tecnológico de Cybertron
 
-**Corte documental:** 25 de diciembre de 2026 (adenda de investigación y fichas de área actualizadas)  
+**Corte documental:** 26 de diciembre de 2026 (informe diario y ficha Alfred/OpenUltron actualizados)  
 **Repositorio:** V1ctor9/Cybertron  
 **Rama:** research/catalogo-open-source  
 **Estado:** archivos históricos recuperados y verificados parcialmente; no todos los informes diarios antiguos están disponibles.
@@ -16,7 +16,8 @@
 - [Informe recuperado — 12 dic](historico/2026-12-12-informe-diario-recuperado.md)
 - [Informe recuperado — 13 dic](historico/2026-12-13-informe-diario-recuperado.md)
 - [Informe recuperado — 18 dic](historico/2026-12-18-informe-diario-recuperado.md)
-- [Informe diario y adenda de investigación — 25 dic](historico/2026-12-25-informe-diario.md)
+- [Informe diario — 25 dic](historico/2026-12-25-informe-diario.md)
+- [Informe diario — 26 dic](historico/2026-12-26-informe-diario.md)
 - [Estado de recuperación y cronología](historico/recuperacion-2026-12-02_25.md)
 
 ## Documentación por área
@@ -53,6 +54,6 @@
 - Una entrega diaria solo se considera almacenada cuando existe archivo en esta rama, lectura de vuelta y commit comprobado.
 
 ## Estado de recuperación
-El historial de automatización confirma ejecuciones del 2 al 25 de diciembre, con el 22 como fallido. El contenido de todos esos días no se pudo recuperar. La cronología y las fechas con contenido disponible están detalladas en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
+El historial de automatización confirma ejecuciones registradas hasta el 25 de diciembre; el estado de la ejecución del 26 debe verificarse por separado. El contenido de todos esos días no se pudo recuperar. La cronología y las fechas con contenido disponible están detalladas en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
 
 GitHub es el inventario documental central. GitLab queda reservado para expedientes que requieran desarrollo, ramas de trabajo y revisión técnica; no se replica allí cada informe diario.
