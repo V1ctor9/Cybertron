@@ -96,3 +96,18 @@ Se ejecutó nueva investigación documental y se archivó el informe diario comp
 **Pendientes:** CPU exacta/build Windows; benchmark en español y medición real de RAM/velocidad; revisión detallada de permisos/telemetría/proveedores; cobertura geográfica ATL08 aún no consultada.
 
 **Almacenamiento:** archivo diario, README y ficha Alfred leídos de vuelta tras escritura. URLs y commit SHA se registran en el cierre de la ejecución. No se modificó main, código, workflows, secretos, protecciones, CI/CD ni GitLab.
+
+
+## Actualización de ejecución — 26-12-2026 (informe en texto plano)
+
+Se realizó una revisión documental adicional y se archivó un informe nuevo en formato de texto plano UTF-8:
+- [Informe diario 26 dic — TXT](2026-12-26-informe-diario.txt)
+- [Informe diario 26 dic — Markdown previo, conservado sin cambios](2026-12-26-informe-diario.md)
+
+El histórico Markdown de 26-12-2026 ya existía (10.367 bytes) y se preservó sin sobrescribirlo ni convertirlo. Se creó un archivo TXT separado para cumplir la regla de formato vigente. El índice [radar/README.md](../README.md) ahora enlaza ambas piezas y distingue el archivo Markdown histórico del nuevo informe TXT.
+
+**Novedades documentadas en esta revisión:** ICANH Geovisor y tutorial; GEDI L2A V003 con metadatos NASA actualizados el 22-12-2026; estado de ATL08 V7 y su carácter de muestreo orbital; fuentes Copernicus Sentinel-1/2; Qwen3-0.6B GGUF; requisitos Windows de OpenUltron; LightAgent v1.0.0; política de divulgación de IA de YouTube; fuentes oficiales CNEOS/Sentry, SGC y UPME/MinEnergía.
+
+**Limitaciones:** no se descargaron ni procesaron datasets; no se analizaron polígonos de La Lindosa/Cerro Azul; no se generaron anomalías propias; no se midió ningún modelo en el PC; no se instaló ni ejecutó software. El contenido del informe es documental y las tareas geoespaciales y de benchmark siguen pendientes.
+
+**Almacenamiento:** se creó el TXT en la rama `research/catalogo-open-source`, se actualizó el índice y se añadió esta entrada de cronología. La verificación final requiere lectura de vuelta de los tres archivos y comprobación de sus URLs y SHA de commit.
