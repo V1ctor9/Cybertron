@@ -137,3 +137,25 @@ No se encontró una medición reproducible de tokens/s o RAM en el hardware del 
 - Auditar permisos del servidor/HUD, APIs, acceso a archivos, micrófono, cámara, navegador, telemetría y proveedores.
 
 **Estado al 26-12:** modelos y requisitos DOCUMENTADOS; shortlist PRESELECCIONADA; compatibilidad funcional, RAM y velocidad en el PC NO VERIFICABLES. Nada instalado, descargado ni ejecutado.
+
+
+## 8. Actualización de revisión — Qwen3 GGUF, llama.cpp y OpenUltron (26-12-2026)
+
+### Qwen3-0.6B GGUF
+Model card oficial: https://huggingface.co/Qwen/Qwen3-0.6B-GGUF
+- 0,6B parámetros; contexto declarado 32.768.
+- Artefacto Q8_0 de 639 MB.
+- Licencia Apache-2.0.
+- Model card declara soporte multilingüe (100+ idiomas) y capacidad de integración con herramientas; no equivale a benchmark en español ni garantiza tool calling robusto.
+- No hay medición de RAM total, latencia o tokens/s en el PC objetivo.
+
+### llama.cpp
+Repositorio: https://github.com/ggml-org/llama.cpp
+Releases: https://github.com/ggml-org/llama.cpp/releases
+La página de releases consultada lista builds Windows x64 CPU y OpenVINO. Backend OpenVINO: https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/OPENVINO.md. La compatibilidad concreta depende de la CPU Intel exacta y de las instrucciones disponibles.
+
+### OpenUltron Windows
+Guía Windows nativo: https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/windows-native.md
+Declara Windows 10 1809+, Python 3.11–3.13, Git y aproximadamente 5 GB libres. Extensión nativa puede requerir Rust/Build Tools; Node se necesita para HUD y componentes relacionados. La selección de modelo local puede cambiarse mediante OMNIROUTE_LOCAL_FALLBACK, pero debe comprobarse chat template y soporte de herramientas.
+
+Estado: DOCUMENTADO. No se instaló ni descargó nada. RAM en reposo/activo, velocidad y compatibilidad funcional en el PC NO VERIFICABLES.
