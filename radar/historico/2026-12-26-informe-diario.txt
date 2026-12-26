@@ -1,0 +1,179 @@
+RADAR TECNOLÓGICO DE CYBERTRON
+Fecha: 26 de diciembre de 2026
+Zona horaria: America/Bogota (UTC-5)
+Repositorio de referencia: V1ctor9/Cybertron
+Rama documental: research/catalogo-open-source
+
+A. RESUMEN EJECUTIVO
+Esta entrega es una revisión documental y de fuentes oficiales. No se descargaron datasets, no se procesaron imágenes satelitales, no se ejecutaron modelos, no se instalaron herramientas y no se modificó software del PC. No hay candidatos arqueológicos propios nuevos ni anomalías geoespaciales propias verificadas.
+
+Hallazgos útiles:
+1. ICANH dispone de Geovisor con capas de sitios registrados, áreas arqueológicas protegidas, parques, arqueología preventiva, investigaciones y hallazgos. Su tutorial publicado el 9-02-2026 explica capas, consultas, descargas y dashboard.
+2. NASA publicó metadatos actualizados para GEDI L2A V003 (última actualización de catálogo 22-12-2026). Producto de huellas LiDAR orbitales de ~25 m; cobertura 51,6°N–51,6°S. GEDI no es cobertura continua ni reemplaza LiDAR aerotransportado.
+3. Qwen3-0.6B GGUF tiene artefacto Q8_0 de 639 MB y licencia Apache-2.0; contexto declarado 32.768 tokens y soporte multilingüe en más de 100 lenguas. No se conoce RAM total ni rendimiento en el PC.
+4. OpenUltron correcto es codeWithNitish01/OpenUltron. Su guía Windows nativo declara Windows 10 1809+, Python 3.11–3.13, Git y alrededor de 5 GB libres; Node y Rust se requieren según módulos. Sigue sin existir medición en el equipo de 8 GB.
+5. LightAgent v1.0.0 (wanxingai/LightAgent, Apache-2.0) es un framework multiagente con ejecución durable, políticas y aprobaciones. La propia documentación advierte que no incluye sandbox de código integrado y que efectos externos requieren idempotencia. Preselección documental, no candidato aprobado.
+6. YouTube requiere declarar contenido sintético/alterado que parezca realista en los casos descritos por su política; animación no realista y asistencia de guion no requieren necesariamente etiqueta. Mantener revisión humana previa.
+
+B. NOVEDADES Y EVIDENCIA
+
+B1. ARQUEOLOGÍA PREDICTIVA — PRIORIDAD COLOMBIA
+Estado del trabajo propio: DOCUMENTACIÓN Y METADATOS; NO SE EJECUTÓ ANÁLISIS GEOESPACIAL.
+
+ICANH Geovisor
+Fuente oficial: https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh
+Tutorial oficial (9-02-2026): https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia
+El Geovisor ofrece sitios registrados, áreas arqueológicas protegidas, parques, proyectos de arqueología preventiva, investigaciones, hallazgos fortuitos y autorizaciones. El tutorial describe consulta de capas, simbología, mediciones, carga/descarga de datos y dashboard. Utilidad: construir capa de exclusión/contraste y evitar presentar como inéditos sitios ya inventariados.
+Estado: DOCUMENTADO. No se consultaron polígonos ni se descargaron capas.
+
+La Lindosa / Cerro Azul
+Fuente ICANH sobre la declaratoria (29-05-2018): https://www.icanh.gov.co/prensa/actualidad-icanh/lindosa-nueva-area-arqueologica-colombia
+El ICANH describe ocho zonas declaradas Área Arqueológica Protegida, con 893 ha entre áreas directas y de influencia. Esto es antecedente conocido, no descubrimiento de Cybertron.
+Plan de Manejo Arqueológico (PDF oficial): https://www.icanh.gov.co/wp-content/uploads/2026/07/PMA-La-Lindosa-Final-2018.pdf
+El documento contiene mapas de Cerro Azul y referencias de relieve/drenaje y evidencias registradas. Es una fuente valiosa para orientar revisión territorial general, pero no permite inferir nuevas estructuras sin comparar datasets y antecedentes.
+Estado: DOCUMENTADO; comparación geoespacial pendiente.
+
+GEDI L2A V003
+Fuente NASA: https://data.nasa.gov/dataset/gedi-l2a-elevation-and-height-metrics-data-global-footprint-level-v003
+Metadatos de NASA Open Data indican última actualización 22-12-2026; producto de huellas con diámetro promedio aproximado de 25 m, en HDF5, con elevación del terreno, altura de copa y métricas de estructura vertical. Cobertura orbital entre 51,6°N y 51,6°S. GEDI fue retirado temporalmente y reanudó operaciones en abril de 2024; hay que comprobar fechas y vacíos de adquisición por polígono.
+Catálogo GEDI: https://gedi.umd.edu/data/products/
+El catálogo GEDI señala V003; la tabla de disponibilidad pública consultada llega a la semana de misión 343 (9-07-2025), mientras que otras entregas más recientes figuran como recibidas pero no necesariamente públicas. No asumir que todo lo recibido está accesible.
+Estado: PRODUCTO DOCUMENTADO; cobertura de La Lindosa/Cerro Azul NO COMPROBADA.
+
+ICESat-2 ATL08 V7
+Fuente de productos NASA: https://icesat-2.gsfc.nasa.gov/science/data-products
+ATL08 proporciona altura de terreno incluyendo dosel, con longitudes de segmento variables según señal y mediciones a lo largo de trayectorias; no es cobertura espacial continua.
+Aviso NSIDC V7 (26-08-2025): https://nsidc.org/data/user-resources/data-announcements/new-version-release-atlasicesat-2-select-along-track-products
+La ficha acumulativa ya documenta servicios Harmony y subsetting; la cobertura real del polígono aún no está consultada.
+Estado: DOCUMENTADO; consulta de trayectorias pendiente.
+
+Sentinel-1 y Sentinel-2
+Copernicus Sentinel-1: https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1
+Sentinel-1 es SAR C-band, día/noche y apto para observar con nubosidad; Sentinel-1C reemplazó a Sentinel-1B y sus datos están disponibles desde enero de 2025 según la ficha consultada.
+Archivo público Sentinel-1 en AWS: https://registry.opendata.aws/sentinel-1/
+Sentinel-2 AWS: https://registry.opendata.aws/sentinel-2/
+Sentinel-2 aporta observación óptica con revisita global frecuente; la nubosidad amazónica limita ventanas despejadas.
+Estado: fuentes de datos DOCUMENTADAS; no se consultó cobertura de áreas ni se descargó imagen.
+
+Conclusión arqueológica
+No se reporta anomalía candidata propia, candidato contrastado ni sitio nuevo. Próximo paso documental: definir polígonos generales no sensibles y matriz de disponibilidad/cobertura para ICANH, GEDI L2A V003, ATL08 V7, Sentinel-1/2 y MDT/DEM. El procesamiento solo se hará tras autorización específica. Proteger coordenadas sensibles y no confundir anomalías con sitios arqueológicos.
+
+B2. ALFRED — MODELOS ULTRALIGEROS Y OPENULTRON
+Qwen3-0.6B GGUF
+Model card oficial: https://huggingface.co/Qwen/Qwen3-0.6B-GGUF
+0,6B parámetros; contexto declarado 32.768; model card declara más de 100 idiomas y capacidad de instrucciones/herramientas. Artefacto Q8_0: 639 MB; licencia Apache-2.0. El archivo no equivale a memoria RAM total.
+Estado: DOCUMENTADO; rendimiento español, tokens/s, RAM y tool calling en hardware del usuario NO VERIFICADOS.
+
+Gemma 3 270M
+Model card: https://huggingface.co/google/gemma-3-270m
+270M parámetros, 32K contexto para tamaño 270M según la ficha de la familia. Usa términos de Gemma propios, no Apache-2.0. No hay evidencia suficiente en esta revisión de uso fiable como agente con herramientas en español.
+Estado: DOCUMENTADO; candidato secundario/experimental.
+
+llama.cpp
+Repositorio: https://github.com/ggml-org/llama.cpp
+Releases: https://github.com/ggml-org/llama.cpp/releases
+La página de releases consultada lista builds Windows x64 CPU y otras variantes. El proyecto admite GGUF y ejecución local; el backend OpenVINO ofrece aceleración/optimización para CPUs, GPUs y NPUs Intel compatibles: https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/OPENVINO.md
+No se conoce el modelo de CPU Intel ni soporte concreto de instrucciones/OpenVINO. No instalar.
+Estado: DOCUMENTADO; compatibilidad del equipo pendiente.
+
+OpenUltron
+Repositorio correcto: https://github.com/codeWithNitish01/OpenUltron
+Guía Windows nativo: https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/windows-native.md
+Guía de instalación: https://codewithnitish01.github.io/OpenUltron/getting-started/installation/
+La guía Windows declara Windows 10 1809+, Python 3.11–3.13, Git y aproximadamente 5 GB libres; extensión nativa depende de Rust y Build Tools; Node se necesita para HUD y componentes relacionados. La guía de voz documenta fallback local Ollama y variable OMNIROUTE_LOCAL_FALLBACK para sustituir el modelo. No se midió RAM idle/active ni se probó en el PC.
+Estado: requisitos y arquitectura DOCUMENTADOS; consumo y compatibilidad real NO VERIFICABLES.
+
+B3. SOFTWARE ABIERTO / AGENTES
+LightAgent
+Repositorio tercero: https://github.com/wanxingai/LightAgent
+Release v1.0.0 (15-11-2026): https://github.com/wanxingai/LightAgent/releases
+Licencia Apache-2.0. Framework modular Python con herramientas, MCP, memoria opcional, LightSwarm, LightFlow, LightDAG y runtime durable con políticas/aprobaciones. El README advierte que no incluye sandbox de código integrado; llamadas externas requieren idempotencia, y el uso de extras puede sumar dependencias y servicios.
+Estado: PRESELECCIONADO para auditoría comparativa; no instalado, no ejecutado y no aprobado para Cybertron. No sustituye un sistema de permisos externo ni el control humano.
+
+B4. YOUTUBE / CANALES
+Política oficial de divulgación de IA: https://support.google.com/youtube/answer/14328491
+YouTube exige declarar contenido generado o alterado con IA que parezca realista, por ejemplo personas reales que parecen decir/hacer algo que no hicieron, alteraciones de eventos/lugares reales, escenas realistas inexistentes o música generada cuando sea foco principal. Asistencia de producción como guiones y escenas no realistas no requieren necesariamente declaración. Confirmar el caso concreto en el flujo de subida.
+Estado: REGLA DOCUMENTADA. No se creó, publicó ni programó contenido. Aprobación humana sigue siendo obligatoria.
+
+B5. OJO DE DIOS / PROTECCIÓN AMBIENTAL
+Sentinel-1 es pertinente para seguimiento de inundaciones, cambios de superficie y observación con nubosidad; Sentinel-2 para cobertura/vegetación en ventanas sin nubes. No se hizo análisis de Colombia ni alertas actuales.
+NASA FIRMS: https://firms.modaps.eosdis.nasa.gov/
+Pendiente histórico: la API requiere MAP_KEY; no se solicitó credencial ni se conectó servicio.
+Estado: datos públicos documentados; integración FIRMS BLOQUEADA por credencial/autorización.
+
+B6. CYBERTRON ATLAS
+Hoja de ruta oficial de eólica costa afuera de Colombia: https://minenergia.gov.co/es/micrositios/energ%C3%ADa-e%C3%B3lica-costa-afuera/temas-de-inter%C3%A9s/hoja-de-ruta/
+La página del Ministerio ofrece hoja de ruta, versión en inglés, presentación y resumen ejecutivo. Se trata de recurso ya conocido en la línea, no de un nuevo proyecto en operación. No se encontró en esta revisión una actualización oficial suficientemente nueva que permita cambiar el estado de proyectos eólicos previamente registrados.
+Pendiente vigente: ficha individual por proyecto, separando capacidad anunciada, permisos, financiación, conexión, construcción y operación.
+Estado: DOCUMENTADO; actualización de proyectos concretos pendiente.
+
+B7. CYBERTRON MATERIALS
+Mapa Geológico de Colombia V2023 del SGC, escala 1:500.000:
+https://geoportal.sgc.gov.co/arcgis/rest/services/Mapa_Geologico_Colombia/Mapa_Geologico_Colombia_V2023/MapServer
+Diagnóstico UPME/Ministerio para distrito minero del Valle del Cauca:
+https://www.minenergia.gov.co/documents/15547/Diagnostico_UPME__valle_del_cauca.pdf
+El diagnóstico describe disponibilidad geológica y unidades regionales; no demuestra por sí mismo reservas, títulos, producción o viabilidad. Pendiente cruzar capas SGC y registros ANM, separando ocurrencias, indicios, recursos, reservas y derechos mineros.
+Estado: DOCUMENTADO; análisis de capas y títulos pendiente.
+
+B8. CIENCIA / ASTRONOMÍA / NEO
+NASA/JPL CNEOS: https://cneos.jpl.nasa.gov/about/cneos.html
+Sentry: https://cneos.jpl.nasa.gov/sentry/
+CNEOS ofrece órbitas, aproximaciones, riesgos y APIs; Sentry actualiza evaluaciones de objetos con observaciones nuevas. No se verificó un nuevo objeto o riesgo concreto en esta ejecución.
+Gaia DR4 y catálogo de candidatos permanecen como pendiente del expediente anterior; no se repiten cifras ni candidatos sin ficha primaria individual.
+Estado: fuentes operativas DOCUMENTADAS; actualización de objetos concretos pendiente.
+
+B9. UAP/UFO
+AARO FY2025 Consolidated Annual Report aparece en su página oficial, añadido el 20-07-2026:
+https://www.aaro.mil/Congressional-Press-Products/
+No se hizo lectura integral del informe en esta ejecución. Estado de análisis pendiente. “No identificado” no implica origen extraterrestre.
+
+B10. CORPORATE INTELLIGENCE / CONTRATACIÓN
+Se conserva pendiente verificar la versión definitiva y estatus jurídico de la guía de IA en contratación estatal de Colombia Compra Eficiente; la ficha previa advierte que el PDF V1.0 tenía fecha incompleta “XX-11-2026”. No se atribuyen habilitaciones, contratos, financiación o alianzas a Cybertron.
+Estado: PENDIENTE.
+
+B11. CYBERSECURITY / GLPI / CI-CD / REPOSITORIOS
+No se instaló ni ejecutó software, no se modificaron repositorios, ramas, secretos, workflows, runners, protecciones, pipelines o despliegues. La ficha ARTEX previa conserva como pendiente elegir entre upstreams y auditar permisos; no se repite como novedad. GitLab no se consultó en esta ejecución.
+Estado: SIN CAMBIO VERIFICADO.
+
+C. CONTINUIDAD Y SIGUIENTES PASOS
+P1 — Arqueología: preparar matriz de cobertura por polígonos generales no sensibles para ICANH, GEDI L2A V003, ATL08 V7, Sentinel-1/2 y MDT/DEM. Responsable: asistente en fase documental; consulta operativa y procesamiento requieren autorización específica. Resultado: cobertura real y vacíos, no afirmaciones de descubrimiento.
+P1 — Alfred: obtener CPU exacta y build Windows 10; después diseñar benchmark español comparable (resumen, extracción, clasificación, JSON, instrucciones y herramientas). Responsable: usuario para informar CPU/build; asistente prepara protocolo. No descargar/ejecutar modelos sin autorización.
+P2 — OpenUltron: continuar auditoría de módulos, telemetría, permisos, dependencias y consumo. Responsable: asistente documental; pruebas locales requieren autorización.
+P2 — LightAgent: comparar runtime, políticas, aprobaciones, dependencias, licencias y límites de sandbox con arquitectura Cybertron. Responsable: asistente documental.
+P2 — Atlas: verificar estado por proyecto eólico y permisos/conexión.
+P2 — Materials: cruzar SGC V2023 y registros ANM del Valle, sin inferir reservas.
+P2 — AARO: leer el informe FY2025 completo y separar casos explicados, no resueltos y limitaciones.
+P3 — Ojo de Dios: mantener FIRMS bloqueado hasta decisión sobre MAP_KEY; no solicitarla.
+P3 — Corporate Intelligence: verificar guía final y marco jurídico de contratación IA.
+YouTube: aplicar política de declaración según realismo del contenido; ninguna publicación sin aprobación humana.
+
+D. CAPACIDAD, CUOTAS Y PERMISOS (26-12-2026)
+- Búsqueda web: EJECUTABLE AHORA y utilizada para investigación documental.
+- GitHub conector: lectura pública de rama y archivos ejecutada; permisos de escritura no se probaron ni se usaron en esta revisión.
+- GitLab: NO VERIFICABLE en esta revisión.
+- ChatGPT/OpenAI personal: cuota/saldo y ventana de reinicio NO VERIFICABLES. No gastar créditos para probar saldo.
+- Codex, imagen, voz y vídeo: cuota y ventana NO VERIFICABLES.
+- NASA GEDI/ICESat-2: documentación pública; cobertura específica no consultada. Earthdata Login y acceso operativo no verificados.
+- NASA FIRMS: BLOQUEADO hasta disponer de MAP_KEY y autorización.
+- PC Windows: CPU y build exactos desconocidos; no se pueden prometer velocidad ni compatibilidad.
+- LightAgent/OpenUltron/llama.cpp: documentación disponible; instalación y pruebas no realizadas.
+No asumir que ausencia de error implica cuota ilimitada.
+
+E. RESULTADOS NEGATIVOS Y LIMITACIONES
+- Ningún análisis de imagen satelital, LiDAR o MDT se ejecutó.
+- No se generaron candidatos arqueológicos propios.
+- No se verificó cobertura de huellas GEDI o trayectorias ATL08 en La Lindosa/Cerro Azul.
+- No se midió RAM, latencia ni tokens/s de modelos en el PC.
+- No se verificó el saldo personal de cuotas.
+- No se modificaron repositorios ni cuentas.
+- No se creó, publicó ni programó contenido YouTube.
+- No se confirmó nueva capacidad de generación renovable en operación ni reservas minerales en Valle.
+
+F. DECISIONES / ACCIONES MANUALES
+1. Para Alfred, compartir solo modelo exacto de CPU y versión/build de Windows 10 (Administrador de tareas > Rendimiento > CPU; winver). No compartir número de serie ni identificadores del equipo.
+2. Decidir en un turno posterior si autoriza consultas operativas/descargas o procesamiento geoespacial; por ahora se mantuvo fase documental.
+3. Decidir si se autoriza solicitar/gestionar MAP_KEY de NASA FIRMS; no se solicitó.
+4. Revisar propuestas antes de instalar, ejecutar, desplegar o modificar repositorios.
+
+G. ALMACENAMIENTO
+En esta ejecución se detectó un histórico previo del 26-12-2026 en formato Markdown (10.367 bytes, blob SHA f0879e40a02eaf98a9b249fda53b107f362cf5b1). Se conserva sin modificar. El archivo .txt diario de esta fecha es una pieza nueva separada; no se sobrescribe ni convierte el .md.
