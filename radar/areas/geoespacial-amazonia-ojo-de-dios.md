@@ -63,3 +63,14 @@ Fuentes:
 **Regla de interpretación:** GEDI/ATL08 son observaciones orbitales discontinuas, no una nube LiDAR aerotransportada. Comprobar intersección real de huellas/trayectorias, fechas, calidad, vacíos y resolución en el polígono. Una huella no confirma una estructura arqueológica ni permite cartografiarla sin validación experta. No publicar coordenadas sensibles.
 
 **Estado:** productos y geometría DOCUMENTADOS; cobertura real de La Lindosa/Cerro Azul PENDIENTE.
+
+
+## 7. Actualización documental — ICANH y GEDI L2A V003 (26-12-2026)
+
+- Geovisor ICANH: https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh. Incluye sitios registrados, áreas arqueológicas protegidas, parques, proyectos preventivos, investigaciones y hallazgos.
+- Tutorial oficial (09-02-2026): https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia. Describe capas, simbología, consultas, mediciones, descarga y dashboard.
+- GEDI L2A V003, NASA Open Data: https://data.nasa.gov/dataset/gedi-l2a-elevation-and-height-metrics-data-global-footprint-level-v003. Metadatos actualizados 22-12-2026; huella promedio ~25 m; producto orbital HDF5 con elevación del terreno y métricas de vegetación. No equivale a cobertura LiDAR aerotransportada continua.
+- ICESat-2 ATL08 V7: https://icesat-2.gsfc.nasa.gov/science/data-products. Observaciones a lo largo de trayectorias y segmentos variables, no una malla continua.
+- Sentinel-1 Copernicus: https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1. SAR C-band apto para observación con nubosidad.
+
+Estado: fuentes y productos DOCUMENTADOS. No se consultó cobertura real de La Lindosa/Cerro Azul, no se descargaron datos y no se ejecutó análisis geoespacial. Sin anomalías propias nuevas. Mantener como siguiente paso la matriz de cobertura por polígonos generales no sensibles.
