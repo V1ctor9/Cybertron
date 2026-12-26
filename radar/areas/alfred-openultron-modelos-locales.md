@@ -91,3 +91,49 @@ Fuentes:
 
 ### Estado
 OpenUltron: repositorio, licencia, arquitectura y requisitos DOCUMENTADOS. Ligereza real en 8 GB y consumo en reposo/activo NO VERIFICABLES. No instalar ni descargar sin autorización.
+
+
+## 7. Revisión diaria y shortlist ampliada (26-12-2026)
+
+### Modelos compactos adicionales
+
+| Modelo | Parámetros | Formato/tamaño confirmado | Idiomas y uso | Licencia/limitación |
+|---|---:|---|---|---|
+| [Qwen3-0.6B GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF) | 0.6B | GGUF Q8_0 publicado; tamaño exacto no consolidado en esta revisión | Contexto 32,768; model card declara 100+ idiomas, instrucciones multilingües y herramientas; calidad real en español pendiente | Apache-2.0 |
+| [LFM2-350M](https://huggingface.co/LiquidAI/LFM2-350M) | 354,483,968 | Safetensors oficial; [GGUF](https://huggingface.co/LiquidAI/LFM2-350M-GGUF) oficial | Contexto 32,768; español soportado; ficha recomienda tareas acotadas, extracción, RAG y diálogo; no recomienda conocimiento intensivo ni programación | LFM Open License v1.0; no asumir OSI |
+| [SmolLM2-135M GGUF](https://huggingface.co/ggml-org/SmolLM2-135M-GGUF) | 135M | Q4_K_M 101 MB; Q8_0 145 MB; BF16 271 MB | Muy pequeño; familia orientada principalmente a inglés; no candidato principal para Alfred en español | Apache-2.0 |
+| [SmolLM2-360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M) | 360M | Safetensors; conversiones GGUF comunitarias | Instrucciones y tareas ligeras; inglés prioritario, español debe medirse | Apache-2.0 |
+| [Gemma 3 270M](https://huggingface.co/google/gemma-3-270m) | 270M | Safetensors; variante QAT disponible, requiere cuantización | Modelo diminuto; evidencia insuficiente de tool calling robusto en español | Términos Gemma propios y acceso condicionado; no Apache/OSI |
+
+Fuentes de modelos: model cards oficiales Qwen, Liquid AI, Hugging FaceTB y Google; ficha GGUF comunitaria ggml-org para SmolLM2-135M. Los tamaños son de artefactos concretos cuando se indica, no estimaciones de RAM total.
+
+### Recomendación de investigación (no aprobación de uso)
+1. Primeros candidatos para prueba controlada en español: Qwen3-0.6B Q4/Q8 y LFM2-350M GGUF.
+2. SmolLM2-135M sirve como línea base de latencia/tamaño, no como cerebro principal.
+3. Gemma 3 270M queda en observación por sus términos de uso y falta de evidencia de herramientas.
+4. No confundir tamaño del archivo con memoria de ejecución. RAM total = pesos cargados + caché KV + contexto + runtime + memoria de OpenUltron + Windows y procesos residentes.
+
+No se encontró una medición reproducible de tokens/s o RAM en el hardware del usuario. No se asignan velocidades estimadas como si fueran medidas.
+
+### Motor de inferencia
+- [Ollama para Windows](https://github.com/ollama/ollama/blob/main/docs/windows.mdx): documentación declara Windows 10 22H2 o posterior y al menos 4 GB para el binario, aparte del espacio de modelos. Ejecuta servicio en segundo plano; esto importa para liberar RAM.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp): alternativa directa para GGUF y control de contexto/hilos; no se ejecutó ni midió en este PC.
+- Para Alfred, evaluar primero llama.cpp en modo CLI bajo demanda frente a Ollama; cerrar proceso/servidor al terminar y verificar liberación de memoria. No configurar autoinicio.
+
+### OpenUltron: identidad, versión y privacidad
+- Repositorio correcto para esta línea: [codeWithNitish01/OpenUltron](https://github.com/codeWithNitish01/OpenUltron), el mismo que figura en la ficha previa de Cybertron.
+- Existe otro proyecto homónimo [devexsolutions/openultron](https://github.com/devexsolutions/openultron); no mezclar documentación ni requisitos. Se excluye de esta auditoría.
+- [Releases](https://github.com/codeWithNitish01/OpenUltron/releases): el 26-12-2026 se publicó android-v1.0.7-test, pre-release Android; no es una versión estable nueva de Windows. La página indica Android 11+ y pruebas en emulador, no en teléfono real.
+- [Telemetría](https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/telemetry.md): analítica externa PostHog opcional, desactivada hasta consentimiento; la documentación dice que no recoge contenido de chats. Por separado, telemetría local de inferencia registra modelo, motor, tokens, latencia y coste en SQLite.
+- [Seguridad](https://github.com/codeWithNitish01/OpenUltron/blob/main/SECURITY.md): el alcance contempla servidor local/HUD, enlace teléfono-PC, prompt injection, claves API, voz, imágenes de pantalla/cámara y memoria.
+- La guía del repositorio indica Windows 10/11, Python 3.11–3.13, Node.js 22.22+, uv; Ollama es opcional/recomendado. El fallback de voz documentado usa Qwen3.5 2B (~2 GB), sustituible mediante OMNIROUTE_LOCAL_FALLBACK; el modelo de visión puede separarse mediante ULTRON_VISION_MODEL.
+- Framework, HUD, voz, STT y navegador pueden superar la carga del propio modelo. No hay medición de RAM idle/active en el PC de 8 GB. Funcionamiento offline es posible usando backend local y omitiendo proveedores cloud, pero debe verificarse qué funciones concretas siguen disponibles.
+
+### Pendientes técnicos
+- Identificar CPU exacta y Windows build (Windows 10 22H2 es requisito documentado de Ollama).
+- Preparar corpus fijo en español: seguir instrucciones, extraer datos, resumir, JSON estricto, clasificación, herramientas con esquema y resistencia a prompt injection.
+- Comparar LFM2-350M, Qwen3-0.6B y SmolLM2-135M con mismo motor, cuantización comparable y contexto 2K/4K.
+- Medir RAM en reposo/activo, tokens/s, tiempo al primer token, uso CPU y recuperación de RAM tras cerrar.
+- Auditar permisos del servidor/HUD, APIs, acceso a archivos, micrófono, cámara, navegador, telemetría y proveedores.
+
+**Estado al 26-12:** modelos y requisitos DOCUMENTADOS; shortlist PRESELECCIONADA; compatibilidad funcional, RAM y velocidad en el PC NO VERIFICABLES. Nada instalado, descargado ni ejecutado.
