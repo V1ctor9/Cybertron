@@ -107,7 +107,7 @@ Informe de búsqueda documental archivado en formato de texto plano UTF-8:
 
 **Limitaciones:** no se descargaron ni procesaron datos; no se comprobaron polígonos arqueológicos ni se detectaron anomalías propias; no se midió ningún modelo en el PC. La búsqueda directa de Codeberg no fue accesible por robots.txt. No se verificó una convocatoria concreta para Cybertron.
 
-**Almacenamiento:** se creó el TXT y se leyó de vuelta; el índice y esta cronología se actualizaron después. La verificación final de sus tres archivos se documentará con URL y commit SHA tras lectura posterior. Se conservaron todos los históricos Markdown previos.
+**Almacenamiento verificado:** los tres archivos se leyeron de vuelta en la rama `research/catalogo-open-source`. Commits: TXT `33fb09ac294c1576d648cd0e7582b3e1f4627067`; README `316c6ea8573c2d7823c0f66d1a72e0b896ec9934`; cronología (actualización final) `1e4bd3347772defaaa719d41ce000fa463bd9b43`. URLs: [TXT](2026-12-27-informe-diario.txt), [README](../README.md), [cronología](recuperacion-2026-12-02_25.md). Se conservaron todos los históricos Markdown previos.
 
 
 ## Actualización de ejecución — 26-12-2026 (informe en texto plano)
