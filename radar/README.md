@@ -1,9 +1,9 @@
 # Radar Tecnológico de Cybertron
 
-**Corte documental:** 26 de diciembre de 2026 (informe diario y ficha Alfred/OpenUltron actualizados)  
+**Corte documental:** 27 de diciembre de 2026 (informe diario TXT archivado y verificado)  
 **Repositorio:** V1ctor9/Cybertron  
 **Rama:** research/catalogo-open-source  
-**Estado:** archivos históricos recuperados y verificados parcialmente; no todos los informes diarios antiguos están disponibles.
+**Estado:** histórico diario actualizado; investigación documental. Sin análisis geoespacial propio ejecutado en esta fecha.
 
 ## Índice de informes diarios e históricos
 
@@ -19,6 +19,7 @@
 - [Informe diario — 25 dic](historico/2026-12-25-informe-diario.md)
 - [Informe diario — 26 dic (histórico Markdown conservado)](historico/2026-12-26-informe-diario.md)
 - [Informe diario — 26 dic (texto plano UTF-8)](historico/2026-12-26-informe-diario.txt)
+- [Informe diario — 27 dic (texto plano UTF-8)](historico/2026-12-27-informe-diario.txt)
 - [Estado de recuperación y cronología](historico/recuperacion-2026-12-02_25.md)
 
 ## Documentación por área
@@ -36,7 +37,7 @@
 5. Atlas: eólica terrestre/marina, solar distribuida, energía oceánica, almacenamiento y redes.
 6. Ciencia: astronomía, telescopios, asteroides, cometas, NEO, planetas, galaxias, materiales y microchips.
 7. UAP/UFO, separando hechos, hipótesis y casos no identificados.
-8. Arqueología panamazónica y teledetección, priorizando Guaviare, La Lindosa y Cerro Azul.
+8. Arqueología predictiva y descubrimiento territorial original en Colombia, priorizando Guaviare, Caquetá, Putumayo, Vaupés y Amazonas; registrar cobertura y análisis efectivos, sin atribuir hallazgos de terceros.
 9. Cybertron Materials y métodos que protejan el ambiente.
 10. Corporate Intelligence: contratación pública, cooperación y requisitos empresariales.
 11. Research & Engineering Lab y seguimiento de diseños.
@@ -56,6 +57,6 @@
 - Los informes diarios nuevos se archivan como .txt UTF-8, uno por fecha. Los históricos .md previos se conservan sin conversión ni sobrescritura; no borrar ni mover duplicados sin orden explícita del usuario.
 
 ## Estado de recuperación
-El historial de automatización confirma ejecuciones registradas hasta el 25 de diciembre; el estado de la ejecución del 26 debe verificarse por separado. El contenido de todos esos días no se pudo recuperar. La cronología y las fechas con contenido disponible están detalladas en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
+El historial de automatización contiene ejecuciones registradas hasta el 27 de diciembre; el estado de cada ejecución debe distinguirse de la recuperación de su contenido. El detalle histórico y las lagunas documentales están en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
 
 GitHub es el inventario documental central. GitLab queda reservado para expedientes que requieran desarrollo, ramas de trabajo y revisión técnica; no se replica allí cada informe diario.
