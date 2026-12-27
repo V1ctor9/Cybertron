@@ -98,6 +98,18 @@ Se ejecutó nueva investigación documental y se archivó el informe diario comp
 **Almacenamiento:** archivo diario, README y ficha Alfred leídos de vuelta tras escritura. URLs y commit SHA se registran en el cierre de la ejecución. No se modificó main, código, workflows, secretos, protecciones, CI/CD ni GitLab.
 
 
+## Actualización de ejecución — 27-12-2026
+
+Informe de búsqueda documental archivado en formato de texto plano UTF-8:
+- [Informe diario 27 dic — TXT](2026-12-27-informe-diario.txt)
+
+**Novedades:** IGAC Datos Abiertos Geoespaciales/Base Catastral Nacional 08-2026; Geovisor y tutorial ICANH; actualización de disponibilidad de productos GEDI; estado de OpenUltron y release Android 1.0.7-test; actualización de divulgación IA YouTube; Directiva Presidencial 08 de 2026 y despliegue territorial SECOP II previsto para 2027.
+
+**Limitaciones:** no se descargaron ni procesaron datos; no se comprobaron polígonos arqueológicos ni se detectaron anomalías propias; no se midió ningún modelo en el PC. La búsqueda directa de Codeberg no fue accesible por robots.txt. No se verificó una convocatoria concreta para Cybertron.
+
+**Almacenamiento:** se creó el TXT y se leyó de vuelta; el índice y esta cronología se actualizaron después. La verificación final de sus tres archivos se documentará con URL y commit SHA tras lectura posterior. Se conservaron todos los históricos Markdown previos.
+
+
 ## Actualización de ejecución — 26-12-2026 (informe en texto plano)
 
 Se realizó una revisión documental adicional y se archivó un informe nuevo en formato de texto plano UTF-8:
@@ -111,3 +123,5 @@ El histórico Markdown de 26-12-2026 ya existía (10.367 bytes) y se preservó s
 **Limitaciones:** no se descargaron ni procesaron datasets; no se analizaron polígonos de La Lindosa/Cerro Azul; no se generaron anomalías propias; no se midió ningún modelo en el PC; no se instaló ni ejecutó software. El contenido del informe es documental y las tareas geoespaciales y de benchmark siguen pendientes.
 
 **Almacenamiento:** se creó el TXT en la rama `research/catalogo-open-source`, se actualizó el índice y se añadió esta entrada de cronología. La verificación final requiere lectura de vuelta de los tres archivos y comprobación de sus URLs y SHA de commit.
+
+
