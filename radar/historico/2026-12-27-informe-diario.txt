@@ -1,0 +1,132 @@
+RADAR TECNOLÓGICO CYBERTRON
+Fecha: 27 de diciembre de 2026
+Corte de investigación: 08:08–08:20, America/Bogota
+Rama documental: research/catalogo-open-source
+Tipo de trabajo: búsqueda pública y revisión documental. No se descargaron datasets ni se ejecutó procesamiento geoespacial, código o software.
+
+A) RESUMEN EJECUTIVO
+
+Novedades útiles de esta ejecución:
+1. IGAC mantiene un catálogo público de datos geoespaciales gratuitos y expone productos con cobertura nacional; se localizó la Base Catastral Nacional 08-2026, con insumos al 31-08-2026 y licencia CC BY-SA 4.0. Es una fuente cartográfica para contextualización territorial, no un modelo de elevación ni evidencia arqueológica.
+2. ICANH dispone de un Geovisor para sitios registrados, áreas protegidas, parques, proyectos de arqueología preventiva e investigaciones; su tutorial oficial fue publicado el 9-02-2026. Sirve para contraste documental, no para demostrar ausencia de sitios donde no haya registros.
+3. La página oficial de GEDI señala actualización de disponibilidad de productos el 28-10-2026. La tabla distingue productos públicos en DAAC de datos entregados pero todavía no públicos; no debe interpretarse la entrega a DAAC como disponibilidad pública.
+4. OpenUltron publicó el 26-12-2026 una pre-release Android 1.0.7-test. No es una release estable nueva de Windows. La documentación confirma Windows 10/11, Python 3.11–3.13 y Node.js 22.22+ para partes de la interfaz. El proyecto admite cambiar el modelo local; sus requisitos globales no garantizan buen rendimiento con 8 GB.
+5. YouTube publicó cambios de divulgación de IA el 27-05-2026: la obligación se centra en contenido realista generado o significativamente alterado y en música generada con IA como foco principal. Los canales mantienen revisión y aprobación humana antes de publicar; la regla de divulgación es un control distinto.
+6. Colombia Compra Eficiente informó el 10-12-2026 una articulación para ampliar SECOP II en territorios durante 2027, en el marco de la Directiva Presidencial 08 de 2026 (1-12-2026).
+
+No hay evidencia nueva de descubrimientos arqueológicos propios de Cybertron. No se analizó ningún polígono ni raster. Tampoco se midió ningún modelo en el PC. No se modificaron repositorios salvo este archivo de documentación y sus índices en la rama autorizada.
+
+B) NOVEDADES VERIFICADAS
+
+1. ARQUEOLOGÍA PREDICTIVA — CARTOGRAFÍA Y CONTRASTE
+- IGAC, Datos Abiertos Geoespaciales: https://www.igac.gov.co/datos-abiertos/datos-abiertos-geoespaciales
+  La página enumera productos de cobertura nacional; la Base Catastral Nacional 08-2026 indica fecha de insumos 31-08-2026 y licencia CC BY-SA 4.0. Útil para contexto territorial e infraestructura predial, no sustituye MDT/DEM ni LiDAR.
+- IGAC, portal de datos abiertos: https://www.igac.gov.co/datos-abiertos/
+  Declara disponibilidad libre y gratuita de datos alfanuméricos y geoespaciales en formatos como SHP, KML, GeoJSON y servicios WMS/WFS.
+- ICANH, Geovisor: https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh
+  Incluye sitios arqueológicos registrados, áreas arqueológicas protegidas, parques, proyectos preventivos, investigaciones y hallazgos fortuitos.
+- ICANH, tutorial publicado 9-02-2026: https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia
+  Explica capas, simbología, mediciones, carga/descarga y dashboard. La fecha de publicación es distinta de la fecha de consulta.
+- GEDI, disponibilidad de productos: https://gedi.umd.edu/data/products/
+  La página indica “Last updated: 2026-10-28”. Diferencia última semana de misión pública en DAAC y datos entregados aún no públicos. GEDI sigue siendo muestreo orbital, no cobertura LiDAR continua. Esta consulta no comprobó cobertura sobre La Lindosa, Cerro Azul ni otros polígonos colombianos.
+
+Estado de Cybertron: fuentes y catálogos localizados/documentados; cobertura espacial de los polígonos priorizados no comprobada; área efectivamente analizada: 0 en esta ejecución; anomalías propias: 0; candidatos contrastados: 0; falsos positivos descartados: 0. No se atribuye a Cybertron ningún hallazgo publicado por terceros. No se descargaron ni procesaron datos.
+
+2. ALFRED — MODELOS Y OPENULTRON
+- OpenUltron, repositorio tercero confirmado: https://github.com/codeWithNitish01/OpenUltron
+- README/requisitos: https://github.com/codeWithNitish01/OpenUltron/blob/main/README.md
+  Declara Windows 10/11 para Pilot y funciones de PC, Python 3.11–3.13, Node.js 22.22+ para HUD/OmniRoute, uv; Ollama opcional/recomendado. Algunas extensiones requieren Rust. El README utiliza Qwen3.5 2B como fallback de ejemplo, pero permite sustituirlo mediante OMNIROUTE_LOCAL_FALLBACK. No se halló medición publicada de RAM idle/active comparable con el equipo objetivo.
+- Guía de voz/PC: https://codewithnitish01.github.io/OpenUltron/getting-started/voice-assistant/
+  Documenta ruta local con Ollama y configuración opcional de OmniRoute/proveedores cloud. Si se usan proveedores cloud, el contenido enviado deja de ser exclusivamente local; se requiere evaluar sus términos y claves por separado.
+- Releases: https://github.com/codeWithNitish01/OpenUltron/releases
+  La release android-v1.0.7-test fue publicada el 26-12-2026 como pre-release para Android. No se presenta como versión estable Windows.
+- Qwen3-0.6B GGUF (conversión ggml-org): https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF
+  Archivos visibles: Q4_0 429 MB; Q8_0 805 MB; BF16/F16 1.51 GB. La ficha enlaza al modelo fuente Qwen/Qwen3-0.6B. El tamaño del archivo no equivale a RAM total. El repositorio oficial Qwen declara modelos abiertos bajo Apache 2.0 y soporte de herramientas en ecosistema Qwen3: https://github.com/QwenLM/Qwen3
+- SmolLM2-135M y model card: https://huggingface.co/HuggingFaceTB/SmolLM2-135M
+  135M parámetros, Apache 2.0; la ficha indica que la familia está orientada principalmente a inglés y advierte limitaciones de calidad/factualidad. La variante Instruct documenta function calling para el modelo 1.7B, no evidencia equivalente para el 135M. Mantenerlo como línea base de tamaño, no como cerebro principal en español.
+
+Comparación independiente: fichas oficiales del fabricante/repositorio y documentación del framework. No hay benchmark independiente reproducible en el hardware del usuario. Shortlist se mantiene sin cambiar: Qwen3-0.6B y LFM2-350M como candidatos de primera ronda; SmolLM2-135M como referencia de tamaño/latencia. Qwen3 GGUF y OpenUltron están documentados, no validados en el PC. No se midieron tokens/s ni RAM; CPU exacta pendiente.
+
+3. YOUTUBE — DIVULGACIÓN DE IA
+- Anuncio oficial TeamYouTube, 27-05-2026: https://support.google.com/youtube/blog/424874071/updates-to-ai-content-disclosure-and-labels
+- Ayuda oficial para creadores: https://support.google.com/youtube/answer/14328491
+  YouTube requiere divulgación cuando la IA genera o altera significativamente contenido realista (p. ej., hacer parecer que una persona real dijo/hizo algo, alterar un evento/lugar real o generar una escena realista inexistente) y cuando la música generada por IA es el foco principal. Animación no realista y ayuda de producción como guiones/esquemas no activan por sí solas esa regla de contenido realista. El aviso no sustituye la política de monetización ni la revisión editorial. La aprobación humana de Cybertron sigue siendo obligatoria antes de publicar o programar.
+Estado: regla documentada; no se generó ni publicó contenido.
+
+4. CORPORATE INTELLIGENCE — SECOP II
+- Colombia Compra Eficiente, publicación 10-12-2026: https://www.colombiacompra.gov.co/archivos/31525
+  Informa articulación con la Federación Nacional de Departamentos para impulsar despliegue territorial de SECOP II durante 2027 y capacitación/acompañamiento.
+- Directiva Presidencial 08 de 2026, 1-12-2026: https://www.cancilleria.gov.co/normograma/compilacion/docs/directiva_presidencia_0008a_2026.htm
+  Fuente normativa primaria sobre gestión y publicación integral de actividad contractual en SECOP II para las entidades del ámbito señalado.
+- Búsqueda pública SECOP II: https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica
+  Permite consultar procesos y planes anuales sin usuario y contraseña. No se identificó ni verificó una convocatoria concreta adecuada a Cybertron en esta ejecución; no confundir una noticia institucional con una oportunidad de contratación adjudicable.
+
+5. UAP/UFO
+- AARO Records: https://www.aaro.mil/UAP-Records/
+  La página muestra como nuevo contenido una edición especial de Naval Postgraduate School del 8-07-2026 y describe incorporación progresiva de registros digitalizados de NARA. No se inspeccionó un expediente individual nuevo ni se infirió explicación extraterrestre.
+
+6. RESTO DE LÍNEAS
+En esta ejecución no se encontró evidencia suficientemente sólida y nueva para alterar el estado de Atlas (eólica/solar/energía oceánica), Ojo de Dios, Cybersecurity/AI Manager, Materials, Research Center/astronomía, Research & Engineering Lab, repositorios/CI/CD o acciones manuales del usuario. No se presentan como “sin actividad” en el mundo; significa que no se verificó una novedad específica útil en las búsquedas realizadas. La búsqueda web de Codeberg no permitió acceso directo a ese dominio; no se afirma cobertura exhaustiva de Codeberg ni GitLab.
+
+C) CONTINUIDAD Y SIGUIENTE PASO PENDIENTE
+
+ARQUEOLOGÍA (prioridad):
+- Paso siguiente: construir matriz de cobertura para Guaviare/La Lindosa/Cerro Azul y zonas cercanas usando primero metadatos/catálogos IGAC, ICANH, ICDE y GEDI/ICESat-2; distinguir producto nacional de cobertura real del polígono.
+- Después, solo con autorización para consulta/descarga/procesamiento, verificar escenas y trayectorias sobre polígonos generales no sensibles y ejecutar análisis reproducible.
+- No se ha hecho análisis geoespacial ni detección propia.
+
+ALFRED:
+- Mantener shortlist Qwen3-0.6B, LFM2-350M y SmolLM2-135M como referencia.
+- Próximo paso: obtener CPU exacta y build de Windows; preparar corpus de pruebas en español, JSON y uso de herramientas. Medir después RAM total, latencia, tokens/s, estabilidad y liberación de memoria, solo tras autorización de descarga/ejecución.
+- OpenUltron: auditar módulos opcionales, acceso a archivos/micrófono/cámara, proveedores externos y telemetría. No instalar.
+
+YOUTUBE:
+- Incorporar una lista de control editorial por formato: si hay persona real, evento/lugar real, escena fotorrealista o música IA como foco; revisar el ajuste “AI use” en carga. Aprobación humana previa en todos los casos.
+
+CORPORATE:
+- Usar búsqueda pública SECOP II y PAA para localizar procesos por objeto/UNSPSC, entidad, estado y fecha; luego comprobar pliegos, requisitos y fechas límite. No presentar oportunidades sin expediente individual.
+
+OTRAS ÁREAS:
+- Continuar desde las fichas acumulativas existentes; sin actualización sustantiva verificada hoy.
+
+D) CAPACIDAD, CUOTAS Y PERMISOS
+
+Comprobación: 27-12-2026, aproximadamente 08:20, Colombia.
+- Web: ejecutable y utilizada; una búsqueda directa de Codeberg devolvió bloqueo de acceso por robots.txt. No se afirma que se haya revisado todo Codeberg.
+- GitHub conectado: lectura y escritura documental disponibles; permiso push en V1ctor9/Cybertron verificado para rama existente. Se limita a informe e índices de Radar.
+- Automatización: peek confirma “Radar tecnológico diario” habilitada/activa. La ejecución actual figura in_progress en el registro; el resultado más reciente guardado pertenece a la ejecución anterior del 26-12. Estado de entrega: desconocido. La programación no demuestra que el proceso haya terminado.
+- ChatGPT/OpenAI: búsqueda web y conector GitHub observados disponibles. Cuota personal/saldo y próxima ventana de reinicio: NO VERIFICABLES. No se gastaron créditos para probar saldo.
+- GitLab: no comprobado en esta ejecución; no se modificó.
+- NASA/IGAC/ICANH: fuentes públicas accesibles; no se usó cuenta autenticada ni se descargó información.
+- PC Windows 10/8 GB: CPU, build exacto, RAM libre y rendimiento: NO VERIFICABLES.
+- Codex, imagen, voz y vídeo: saldo y ventanas: NO VERIFICABLES.
+- FIRMS MAP_KEY: sigue pendiente; no se solicitó ni se probó.
+
+E) TAREAS PRIORIZADAS
+
+P1 — Arqueología: matriz de cobertura y metadatos de Guaviare.
+Responsable: asistente (investigación documental). Requisitos: fuentes y polígonos generales no sensibles. Resultado: tabla de productos, resolución, fechas, tipo de sensor, cobertura y disponibilidad. Estado: PENDIENTE; catálogos localizados, cobertura del área no comprobada.
+
+P2 — Alfred: inventario CPU/Windows.
+Responsable: usuario. Requisito: consultar Administrador de tareas > Rendimiento > CPU y ejecutar winver; compartir únicamente modelo de CPU y versión/build, sin identificadores personales. Resultado: selección técnica de motores/modelos. Estado: PENDIENTE.
+
+P3 — Alfred: benchmark reproducible.
+Responsable: asistente prepara protocolo; usuario decide si autoriza descargas y ejecución. Requisitos: CPU conocida, modelos y runtime elegidos, autorización expresa. Estado: BLOQUEADO hasta autorización y datos del equipo.
+
+P4 — YouTube: checklist de divulgación IA y revisión editorial.
+Responsable: asistente documental. Estado: PROPUESTO; no publicar ni programar.
+
+P5 — Corporate: cribado SECOP II/PAA.
+Responsable: asistente documental. Requisito: definir objeto/UNSPSC y perfil de servicios de Cybertron antes de afirmar encaje. Estado: PENDIENTE.
+
+P6 — OpenUltron: auditoría de superficie de permisos y módulos.
+Responsable: asistente documental; sin instalar ni ejecutar. Estado: DOCUMENTADO parcialmente; revisión completa pendiente.
+
+F) ALMACENAMIENTO Y CONTROL DE CAMBIOS
+
+Este informe se archivará como texto plano UTF-8 en:
+radar/historico/2026-12-27-informe-diario.txt
+
+Se actualizará el enlace en radar/README.md y la cronología de recuperación vigente. Los históricos Markdown previos se conservan sin sobrescribir ni convertir. No se borrará ni moverá ningún archivo repetido u obsoleto. El almacenamiento solo se considerará completado después de leer el TXT y los índices de vuelta y comprobar sus URL y commit SHA.
+
+Fin del informe.
