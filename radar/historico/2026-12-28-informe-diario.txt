@@ -1,0 +1,201 @@
+RADAR TECNOLÓGICO CYBERTRON
+Fecha: 28 de diciembre de 2026
+Corte de investigación: 08:35–09:00, America/Bogota
+Rama documental: research/catalogo-open-source
+Tipo de trabajo: búsqueda web actual, revisión de repositorios y documentos oficiales. No se descargaron datasets ni se ejecutó software, código o análisis geoespacial.
+
+A) RESUMEN EJECUTIVO
+
+Novedades verificadas de esta ejecución:
+1. OpenUltron publicó Android 1.0.8-test el 28-12-2026 a las 07:39 (hora mostrada por GitHub). Incluye interfaz/voz en español, pero sigue siendo pre-release Android y las pruebas de voz en dispositivo real están pendientes. No es una versión Windows.
+2. OpenUltron mantiene una release de escritorio 1.1.0 (13-12-2026). Su documentación Windows nativa ahora describe Windows 10 1809+, Python 3.11–3.13, Git y unos 5 GB libres, con instalador PowerShell y servicio opcional por tarea programada. No se instaló ni se probó.
+3. LFM2.5-350M es un candidato más reciente que LFM2-350M de la shortlist: modelo de 350M, contexto declarado 32.768, español incluido entre nueve idiomas y GGUF para llama.cpp. El proveedor publica benchmarks en AMD CPU/Snapdragon, no en el Intel desconocido del PC objetivo.
+4. Para arqueología, se confirmó metadato preciso de un MDT 2 m de San José del Guaviare: 722,04 ha, sensor VEXCEL aerotransportado, captura 05-01-2023 y publicación 10-07-2023. Es cobertura parcial urbana, no LiDAR ni cobertura de La Lindosa/Cerro Azul.
+5. ESA publicó Gaia Data Release 4 el 02-12-2026: 1,5 billones de observaciones de unos 2.000 millones de objetos, recogidas durante 66 meses. Es un nuevo recurso importante para Cybertron Research Center.
+6. NASA FIRMS exige MAP_KEY gratuito para API/mapservices; el límite documentado es 5.000 transacciones por ventana de 10 minutos. No se solicitó clave ni se consultó saldo.
+7. Se localizó un artículo revisado por pares sobre reconstrucción de partes perdidas del Mecanismo de Anticitera, publicado el 28-02-2026. Es una reconstrucción interpretativa concreta, no consenso ni geometría validada para fabricar.
+
+B) NOVEDADES VERIFICADAS
+
+1. ALFRED / OPENULTRON
+
+Repositorio tercero: https://github.com/codeWithNitish01/OpenUltron
+Releases: https://github.com/codeWithNitish01/OpenUltron/releases
+Guía Windows nativo: https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/windows-native.md
+Privacidad/telemetría: https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/telemetry.md
+Seguridad: https://github.com/codeWithNitish01/OpenUltron/blob/main/SECURITY.md
+
+Hechos:
+- Android 1.0.8-test fue publicado el 28-12-2026; añade español en ajustes de voz/idioma y consulta de horarios mediante web. La propia release dice que se probó en emulador y que la voz en español en teléfono real y las búsquedas en vivo no están probadas. No confundir con release Windows.
+- La última release de escritorio marcada Latest es 1.1.0, publicada 13-12-2026. La lista de releases muestra Android 1.0.8/1.0.7 como pre-releases, no una nueva versión de escritorio.
+- La guía Windows nativo declara Windows 10 1809+, Python 3.11–3.13, Git y aproximadamente 5 GB libres en LOCALAPPDATA. El instalador PowerShell puede instalar uv, clonar el repositorio y ejecutar dependencias; registro de tarea programada es opcional. Esto es un flujo de instalación con cambios en el PC: no ejecutado.
+- Una incidencia #226, abierta 24-12-2026, documentó que los enlaces de descarga Windows apuntaban a instaladores inexistentes en la release. El mantenedor confirmó que la release de escritorio no contenía instaladores y cerró la incidencia tras cambiar el enlace a instrucciones de instalación. La página de descargas todavía enumera instaladores Windows, por lo que hay inconsistencia documental. No asumir que existe un instalador binario descargable hasta comprobar el asset concreto.
+- La documentación de telemetría indica que la analítica externa es opcional y desactivada por defecto salvo consentimiento; un UUID de instalación enlaza eventos, no se envía contenido de chats, destino PostHog y retención documentada de 365 días. Rendimiento local y participación en Savings Leaderboard son ajustes separados.
+- README declara escucha en 127.0.0.1 y telemetría upstream desactivada; también documenta que la solicitud de visión por webcam y algunas acciones Pilot pueden enviar información a un modelo cloud seleccionado. “Local” no significa que todas las funciones sean offline.
+
+Evaluación: OpenUltron sigue siendo framework candidato, no validado en el PC. Su instalación documentada consume al menos 5 GB de espacio libre (no RAM) y requiere componentes adicionales. No hay medición fiable de RAM en reposo/activo para este equipo. Estado: DOCUMENTADO; compatibilidad real y privacidad de cada flujo PENDIENTES.
+
+2. MODELOS LOCALES: LFM2.5-350M
+
+Model card oficial: https://huggingface.co/LiquidAI/LFM2.5-350M
+GGUF oficial: https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF
+Repositorio proveedor: https://github.com/Liquid4All
+
+Hechos declarados por Liquid AI:
+- 350 millones de parámetros; modelo de texto instruction-tuned.
+- Contexto máximo declarado: 32.768 tokens.
+- Idiomas declarados: inglés, árabe, chino, francés, alemán, japonés, coreano, portugués y español.
+- Formatos: checkpoint original, GGUF para llama.cpp, ONNX, MLX (Apple Silicon) y OpenVINO para Intel.
+- La ficha publica 313 tok/s de decodificación en CPU AMD y 188 tok/s en Snapdragon Gen4; no son mediciones del usuario ni comparables directamente con su Intel.
+- La licencia indicada en la ficha es LFM 1.0; revisar sus términos completos antes de adoptarlo.
+- El GGUF incluye QAD Q4_0 y cuantización post-training Q4_0, que son artefactos diferentes.
+
+Evaluación: incorporar LFM2.5-350M a shortlist como candidato a benchmark, reemplazando cualquier supuesto de que LFM2-350M anterior es el mismo modelo. Su presencia de español es una afirmación de la ficha, no evaluación independiente de calidad. No se conoce RAM total con contexto real, ni tokens/s en el PC. Estado: DOCUMENTADO / PRESELECCIONADO, no validado.
+
+Shortlist acumulativa Alfred:
+- Qwen3-0.6B GGUF: conservar como baseline; tamaño Q4_0 publicado 429 MB y Q8_0 805 MB en ggml-org; no confundir con RAM total.
+- LFM2.5-350M: nuevo candidato documental para comparar.
+- SmolLM2-135M: conservar solo como baseline pequeño; la documentación previa lo orienta principalmente al inglés.
+No agregar modelos por tamaño solamente. Próxima comparación: mismo motor, cuantización comparable y contexto 2K/4K; medir RAM pico, latencia, tok/s, uso CPU, extracción/JSON y calidad de español. CPU exacta pendiente.
+
+3. ARQUEOLOGÍA PREDICTIVA — GUAVIARE
+
+Metadato ICDE/IGAC:
+https://metadatos.icde.gov.co/geonetwork/srv/api/records/e00de3a5-ae3c-4c67-a2f1-2c6fdeabab8a
+
+- Producto: Modelo Digital de Terreno, grilla 2 metros, cabecera municipal San José del Guaviare.
+- Captura: 05-01-2023.
+- Publicación: 10-07-2023.
+- Extensión efectiva: 722,04 hectáreas.
+- Sensor: VEXCEL a bordo de avión.
+- El registro indica cobertura parcial del departamento y cobertura total de la cabecera municipal.
+- No está identificado como LiDAR en el metadato. No extrapolar esta cobertura a La Lindosa, Cerro Azul o selva circundante.
+
+Fuente general de productos IGAC:
+https://www.igac.gov.co/datos-abiertos/datos-abiertos-geoespaciales
+Geovisor ICANH:
+https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh
+
+El ICANH publicó el 21-01-2026 un proyecto de conservación/documentación de los paneles Dantas (polígono Cerro Azul) y panel principal (polígono Raudal), desarrollado con Fundación Erigaie y ALIPH. Es documentación de conservación de arte rupestre ya conocido, no descubrimiento de Cybertron:
+https://www.icanh.gov.co/prensa/actualidad-icanh/resultadosdelestudioylaconservacionpaneleslalindosa
+Proyecto y cronología:
+https://www.icanh.gov.co/centros-regionales-icanh/sede-san-jose-del-guaviare/servicios-y-programas-3/proyectos-culturales-y-educativos-2
+
+Estado territorial:
+- Dato MDT San José: LOCALIZADO y metadatos documentados.
+- Cobertura efectiva de ese MDT: 722,04 ha, comprobada a partir del registro.
+- La Lindosa/Cerro Azul: cobertura de MDT/LiDAR orbital todavía NO COMPROBADA.
+- Área procesada hoy: 0 ha.
+- Anomalías propias nuevas: 0.
+- Candidatos contrastados: 0.
+- Falsos positivos descartados: 0.
+No se descargó, visualizó ni procesó ningún raster. El siguiente paso documental es localizar las geometrías/coberturas y determinar si los productos del IGAC se solapan con polígonos generales de interés, sin publicar coordenadas sensibles.
+
+4. OJO DE DIOS — NASA FIRMS
+
+Documentación oficial:
+https://firms.modaps.eosdis.nasa.gov/api/map_key/
+https://firms.modaps.eosdis.nasa.gov/api/area/
+https://firms.modaps.eosdis.nasa.gov/content/academy/data_api/firms_api_use.html
+
+La API y servicios de mapas requieren una MAP_KEY gratuita, solicitada mediante correo electrónico. Límite documentado: 5.000 transacciones por ventana de 10 minutos; solicitudes grandes pueden contar como varias transacciones. La ventana se restablece después de 10 minutos si se excede el límite.
+Estado: requisito y límite DOCUMENTADOS; clave personal, saldo y uso NO VERIFICABLES. No se solicitó ni consumió clave.
+
+5. CIENCIA / ASTRONOMÍA — GAIA DR4
+
+Fuente primaria ESA:
+https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond
+Evento oficial:
+https://www.esa.int/media/about-us/directorates/science/gaia/gaia-data-release-4-event
+
+ESA anunció Gaia Data Release 4 el 02-12-2026. El conjunto reúne 1,5 billones de observaciones de aproximadamente 2.000 millones de estrellas y otros objetos, acumuladas durante 66 meses; supera 400 TB. El comunicado destaca 23 nuevos candidatos a agujeros negros estelares inactivos y miles de posibles exoplanetas gigantes templados, con estados de confirmación distintos.
+Utilidad: nuevo recurso para astrometría, poblaciones estelares, binarias, candidatos planetarios y agujeros negros. No descargar 400 TB; comenzar por catálogos, subconjuntos y artículos asociados. Los posibles exoplanetas no deben etiquetarse como confirmados sin evidencia adicional.
+Estado: RELEASE Y DESCRIPCIÓN DOCUMENTADAS; análisis de datos por Cybertron no realizado.
+
+6. ARQUEOLOGÍA HISTÓRICA / MECANISMO DE ANTICITERA
+
+Artículo:
+https://www.mdpi.com/2571-9408/9/3/95
+DOI: https://doi.org/10.3390/heritage9030095
+
+Título: “Is There Something Missing from the Antikythera Mechanism? Was It a Mechanical Planetarium–Positioner? Or a Luni-Solar Time Calculator Device? Reconstructing the Lost Parts of b1 Gear and Its Cover Disc”.
+Autores: Aristeidis Voulgaris, Christophoros Mouratidis y Manos Roumeliotis.
+Recibido: 17-11-2025; revisado: 07-02-2026; aceptado: 09-02-2026; publicado: 28-02-2026.
+Revista: Heritage 2026, 9(3), 95.
+
+El trabajo presenta reconstrucciones funcionales propias de los autores y plantea que faltan indicadores importantes en reconstrucciones anteriores. Es una propuesta interpretativa que debe compararse con otras reconstrucciones y evidencia fragmentaria. No adoptar su hipótesis como consenso ni trasladar medidas a CAD/fabricación sin estudiar figuras, tablas, dientes, relaciones, incertidumbres y compatibilidad con el modelo clásico manual decidido para Cybertron.
+Estado: ARTÍCULO LOCALIZADO Y METADATOS DOCUMENTADOS; análisis mecánico comparativo pendiente.
+
+7. ENERGÍA, MATERIALS, CONTRATACIÓN, UAP Y REPOSITORIOS
+
+- UPME: continúa vigente como referencia documental la Resolución 563 de 2026 y el procedimiento con recepción continua de solicitudes de incentivos entre 1 de febrero y 15 de diciembre. Fuente: https://www.upme.gov.co/upme_noticias/upme-incentivos-tributarios-resolucion-563/ . No se localizó en esta ejecución una convocatoria nueva específica de eólica marina, energía oceánica o almacenamiento.
+- SECOP II: la noticia del 10-12-2026 sobre despliegue territorial 2027 ya quedó registrada el 27-12; no se vuelve a contar como novedad. Búsqueda pública: https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica . No se identificó proceso concreto compatible con Cybertron.
+- UAP: la página AARO sigue mostrando como contenido nuevo el especial Naval Postgraduate School del 08-07-2026; no se halló expediente individual nuevo en esta búsqueda. https://www.aaro.mil/UAP-Records/
+- Materials: no se verificó hoy ocurrencia, recurso, reserva, título o producción nueva para Valle del Cauca. Mantener como pendiente el cruce de cartografía SGC con registros ANM.
+- Software abierto/Ojo de Dios: IBM ImpactMesh (repositorio tercero IBM) sigue siendo dataset de referencia para inundaciones/incendios con Sentinel-1, Sentinel-2, Copernicus DEM y anotaciones Copernicus EMS; no se comprobó cobertura específica de Colombia en esta ejecución. https://github.com/IBM/ImpactMesh
+- YouTube: no se encontró cambio posterior al anuncio oficial de 27-05-2026 sobre etiquetas de IA. La divulgación de contenido realista generado o alterado sigue siendo obligatoria según la guía vigente: https://support.google.com/youtube/blog/424874071/updates-to-ai-content-disclosure-and-labels?hl=en
+- GitLab y Codeberg: no se obtuvo revisión exhaustiva de repositorios externos en esta ejecución. No se presenta una búsqueda parcial como auditoría completa. No se identificaron candidatos externos nuevos suficientemente verificados en esas plataformas.
+
+C) AVANCES Y CONTINUIDAD
+
+Arqueología predictiva:
+- 1 MDT concreto de San José del Guaviare con cobertura registrada de 722,04 ha; no equivale a cobertura de la zona arqueológica de interés.
+- 0 ha procesadas; 0 anomalías propias; 0 candidatos contrastados.
+- Siguiente paso: mapa/matriz de intersección de productos IGAC/ICDE con áreas generales de La Lindosa y Cerro Azul; revisar trayectorias GEDI/ICESat-2 cuando haya geometrías verificables.
+- No se ejecutó análisis geoespacial.
+
+Alfred:
+- Shortlist documental: Qwen3-0.6B, LFM2.5-350M, SmolLM2-135M.
+- OpenUltron Windows está documentado, pero no validado. Instalador y componentes podrían requerir ~5 GB disco; RAM en reposo/activo no medida.
+- Siguiente paso: conocer CPU exacta/build Windows y preparar protocolo de benchmark. No instalar ni descargar.
+
+Anticitera:
+- Nuevo artículo localizado; siguiente paso comparar su hipótesis b1/indicadores con reconstrucciones rivales y fragmentos documentados, separando piezas A/B/C. No CAD ni fabricación.
+
+Gaia:
+- DR4 anunciado y catálogo identificado; siguiente paso identificar subconjuntos de interés y publicaciones científicas asociadas, sin descargar masivamente.
+
+Ojo de Dios:
+- FIRMS requiere MAP_KEY; falta acceso personal autorizado si se desea usar API. La consulta web documental puede continuar sin clave.
+
+Canales y presencia social:
+- Paquete confirmado: 14 canales YouTube y 4 perfiles/páginas sociales por marca (Instagram, Facebook como página, TikTok y Pinterest): 70 presencias previstas. No hay evidencia suficiente en este corte para certificar qué cuentas están creadas o accesos concedidos. Shorts viven dentro del canal YouTube; adaptar verticales a Reels y TikTok. No publicar ni programar sin aprobación.
+- Pendiente de Semillitas: recepción de muestra de voz infantil, sin confirmación de recepción en el historial disponible.
+
+D) MATRIZ DE CAPACIDAD / CUOTAS / PERMISOS
+
+Hora de comprobación: 28-12-2026, aproximadamente 09:00, Colombia.
+- Búsqueda web: EJECUTABLE AHORA; búsquedas realizadas. Cuota personal: no verificable.
+- GitHub conectado: EJECUTABLE AHORA para lectura/escritura documental autorizada; no se autoriza código, workflows, ramas nuevas ni cambios de configuración.
+- OpenUltron/modelos: documentación pública disponible; ejecución en PC bloqueada por falta de autorización y datos de hardware.
+- IGAC/ICDE/ICANH: catálogos públicos disponibles; no se descargaron datasets ni se verificó cobertura raster de los polígonos prioritarios.
+- FIRMS API: requiere MAP_KEY gratuita; clave y saldo personales no verificables. Ventana de reinicio de cuota: 10 minutos después de exceder el límite, no se conoce uso personal.
+- Gaia DR4: catálogo público anunciado; disponibilidad operativa de subconjuntos y cuotas no comprobadas.
+- GitLab/Codeberg: revisión parcial/no verificable.
+- Codex, OpenCode, generación de voz/imagen/vídeo y cuotas de OpenAI: saldo personal no verificable; no se hicieron pruebas de consumo.
+- Automatización: habilitada; la ejecución de hoy figura in_progress al consultar el registro, por lo que ese estado no demuestra finalización ni entrega. Último resultado previo corresponde a 27-12. Delivery status desconocido.
+
+E) PENDIENTES Y ACCIONES
+
+Trabajo del asistente:
+P1 — Matriz de cobertura arqueológica Guaviare (La Lindosa/Cerro Azul): completar búsqueda de metadatos y solapes de MDT/DEM y huellas LiDAR orbitales. Responsable: asistente. Estado: pendiente documental; procesamiento requiere autorización.
+P2 — Benchmark Alfred: tabla homogénea de modelos, contexto, cuantizaciones, licencias y corpus de evaluación en español. Responsable: asistente. Estado: preparado; prueba real bloqueada por hardware/autorización.
+P3 — Anticitera: comparación de reconstrucciones rivales y registro de engranajes/relaciones con referencias a figuras y tablas. Responsable: asistente. Estado: artículo localizado; análisis pendiente.
+P4 — Gaia DR4: identificar subconjuntos y catálogo de publicaciones. Responsable: asistente. Estado: pendiente.
+P5 — Revisar procesos SECOP y oportunidades reales, no anuncios generales. Responsable: asistente. Estado: pendiente.
+
+Acciones manuales del usuario (máximo 3 principales):
+U-ALFRED-CPU — Facilitar modelo exacto de CPU y versión/build de Windows desde Configuración > Sistema > Acerca de o Administrador de tareas > Rendimiento > CPU. Motivo: evaluar OpenUltron/modelos sin inventar rendimiento. Prioridad alta. Estado: pendiente/no confirmado.
+U-SEMILLITAS-VOZ — Facilitar la muestra de voz infantil prevista para Semillitas, si sigue siendo parte del plan. Motivo: evaluar voz y flujo de producción. Prioridad media. Estado: recepción no confirmada.
+U-SOCIAL-14 — Crear personalmente las cuentas pendientes del paquete de 14 marcas: Instagram, página Facebook, TikTok y Pinterest; luego conceder acceso autorizado. No asumir cuentas creadas. Motivo: habilitar presencia y distribución multiplataforma. Prioridad media. Estado: progreso por cuenta no verificable; backlog consolidado, no se enumeran 56 tareas.
+
+Otras decisiones/aprobaciones: cualquier descarga/ejecución de datasets o modelos, instalación de OpenUltron, despliegue de Ojo de Dios, fabricación/CAD de Anticitera y publicación/programación de contenido requieren aprobación específica del usuario.
+
+F) CONCLUSIÓN
+
+El avance de hoy es documental, no experimental. La novedad más relevante para Alfred es LFM2.5-350M y la documentación Windows nativa de OpenUltron, con discrepancia entre la página de descargas y assets de releases que debe resolverse antes de instalar. Para arqueología, hay un MDT 2 m localizado en la cabecera de San José del Guaviare, pero no cubre ni demuestra datos para La Lindosa/Cerro Azul; el área procesada sigue en cero. Gaia DR4 aporta una fuente astronómica nueva y el artículo de Anticitera añade una hipótesis que merece comparación, no adopción automática.
+
+ALMACENAMIENTO
+Archivo previsto: radar/historico/2026-12-28-informe-diario.txt
+Formato: texto plano UTF-8.
+La entrega solo se considera archivada tras lectura de vuelta y verificación de URL y commit SHA.
