@@ -159,3 +159,23 @@ Guía Windows nativo: https://github.com/codeWithNitish01/OpenUltron/blob/main/d
 Declara Windows 10 1809+, Python 3.11–3.13, Git y aproximadamente 5 GB libres. Extensión nativa puede requerir Rust/Build Tools; Node se necesita para HUD y componentes relacionados. La selección de modelo local puede cambiarse mediante OMNIROUTE_LOCAL_FALLBACK, pero debe comprobarse chat template y soporte de herramientas.
 
 Estado: DOCUMENTADO. No se instaló ni descargó nada. RAM en reposo/activo, velocidad y compatibilidad funcional en el PC NO VERIFICABLES.
+ 
+
+## Actualización documental — LFM2.5-350M y OpenUltron (28-12-2026)
+
+### LFM2.5-350M
+- Model card: https://huggingface.co/LiquidAI/LFM2.5-350M
+- GGUF: https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF
+- 350M parámetros; contexto declarado 32.768; español entre nueve idiomas declarados; formatos GGUF/llama.cpp, ONNX, MLX y OpenVINO.
+- Liquid AI publica 313 tok/s en CPU AMD y 188 tok/s en Snapdragon Gen4; no extrapolar a la CPU Intel aún desconocida.
+- Licencia indicada: LFM 1.0. La ficha no sustituye una prueba de calidad en español ni medición de RAM total.
+- Incorporar LFM2.5-350M a shortlist, diferenciado de LFM2-350M previo. Estado DOCUMENTADO/PRESELECCIONADO.
+
+### OpenUltron
+- Release Android 1.0.8-test publicada 28-12-2026; incluye español, pero pruebas en teléfono real pendientes. No es versión Windows.
+- Release escritorio Latest 1.1.0 (13-12-2026). Guía Windows nativo: https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/windows-native.md. Requisitos declarados: Windows 10 1809+, Python 3.11–3.13, Git y ~5 GB libres; instalador PowerShell y tarea programada opcional.
+- Incidencia #226 del 24-12 documentó enlaces a instaladores Windows inexistentes en la release; la corrección cambió el enlace a instrucciones. La página de descargas aún enumera instaladores, inconsistencia pendiente de verificar antes de cualquier instalación.
+- Telemetría: https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/telemetry.md. Analítica externa opcional, off por defecto salvo consentimiento; UUID de instalación; no chat content; PostHog; retención documentada 365 días. Métricas locales y Savings Leaderboard son ajustes separados.
+- No se midió RAM en reposo/activo ni se ejecutó el framework. No instalar/descargar sin autorización.
+
+Shortlist vigente: Qwen3-0.6B GGUF (baseline), LFM2.5-350M (nuevo candidato), SmolLM2-135M (baseline pequeño con limitación de orientación inglesa). CPU exacta y benchmark local pendientes.
