@@ -125,3 +125,17 @@ El histórico Markdown de 26-12-2026 ya existía (10.367 bytes) y se preservó s
 **Almacenamiento:** se creó el TXT en la rama `research/catalogo-open-source`, se actualizó el índice y se añadió esta entrada de cronología. La verificación final requiere lectura de vuelta de los tres archivos y comprobación de sus URLs y SHA de commit.
 
 
+
+
+## Actualización de ejecución — 28-12-2026
+
+Informe diario en texto plano UTF-8:
+- [Informe diario 28 dic](2026-12-28-informe-diario.txt)
+
+**Novedades documentadas:** OpenUltron Android 1.0.8-test (28-12; no es release Windows), guía Windows nativa y requisitos de disco; LFM2.5-350M (350M, español declarado, GGUF/llama.cpp); metadato ICDE/IGAC del MDT 2 m de San José del Guaviare (722,04 ha, VEXCEL aerotransportado); Gaia DR4 (02-12-2026); artículo de reconstrucción del Mecanismo de Anticitera (28-02-2026); requisitos y límites FIRMS MAP_KEY.
+
+**Limitaciones:** no se descargaron ni procesaron datasets; área geoespacial procesada 0 ha; no hay anomalías propias; no se midió RAM/velocidad de modelos en el PC; no se instaló OpenUltron; no se obtuvo cobertura de La Lindosa/Cerro Azul; no se verificaron estados individuales de cuentas sociales. Búsqueda GitLab/Codeberg parcial. La automatización seguía registrada como in_progress durante la consulta; entrega desconocida.
+
+**Regla de continuidad:** mantener el siguiente paso arqueológico en la matriz de cobertura/solape por polígonos generales; mantener benchmark Alfred bloqueado hasta CPU/build y autorización; comparar artículo Anticitera con reconstrucciones rivales; no repetir como novedades hallazgos de días previos.
+
+**Almacenamiento:** el informe diario se archivó como TXT; el README y esta cronología se actualizaron. La verificación final requiere lectura de vuelta de los archivos modificados y registro de SHA de commit.
