@@ -1,6 +1,6 @@
 RADAR TECNOLÓGICO CYBERTRON
 Fecha: 28 de diciembre de 2026
-Corte de investigación: 08:35–09:00, America/Bogota
+Corte de investigación: 28 de diciembre de 2026, ejecución matutina (America/Bogota)
 Rama documental: research/catalogo-open-source
 Tipo de trabajo: búsqueda web actual, revisión de repositorios y documentos oficiales. No se descargaron datasets ni se ejecutó software, código o análisis geoespacial.
 
@@ -164,7 +164,7 @@ Canales y presencia social:
 
 D) MATRIZ DE CAPACIDAD / CUOTAS / PERMISOS
 
-Hora de comprobación: 28-12-2026, aproximadamente 09:00, Colombia.
+Hora de comprobación: 28-12-2026, durante la ejecución matutina, Colombia.
 - Búsqueda web: EJECUTABLE AHORA; búsquedas realizadas. Cuota personal: no verificable.
 - GitHub conectado: EJECUTABLE AHORA para lectura/escritura documental autorizada; no se autoriza código, workflows, ramas nuevas ni cambios de configuración.
 - OpenUltron/modelos: documentación pública disponible; ejecución en PC bloqueada por falta de autorización y datos de hardware.
