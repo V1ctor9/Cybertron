@@ -1,6 +1,6 @@
 # Radar Tecnológico de Cybertron
 
-**Corte documental:** 27 de diciembre de 2026 (informe diario TXT archivado y verificado)  
+**Corte documental:** 28 de diciembre de 2026 (informe diario TXT archivado y verificado)  
 **Repositorio:** V1ctor9/Cybertron  
 **Rama:** research/catalogo-open-source  
 **Estado:** histórico diario actualizado; investigación documental. Sin análisis geoespacial propio ejecutado en esta fecha.
@@ -20,6 +20,7 @@
 - [Informe diario — 26 dic (histórico Markdown conservado)](historico/2026-12-26-informe-diario.md)
 - [Informe diario — 26 dic (texto plano UTF-8)](historico/2026-12-26-informe-diario.txt)
 - [Informe diario — 27 dic (texto plano UTF-8)](historico/2026-12-27-informe-diario.txt)
+- [Informe diario — 28 dic (texto plano UTF-8)](historico/2026-12-28-informe-diario.txt)
 - [Estado de recuperación y cronología](historico/recuperacion-2026-12-02_25.md)
 
 ## Documentación por área
@@ -44,6 +45,10 @@
 12. Protección de repositorios, licencias, ramas y CI/CD.
 13. Acciones manuales y bloqueos por permisos.
 14. Alfred: modelos locales pequeños y auditoría de OpenUltron.
+15. Arqueología histórica, civilizaciones y tecnología antigua; reconstrucción documental del Mecanismo de Anticitera.
+16. Tablero de pendientes manuales y acciones por usuario, con estados y responsables.
+
+**Presencia social confirmada como objetivo:** 14 canales YouTube y 4 perfiles/páginas por marca (Instagram, página Facebook, TikTok y Pinterest): 70 presencias previstas. El estado de creación/accesos se confirma por evidencia, no por objetivo.
 
 ## Reglas de evidencia y operación
 - Separar fecha del evento, publicación y consulta cuando se conozcan.
