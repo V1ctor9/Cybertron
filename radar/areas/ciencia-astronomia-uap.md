@@ -58,3 +58,16 @@ NASA mantiene como informe final del estudio independiente el publicado el 14-09
 https://science.nasa.gov/uap/
 
 **Estado:** existencia y fecha de incorporación del informe AARO DOCUMENTADAS; lectura integral, síntesis de casos explicados/no resueltos y contraste de conclusiones PENDIENTES. “No identificado” no equivale a origen extraterrestre.
+
+
+## Actualización documental — Gaia DR4 y Mecanismo de Anticitera (28-12-2026)
+
+### Gaia Data Release 4
+ESA publicó el 02-12-2026 Gaia DR4: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond
+- 1,5 billones de observaciones de unos 2.000 millones de objetos, recopiladas durante 66 meses; volumen agregado superior a 400 TB.
+- Incluye 23 nuevos candidatos a agujeros negros estelares inactivos y miles de posibles exoplanetas gigantes templados, con confirmación heterogénea.
+- No descargar masivamente; identificar subconjuntos y artículos. Los candidatos no son automáticamente objetos confirmados.
+
+### Mecanismo de Anticitera — artículo localizado
+Voulgaris, Mouratidis y Roumeliotis, Heritage 2026, 9(3), 95. Publicado 28-02-2026. DOI: https://doi.org/10.3390/heritage9030095
+Propone reconstrucciones funcionales y una interpretación de piezas perdidas del engranaje b1 y disco de cubierta. Tratar como hipótesis/reconstrucción de autores, contrastar con fragmentos y reconstrucciones rivales. No adoptar como consenso ni usar cotas para fabricación. Pendiente análisis de figuras, tablas, relaciones, incertidumbres y clasificación A/B/C de piezas.
