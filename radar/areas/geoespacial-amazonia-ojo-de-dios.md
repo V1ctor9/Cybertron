@@ -74,3 +74,19 @@ Fuentes:
 - Sentinel-1 Copernicus: https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-1. SAR C-band apto para observación con nubosidad.
 
 Estado: fuentes y productos DOCUMENTADOS. No se consultó cobertura real de La Lindosa/Cerro Azul, no se descargaron datos y no se ejecutó análisis geoespacial. Sin anomalías propias nuevas. Mantener como siguiente paso la matriz de cobertura por polígonos generales no sensibles.
+
+
+## Actualización documental — MDT San José del Guaviare y FIRMS (28-12-2026)
+
+### MDT 2 m San José del Guaviare
+Metadato ICDE/IGAC: https://metadatos.icde.gov.co/geonetwork/srv/api/records/e00de3a5-ae3c-4c67-a2f1-2c6fdeabab8a
+- Captura 05-01-2023; publicación 10-07-2023; 722,04 ha efectivas; grilla 2 m; sensor VEXCEL aerotransportado.
+- Cubre la cabecera municipal completa y solo parcialmente el departamento. No se identifica como LiDAR en el metadato; no equivale a cobertura de La Lindosa/Cerro Azul.
+- Estado: dato localizado y extensión registrada; no se descargó ni procesó. Área procesada: 0 ha; anomalías propias: 0.
+
+### FIRMS MAP_KEY
+- https://firms.modaps.eosdis.nasa.gov/api/map_key/
+- La API/mapservices requieren clave gratuita solicitada por correo. Límite documentado 5.000 transacciones por ventana de 10 minutos; solicitudes mayores pueden consumir varias transacciones.
+- Clave y saldo personal no verificables; no solicitada ni utilizada.
+
+Siguiente paso: matriz de intersección entre MDT/DEM y polígonos generales no sensibles de La Lindosa/Cerro Azul; después comprobar huellas GEDI/ICESat-2. No afirmar cobertura hasta revisar geometrías.
