@@ -1,0 +1,155 @@
+RADAR TECNOLÓGICO DE CYBERTRON
+Fecha: 29 de diciembre de 2026
+Corte: 08:13, Colombia
+
+A) RESUMEN EJECUTIVO
+La búsqueda de hoy encontró cambios concretos en OpenUltron, un candidato de automatización de agentes de terceros, un avance regulatorio colombiano para almacenamiento con baterías, novedades eólicas en La Guajira y un registro arqueológico subacuático relevante para tecnología naval antigua. También se revisaron los pendientes de arqueología predictiva, Alfred, YouTube, UAP, astronomía y contratación.
+
+El trabajo de hoy es documental. No se descargaron ni procesaron datos geoespaciales, no se ejecutaron modelos, no se instaló software y no se publicaron contenidos. No hay anomalías arqueológicas propias nuevas.
+
+B) NOVEDADES VERIFICADAS
+
+1. ALFRED / OPENULTRON
+Repositorio de terceros: https://github.com/codeWithNitish01/OpenUltron
+Releases: https://github.com/codeWithNitish01/OpenUltron/releases
+Fecha: 29-12-2026.
+La página de releases confirma Android 1.0.11-test, publicada el 29 de diciembre. Incluye italiano y nuevo icono; es una pre-release Android, probada en emulador, no una actualización de Windows. Los cambios de los días 28 y 29 no deben interpretarse como validación de la instalación en el PC.
+Estado: DOCUMENTADO. Windows, consumo RAM, funcionamiento offline integral y rendimiento en 8 GB siguen NO VERIFICABLES.
+
+2. ALFRED / LFM2.5-350M: DATOS DE CUANTIZACIÓN MÁS PRECISOS
+Model card: https://huggingface.co/LiquidAI/LFM2.5-350M
+GGUF oficial: https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF
+Fecha de consulta: 29-12-2026; ficha y artefactos ya existentes, sin nueva versión confirmada hoy.
+La ficha oficial declara 350M parámetros, contexto 32.768, nueve idiomas incluyendo español y licencia LFM 1.0. El repositorio GGUF enumera Q4_0 219 MB, Q4_K_M 229 MB, Q5_K_M 260 MB, Q6_K 293 MB, Q8_0 379 MB y BF16/F16 711 MB. Liquid publica 313 tok/s en CPU AMD, no extrapolable a la CPU Intel desconocida del usuario.
+La cifra de tamaño es del archivo, no RAM total. Estado: DOCUMENTADO/PRESELECCIONADO; falta prueba local y evaluación de licencia para el uso previsto.
+
+3. AUTOMATIZACIÓN DE AGENTES: AGENT AUTOLOOP
+Repositorio de terceros comprobado: https://github.com/KKKKhazix/agent-autoloop
+README inglés: https://github.com/KKKKhazix/agent-autoloop/blob/main/README.en.md
+Instalador Windows (solo documentación, NO ejecutar): https://github.com/KKKKhazix/agent-autoloop/blob/main/install.ps1
+Licencia declarada MIT; TypeScript; Windows/macOS/Linux; Node.js 24+, Git y un agente CLI previamente instalado/autenticado. El README describe núcleo sin dependencias runtime, plugins de eventos/agentes/notificaciones, registro SQLite y flujo de aprobación humana. Puede conectar Codex y otros CLIs.
+Riesgo/requisito: Node 24 supera lo que se debe dar por disponible en el PC del usuario; no se ha medido consumo. El README advierte que el uso de modelos consume las cuentas/credenciales locales y que para automatización de alta frecuencia se prefieren API keys según condiciones del proveedor. No leerá ni trasladará credenciales según la documentación, pero esto no sustituye auditoría técnica.
+Utilidad potencial: candidato para estudiar coordinación de tareas con puntos de aprobación; no reemplaza Alfred ni se instala. Estado: PRESELECCIONADO, no validado.
+
+4. CYBERTRON ATLAS: ALMACENAMIENTO CON BATERÍAS
+Presidencia de Colombia, 16-12-2026:
+https://www.presidencia.gov.co/prensa/Paginas/Gobierno-nacional-facilita-la-instalacion-de-baterias-para-fortalecer-261216.aspx
+La Resolución 1703 del 15-12-2026 permite incorporar sistemas de almacenamiento con baterías en proyectos de generación y transmisión con licencia ambiental, bajo condiciones de cambios menores y sin modificar la licencia. El Gobierno indica que elimina una barrera administrativa que podía añadir hasta 60 días hábiles.
+Es un cambio regulatorio relevante para almacenamiento y flexibilidad de red; no equivale a una convocatoria de financiación ni a una oportunidad de inversión confirmada.
+Estado: HECHO DOCUMENTADO.
+
+5. CYBERTRON ATLAS: EÓLICA EN LA GUAJIRA
+Ministerio del Interior, 18-12-2026:
+https://www.mininterior.gov.co/noticias/en-menos-de-15-dias-el-gobierno-destraba-nueve-proyectos-eolicos-en-la-guajira-que-suman-cerca-de-21-gw-de-energia-renovable/
+El Gobierno informó que nueve proyectos eólicos, con cerca de 2,1 GW, avanzaron tras la reactivación de la Línea Colectora. Es un anuncio institucional de desbloqueo/avance, no prueba de que los nueve parques estén construidos, conectados o generando.
+Estado: HECHO DOCUMENTADO sobre el anuncio; operación efectiva de cada proyecto pendiente de verificación.
+
+6. ARQUEOLOGÍA HISTÓRICA / NAUFRAGIO DE ANTICITERA
+Cambridge Archaeological Reports, informe de novedades publicado en diciembre de 2026:
+https://www.cambridge.org/core/journals/archaeological-reports/article/3-newsround/FFFA1AAC0CAFC46E8651E9EC4EBC1AFE
+El informe describe trabajos de excavación subacuática 2025 en los naufragios de Anticitera: recuperación y conservación de elementos de madera del casco, incluidos tablones y travesaños. La dendrocronología sitúa madera de plátano y roble alrededor de 235 a. C.; el texto discute si los elementos pertenecen a una sección elevada, reparaciones o a otra embarcación.
+Es evidencia sobre construcción naval helenística, no evidencia mecánica nueva del Mecanismo de Anticitera. Mantener separadas ambas líneas.
+Estado: INTERPRETACIÓN ARQUEOLÓGICA PUBLICADA; atribución exacta de los fragmentos sigue abierta.
+
+7. ASTRONOMÍA / OBJETOS CERCANOS A LA TIERRA
+NASA/JPL Asteroid Watch:
+https://www.jpl.nasa.gov/asteroid-watch/next-five-approaches/
+El tablero consultado muestra para el 29-12-2026 los acercamientos de 2026 YP2 y 2026 YW2, entre otros. El tablero incluye objetos que pasan dentro de 7,5 millones de km; esa inclusión no significa impacto previsto ni peligrosidad automática. Para análisis orbital se debe abrir la ficha individual de cada objeto.
+Estado: DATO DINÁMICO DEL TABLERO; no se ha realizado cálculo orbital independiente.
+
+8. YOUTUBE / DIVULGACIÓN IA
+Guía oficial en español:
+https://blog.youtube/intl/es-419/news-and-events/mejoras-en-las-etiquetas-de-ia-para-espectadores-y-creadores/
+El cambio publicado el 27-05-2026 mantiene etiquetas más visibles para contenido fotorrealista o significativamente generado/alterado por IA: bajo el reproductor en vídeos largos y superpuestas en Shorts. No se encontró cambio posterior en esta búsqueda. La aprobación humana previa de Cybertron sigue vigente.
+
+9. UAP/UFO
+Archivo oficial AARO:
+https://www.aaro.mil/UAP-Records/
+La página sigue identificando como contenido nuevo la edición especial de Naval Postgraduate School del 08-07-2026 y la digitalización progresiva de NARA. No se localizó hoy un expediente individual posterior que permita reportar un caso nuevo. No identificado no implica origen extraterrestre.
+
+10. CONTRATACIÓN PÚBLICA
+Convocatorias Colombia Compra Eficiente:
+https://www.colombiacompra.gov.co/transparencia/convocatorias
+La consulta muestra borradores de guías de adquisición de IA y del Plan Anual de Adquisiciones, pero sus ventanas de comentarios ya cerraron (10-12-2026 y 06-11-2026). No son convocatorias abiertas hoy. Para oportunidades reales usar la búsqueda oficial:
+https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica
+No se identificó un proceso adjudicable a Cybertron con requisitos verificados en esta ejecución.
+
+C) CONTINUIDAD POR PROYECTO
+
+ARQUEOLOGÍA PREDICTIVA COLOMBIA
+Se conserva como último punto documental el MDT de San José del Guaviare de 2 m y 722,04 ha, basado en restitución fotogramétrica de fotografías aéreas de 2023; no es LiDAR según la descripción del servicio IGAC:
+https://mapas.igac.gov.co/server/rest/services/carto/carto2000sanjosedelguaviare95001000/MapServer
+Este producto corresponde a cartografía de la cabecera municipal, no prueba cobertura de La Lindosa ni Cerro Azul. Se ha localizado el dato; no se ha comprobado intersección con polígonos de estudio. Área procesada por Cybertron: 0 ha. Anomalías propias: 0. Candidatos contrastados: 0. Falsos positivos descartados: 0.
+Siguiente paso del asistente: continuar inventario de cobertura de DEM/MDT y huellas orbitales GEDI/ICESat-2 para polígonos generales no sensibles. Descarga/procesamiento requiere autorización específica. No divulgar coordenadas arqueológicas sensibles.
+
+ALFRED
+Shortlist acumulativa: Qwen3-0.6B GGUF; LFM2-350M/LFM2.5-350M; SmolLM2-135M como línea base pequeña. LFM2.5 queda documentado con cuantizaciones concretas. OpenUltron sigue siendo framework separado del LLM. Agent Autoloop queda como herramienta externa de orquestación para estudiar, no como sustituto automático.
+Siguiente paso: obtener CPU exacta/build Windows (usuario), después preparar benchmark idéntico en español y medir RAM idle/activo, tokens/s, primer token, uso CPU y liberación de RAM. No descargar, instalar ni ejecutar sin autorización.
+
+ATLAS
+Actualizar ficha de inteligencia energética con Resolución 1703/2026 y anuncio eólico de La Guajira. Mantener foco de investigación en almacenamiento, eólica terrestre/marina, energía oceánica, solar distribuida y redes.
+
+ANTICITERA
+El nuevo texto de Cambridge es sobre arquitectura naval del pecio. No debe mezclarse con reconstrucciones de engranajes. Siguiente paso documental: registrar referencias de campaña, datación, figuras y límites interpretativos; mantener modelo clásico mecánico separado de reconstrucciones planetarias modernas.
+
+CIENCIA
+Gaia DR4, publicada por ESA el 02-12-2026, continúa siendo un recurso nuevo de la ventana reciente:
+https://www.esa.int/es/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond
+Contiene 1,5 billones de observaciones de unos 2.000 millones de objetos, reunidas durante 66 meses; datos gratuitos en el archivo Gaia:
+https://gea.esac.esa.int/archive/
+No se descargó el conjunto masivo.
+
+RESTO DE ÁREAS
+No se encontró novedad suficientemente contrastada hoy para Cybersecurity/GLPI, Ojo de Dios aparte de fuentes FIRMS ya registradas, Materials Valle del Cauca, Research & Engineering Lab o repositorios/CI/CD. No se reportan como novedades los anuncios SECOP y etiquetas de YouTube ya existentes.
+
+D) CAPACIDAD, CUOTAS Y PERMISOS
+Comprobación: 29-12-2026, durante esta ejecución.
+- Búsqueda web: ejecutable y utilizada.
+- GitHub conectado: lectura/escritura documental verificada en esta ejecución.
+- GitLab/Codeberg: no se verificó exhaustivamente en esta ejecución.
+- NASA/JPL, ESA, ICANH/IGAC y fuentes oficiales consultables públicamente; acceso a subconjuntos/credenciales específicas no comprobado.
+- FIRMS MAP_KEY: no solicitada; saldo/clave no verificables.
+- ChatGPT/OpenAI: herramientas web y GitHub observadas disponibles; cuota personal no verificable; ventana de reinicio desconocida.
+- Codex, imagen, voz y vídeo: saldo personal no verificable; no se consumieron créditos para comprobarlo.
+- CPU y rendimiento del PC: no verificables.
+- Automatización Radar: habilitada y activa. La consulta de estado mostró la ejecución de hoy como in_progress y el último resultado guardado seguía siendo el del 28-12; entrega desconocida. La programación no garantiza finalización ni entrega.
+
+E) TAREAS PRIORIZADAS
+
+P1 — Arqueología: matriz de cobertura Guaviare (asistente).
+1. Consolidar polígonos generales no sensibles.
+2. Comprobar cobertura espacial de MDT/DEM y huellas GEDI/ICESat-2.
+3. Registrar fechas, resolución, vacíos y licencias.
+4. No descargar/procesar sin autorización.
+Resultado esperado: matriz con estado por zona (dato localizado/cobertura comprobada/área analizada).
+
+P1 — Alfred: benchmark reproducible (asistente, después del dato de CPU).
+1. Definir corpus español fijo y casos de herramientas.
+2. Comparar Qwen3-0.6B y LFM2.5-350M GGUF con contexto equivalente.
+3. Medir RAM, latencia, tokens/s y cierre del proceso.
+4. Separar pruebas del framework OpenUltron.
+Requisito: CPU exacta y autorización de descarga/ejecución.
+
+P2 — Agent Autoloop (asistente, documental).
+1. Revisar modelo de permisos, reglas de aprobación, logs SQLite, canales y plugins.
+2. Verificar requisitos Node 24 y dependencias externas.
+3. Compararlo con automatización existente y arquitectura Alfred.
+Resultado: ficha técnica y riesgos; no instalar.
+
+P2 — Atlas (asistente).
+Registrar Resolución 1703/2026 y seguimiento de nueve proyectos eólicos. Diferenciar anuncios, permisos, construcción y operación.
+
+P2 — Anticitera (asistente).
+Separar documentación del casco del naufragio y el mecanismo; analizar fuentes/figuras sin convertir hipótesis en cotas.
+
+F) PENDIENTES DEL USUARIO
+
+Acciones manuales principales (máximo 3):
+1. ALFRED-PC-CPU — indicar modelo exacto de CPU y versión/build de Windows. Prioridad alta; pendiente; necesario para valorar compatibilidad y diseñar benchmark.
+2. SEMILLITAS-VOZ — entregar la muestra de voz infantil acordada. Prioridad media; recepción no confirmada en el historial consultado.
+3. CYB-SOCIAL-14 — continuar creación personal de canales/perfiles y páginas del paquete confirmado: 14 canales YouTube + Instagram + página Facebook + TikTok + Pinterest por marca (70 presencias previstas). Estado real de cuentas y accesos no verificable; no afirmar que existen. Después conceder acceso autorizado.
+
+El trabajo documental, benchmark planificado, fichas y análisis corresponde al asistente, no al usuario. Publicación y programación de contenidos requieren aprobación humana explícita.
+
+G) ALMACENAMIENTO
+El informe se debe archivar como radar/historico/2026-12-29-informe-diario.txt en research/catalogo-open-source. Los históricos Markdown previos se conservan. El README y las fichas de área se actualizan solo mediante cambios aditivos, tras leer sus versiones actuales. No borrar ni mover archivos. El informe solo se considera almacenado después de lectura de vuelta y verificación del commit SHA.
