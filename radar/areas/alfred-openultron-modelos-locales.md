@@ -179,3 +179,11 @@ Estado: DOCUMENTADO. No se instaló ni descargó nada. RAM en reposo/activo, vel
 - No se midió RAM en reposo/activo ni se ejecutó el framework. No instalar/descargar sin autorización.
 
 Shortlist vigente: Qwen3-0.6B GGUF (baseline), LFM2.5-350M (nuevo candidato), SmolLM2-135M (baseline pequeño con limitación de orientación inglesa). CPU exacta y benchmark local pendientes.
+
+
+## Actualización documental — 29-12-2026
+
+- OpenUltron: https://github.com/codeWithNitish01/OpenUltron/releases registra Android 1.0.11-test, publicada el 29-12-2026. Añade italiano y un icono; es pre-release Android probada en emulador, no actualización Windows ni validación en PC.
+- Nuevo candidato de orquestación externo: https://github.com/KKKKhazix/agent-autoloop. README: https://github.com/KKKKhazix/agent-autoloop/blob/main/README.en.md. MIT, TypeScript, Windows/macOS/Linux, Node 24+, Git y agente CLI autenticado. Núcleo descrito como sin dependencias runtime, plugins de eventos/agentes/notificaciones y registro SQLite. Riesgos: requisito Node 24 y consumo de cuenta/modelo del CLI; sin medición en PC Cybertron. Estado PRESELECCIONADO, no validado.
+- LFM2.5-350M GGUF: https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF. Artefactos listados: Q4_0 219 MB; Q4_K_M 229 MB; Q5_K_M 260 MB; Q6_K 293 MB; Q8_0 379 MB; BF16/F16 711 MB. Model card declara 350M, contexto 32.768, español y licencia LFM 1.0. Los tamaños son archivos, no RAM total. Liquid publica 313 tok/s en CPU AMD, no extrapolable al PC del usuario.
+- Shortlist: Qwen3-0.6B GGUF; LFM2-350M; LFM2.5-350M; SmolLM2-135M como baseline pequeño. CPU exacta y benchmark local siguen pendientes; nada instalado/descargado/ejecutado.
