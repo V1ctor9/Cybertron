@@ -65,3 +65,10 @@
 El historial de automatización contiene ejecuciones registradas hasta el 27 de diciembre; el estado de cada ejecución debe distinguirse de la recuperación de su contenido. El detalle histórico y las lagunas documentales están en [el registro de recuperación](historico/recuperacion-2026-12-02_25.md). Los días sin informe recuperable no se rellenan con suposiciones.
 
 GitHub es el inventario documental central. GitLab queda reservado para expedientes que requieran desarrollo, ramas de trabajo y revisión técnica; no se replica allí cada informe diario.
+
+
+## Informe diario — 29-12-2026
+- [Radar tecnológico 2026-12-29](historico/2026-12-29-informe-diario.txt)
+- Novedades: OpenUltron Android 1.0.11-test; LFM2.5-350M GGUF; Agent Autoloop (tercero); Resolución 1703/2026 de almacenamiento y avance eólico en La Guajira; arqueología naval de Anticitera; NASA/JPL NEO.
+- Estado arqueología predictiva: MDT San José del Guaviare localizado; intersección con polígonos de La Lindosa/Cerro Azul no comprobada; área procesada 0 ha; anomalías propias 0.
+- Estado Alfred: LFM2.5-350M documentado; CPU y benchmark local pendientes.
