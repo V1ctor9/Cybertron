@@ -90,3 +90,10 @@ Metadato ICDE/IGAC: https://metadatos.icde.gov.co/geonetwork/srv/api/records/e00
 - Clave y saldo personal no verificables; no solicitada ni utilizada.
 
 Siguiente paso: matriz de intersección entre MDT/DEM y polígonos generales no sensibles de La Lindosa/Cerro Azul; después comprobar huellas GEDI/ICESat-2. No afirmar cobertura hasta revisar geometrías.
+
+
+## Actualización documental — 29-12-2026
+
+- Servicio cartográfico oficial IGAC: https://mapas.igac.gov.co/server/rest/services/carto/carto2000sanjosedelguaviare95001000/MapServer. Describe cartografía básica escala 1:2.000, elaborada en 2023 mediante restitución fotogramétrica de fotografías aéreas de 2023, cobertura aproximada 722,04 ha. No identificar como LiDAR. Corresponde a la cabecera municipal y no demuestra cobertura de La Lindosa/Cerro Azul.
+- No se comprobaron intersecciones entre el servicio y polígonos generales de estudio. Dato localizado; cobertura de zonas arqueológicas pendiente; área procesada 0 ha; anomalías propias 0; candidatos contrastados 0.
+- Continuidad: inventariar cobertura efectiva de MDT/DEM y huellas orbitales GEDI/ICESat-2 sobre polígonos no sensibles. No descargar ni procesar sin autorización. Proteger coordenadas.
