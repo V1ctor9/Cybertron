@@ -1,6 +1,6 @@
 # Radar Tecnológico de Cybertron
 
-**Corte documental:** 28 de diciembre de 2026 (informe diario TXT archivado y verificado)  
+**Corte documental:** 30 de diciembre de 2026 (informe diario TXT archivado y verificado)  
 **Repositorio:** V1ctor9/Cybertron  
 **Rama:** research/catalogo-open-source  
 **Estado:** histórico diario actualizado; investigación documental. Sin análisis geoespacial propio ejecutado en esta fecha.
@@ -72,3 +72,10 @@ GitHub es el inventario documental central. GitLab queda reservado para expedien
 - Novedades: OpenUltron Android 1.0.11-test; LFM2.5-350M GGUF; Agent Autoloop (tercero); Resolución 1703/2026 de almacenamiento y avance eólico en La Guajira; arqueología naval de Anticitera; NASA/JPL NEO.
 - Estado arqueología predictiva: MDT San José del Guaviare localizado; intersección con polígonos de La Lindosa/Cerro Azul no comprobada; área procesada 0 ha; anomalías propias 0.
 - Estado Alfred: LFM2.5-350M documentado; CPU y benchmark local pendientes.
+
+
+## Informe diario — 30-12-2026
+- [Radar tecnológico 2026-12-30](historico/2026-12-30-informe-diario.txt)
+- OpenUltron Android 1.0.12-test (29-12, probado en emulador); LFM2.5-350M y cuantizaciones GGUF; documentación ATL08 V7/GEDI; análisis de hipótesis del engranaje b1 de Anticitera; referencia UPME solar/eólica.
+- Arqueología predictiva: ATL08/GEDI documentados, cobertura La Lindosa/Cerro Azul no comprobada; área procesada 0 ha; anomalías propias 0.
+- Alfred: shortlist sin cambio de modelos principales; OpenUltron Android 1.0.12 requiere reauditoría del almacenamiento; CPU/build Windows y benchmark pendientes.
