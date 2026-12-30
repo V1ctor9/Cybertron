@@ -107,5 +107,5 @@ El trabajo documental y de preparación corresponde al asistente. Cualquier inst
 G) ALMACENAMIENTO Y CONTINUIDAD
 - Se comprobó que radar/historico/2026-12-30-informe-diario.txt no existía en la rama al iniciar esta ejecución.
 - Se leyó el README y el registro recuperacion-2026-12-02_25.md. El registro de recuperación sigue enlazado como vigente; los históricos Markdown anteriores se conservan.
-- Se actualizarán de forma aditiva el README y las fichas de Alfred y Ciencia/Anticitera. No se borró ni movió ningún archivo.
-- Estado final de almacenamiento se marcará solo después de crear el TXT, leerlo de vuelta y comprobar URL y commit SHA.
+- Se actualizaron de forma aditiva el README y las fichas de Alfred, Geoespacial y Ciencia/Anticitera. No se borró ni movió ningún archivo.
+- El TXT se creó y se leyó de vuelta desde GitHub. La URL y el SHA del commit de creación se verificaron; los commits de README y fichas constan en el cierre de esta ejecución.
