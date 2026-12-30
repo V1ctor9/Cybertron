@@ -1,0 +1,111 @@
+RADAR TECNOLÓGICO DE CYBERTRON
+Fecha: 30 de diciembre de 2026
+Corte de consulta: 08:53–09:05, America/Bogota
+Rama de archivo: research/catalogo-open-source
+
+A) RESUMEN EJECUTIVO
+1. Alfred/OpenUltron: la página principal de OpenUltron ya anuncia Android 1.0.12 (test), publicado el 29-12-2026. Añade chats guardados y ajustes de alarmas; sigue probado solo en emulador. No es una actualización Windows. La documentación actual confirma Windows 10/11, Python 3.11–3.13, Node.js 22.22+ y backend Ollama opcional. El modelo local de ejemplo recomendado es Qwen3.5 2B (~2 GB), demasiado grande para la shortlist ultraligera prioritaria; el proyecto permite configurar otro fallback, pero su compatibilidad funcional debe probarse.
+2. Alfred/modelos: LFM2.5-350M sigue siendo el candidato más pequeño de la shortlist con GGUF oficial, español declarado y archivos Q4 de 219–229 MB. El tamaño del archivo no demuestra que quepa en la RAM total ni que siga instrucciones/herramientas de forma fiable.
+3. Arqueología predictiva: se confirmó documentación oficial actual de ICESat-2 ATL08 V7 y GEDI. ATL08 aporta segmentos a lo largo de trayectorias orbitales; GEDI L1/L2 usa huellas discretas de unos 25 m. No se comprobó la cobertura de La Lindosa/Cerro Azul ni se ejecutó análisis geoespacial. Área Cybertron procesada: 0 ha; anomalías propias: 0.
+4. Anticitera: se profundizó en el artículo de Heritage (28-02-2026) sobre el engranaje b1. Los autores proponen dos trenes adicionales (19 años tropicales y recordatorio de calendario egipcio) y una cubierta giratoria anual; son reconstrucciones/hipótesis de autores, no consenso ni cotas de fabricación.
+5. Atlas: UPME publicó el 21-07-2026 una cifra oficial de 4.654,31 MW instalados en proyectos solares y eólicos; no confundir con capacidad anunciada ni con el porcentaje total de fuentes limpias que incluye hidráulica.
+
+B) NOVEDADES Y HALLAZGOS VERIFICADOS
+
+B1. ALFRED — OpenUltron Android 1.0.12-test
+- Evento/publicación: 29-12-2026, 16:11 UTC, según GitHub Releases.
+- Fuente primaria: https://github.com/codeWithNitish01/OpenUltron/releases/tag/android-v1.0.12-test
+- El README principal, consultado hoy, también anuncia 1.0.12 como versión de prueba. Cambios descritos: chats guardados (crear, cambiar, renombrar y borrar chats) y mejora de alarmas.
+- Estado de prueba: emulador Android; no probado en teléfono real. Requisito Android 11+ para Pilot.
+- Licencia del framework: Apache-2.0 (según repositorio). Coste declarado: gratuito; no equivale a ausencia de costes de proveedores cloud opcionales.
+- Relevancia: nuevo cambio en persistencia local Android. La auditoría previa de chats se hizo sobre el commit a0a112fea928fd486051dd5a2f3d97886caa6201; no debe extrapolarse sin reauditar 1.0.12. En aquel commit, el chat principal sincronizaba con el PC y los chats adicionales permanecían en el teléfono; confirmar si la nueva versión conserva esa separación.
+- Riesgo/privacidad: el README declara funcionamiento local y telemetría upstream desactivada; también documenta rutas cloud opcionales y envío del texto de la petición al modelo seleccionado. No interpretar “local-first” como garantía de que toda función opera offline o de que nunca se envían datos.
+- Estado: DOCUMENTADO; compatibilidad y privacidad de 1.0.12 aún no validadas en dispositivos reales.
+
+B2. ALFRED — LFM2.5-350M y modelos compactos
+- Model card oficial: https://huggingface.co/LiquidAI/LFM2.5-350M
+- GGUF oficial: https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF
+- 350M parámetros; modelo instruction-tuned; contexto declarado 32.768; español entre nueve idiomas indicados por el fabricante; formatos nativo, GGUF, ONNX y MLX.
+- GGUF listados: Q4_0 219 MB; Q4_K_M 229 MB; Q5_K_M 260 MB; Q6_K 293 MB; Q8_0 379 MB; BF16/F16 711 MB. Existe variante QAD Q4_0 distinta de la cuantización post-training estándar; los resultados publicados para QAD no deben atribuirse automáticamente a otras cuantizaciones.
+- Licencia indicada en la model card: LFM 1.0; revisar texto de licencia y condiciones antes de cualquier uso.
+- Velocidad publicada por Liquid AI: 313 tokens/s en CPU AMD; no extrapolable a la CPU Intel desconocida del PC.
+- Limitación: no se encontró benchmark independiente comparable en español para el PC objetivo ni evidencia suficiente de function calling robusto. La cifra “menos de 1 GB de memoria” del fabricante no sustituye medición de RAM total con runtime, caché KV, contexto, Windows y OpenUltron.
+- Contraste: SmolLM2-135M-Instruct y SmolLM2-360M-Instruct siguen publicados bajo Apache-2.0; sus model cards están orientadas a inglés. Mantener 135M como baseline de tamaño/latencia, no como cerebro principal en español. Gemma 3 270M mantiene licencia Gemma, no Apache-2.0.
+- Shortlist acumulativa: Qwen3-0.6B GGUF (baseline); LFM2.5-350M (candidato prioritario); SmolLM2-135M (baseline pequeño); SmolLM2-360M (comparador secundario). LFM2-350M previo y LFM2.5-350M son versiones distintas.
+- Motor: llama.cpp admite GGUF y builds Windows CPU; Ollama para Windows documenta requisito Windows 10 22H2 o posterior. La build exacta de Windows del usuario no está documentada.
+- Fuentes: https://huggingface.co/LiquidAI/LFM2.5-350M ; https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF ; https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct ; https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct ; https://github.com/ggml-org/llama.cpp ; https://github.com/ollama/ollama/blob/main/docs/windows.mdx
+- Estado: DOCUMENTADO/PRESELECCIONADO; no descargado ni ejecutado.
+
+B3. ARQUEOLOGÍA PREDICTIVA — productos orbitales LiDAR y cobertura
+- ICESat-2 ATL08 V7: catálogo NASA Earthdata consultado indica 440.625 granules globales, con registros desde 14-10-2018 hasta el presente. ATL08 contiene estimaciones a lo largo de trayectorias: altura del terreno, dosel y cobertura vegetal. No es una cobertura continua de pared a pared.
+- GEDI: documentación de la misión indica huellas de unos 25 m, espaciadas aproximadamente 60 m a lo largo de cada trayectoria y unos 600 m entre los ocho haces. L1/L2 son datos por huella; productos L3/L4 pueden ser grillas derivadas, típicamente 1 km. La página de disponibilidad consultada declara datos L1B/L2A V003 públicos hasta la semana de misión 343 (09-07-2025), y datos posteriores entregados al DAAC pero todavía no públicos hasta semana 375 (18-02-2026), con tabla actualizada 28-10-2026.
+- ICANH: tutorial oficial del Geovisor publicado 09-02-2026 confirma capas de sitios, áreas protegidas, parques, investigaciones, arqueología preventiva y otros elementos; la existencia del geovisor no equivale a haber contrastado un polígono.
+- Fuentes: https://icesat-2.gsfc.nasa.gov/science/data-products ; https://search.earthdata.nasa.gov/search?as%5Binstrument%5D%5B0%5D=ATLAS&fi=ATLAS ; https://gedi.umd.edu/data/products/ ; https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia
+- Estado por zona: MDT San José del Guaviare localizado (2 m, 722,04 ha, restitución fotogramétrica 2023, no LiDAR); intersección La Lindosa/Cerro Azul no comprobada; huellas ATL08/GEDI sobre polígonos generales no consultadas; área analizada 0 ha; anomalías propias 0; candidatos contrastados 0; falsos positivos descartados 0.
+- Próximo paso: matriz de cobertura con polígonos generales no sensibles y consulta de huellas/fechas/calidad. No descargar grandes volúmenes ni procesar sin autorización específica.
+
+B4. ANTICITERA — reconstrucción documental del engranaje b1
+- Artículo: Aristeidis Voulgaris, Christophoros Mouratidis, Andreas Vossinakis y Manos Roumeliotis, “Is There Something Missing from the Antikythera Mechanism? ... Reconstructing the Lost Parts of b1 Gear and Its Cover Disc”, Heritage 2026, 9(3), 95.
+- Fechas: recibido 17-11-2025; revisado 07-02-2026; aceptado 09-02-2026; publicado 28-02-2026.
+- DOI: https://doi.org/10.3390/heritage9030095
+- Observaciones/interpretación de autores: proponen dos tiras delgadas de bronce en niveles distintos y un disco de cubierta; sugieren que el disco gira una vez por año tropical. Plantean dos funciones adicionales: tren para 19 años tropicales y recordatorio de corrección del calendario egipcio.
+- Datos publicados en tablas 4–5: tren I–VI: 24/60, 20/48 y 18/57 dientes; los autores indican relación compuesta 1/19. Tren VII–X: 24/60 y 30/48 dientes; relación compuesta 1/4. No convertir estos números en especificaciones de fabricación: faltan verificación independiente de centros, perfil, módulo, holguras, sentidos de giro, montaje e interferencias.
+- El artículo concluye a favor de un calculador luni-solar de tiempo con esferas/punteros del Sol y la Luna, y discute en contra de incorporar un planetario con más de 60 componentes hipotéticos. También declara que los restos mecánicos de b1 no prueban por sí solos un tren de indicación planetaria.
+- Clasificación provisional: restos/huellas descritos por autores = evidencia A solo en la medida en que estén preservados y correctamente identificados; tiras/disco perdidos = B/C según cada inferencia; trenes adicionales y funciones calendáricas = hipótesis de reconstrucción, no consenso. Requiere contraste con otras reconstrucciones y fuentes primarias de fragmentos.
+- Estado: DOCUMENTADO como propuesta académica; no validado ni incorporado al diseño de réplica clásica de Cybertron.
+
+B5. ATLAS — referencia nacional de energía solar/eólica
+- UPME publicó 21-07-2026 que el país alcanzó 4.654,31 MW de capacidad instalada en proyectos solares y eólicos. El mismo comunicado cifra en 74,19% la participación de fuentes “limpias” en la capacidad total, pero esa categoría incluye hidráulica; para el alcance de Cybertron Atlas se conserva como dato separado y no se usa para inflar solar/eólica.
+- Fuente primaria: https://www.upme.gov.co/upme_noticias/colombia-74-energias-limpias/
+- Fecha de publicación: 21-07-2026. No es novedad de hoy; es referencia oficial recuperada en esta ejecución.
+- Estado: DOCUMENTADO; no equivale a energía efectivamente generada ni demuestra conexión/operación individual de cada proyecto.
+
+B6. COMPROBACIONES SIN NOVEDAD SUFICIENTE
+- YouTube: no se localizó en esta consulta un cambio oficial posterior a las etiquetas de IA ya registradas el 27-05-2026. Se mantiene aprobación humana previa para todo contenido.
+- UAP: no se encontró en esta búsqueda un nuevo expediente oficial individual posterior que permita reportar cambio verificable. “No identificado” no implica origen extraterrestre.
+- Cybersecurity/GLPI, Codex/OpenCode, Docker/n8n, hosting/DNS, Materials Valle, Corporate Intelligence y proyectos de vídeo: no se identificó hoy una novedad primaria suficientemente contrastada para cambiar la ficha. No se rellenan cuotas con hallazgos débiles.
+
+C) CONTINUIDAD POR PROYECTO
+- Alfred: revisar diferencias del commit Android 1.0.12 frente a la auditoría previa, especialmente persistencia/sincronización de chats. Mantener la shortlist anterior; falta CPU exacta y Windows build antes de benchmark local.
+- Arqueología predictiva: siguiente paso documental, comprobar cobertura espacial de MDT/DEM y trayectorias GEDI/ATL08 en polígonos generales. No hay análisis propio.
+- Anticitera: siguiente paso, transcribir con referencia de figura/página los trenes y contrastarlos con reconstrucciones rivales; comprobar matemáticamente relaciones y geometría antes de modelar CAD.
+- Atlas: mantener seguimiento de eólica marina/terrestre, solar distribuida, almacenamiento, red y demanda. El dato UPME de julio es contexto, no cambio de estado de proyectos.
+- Ojo de Dios: FIRMS MAP_KEY no solicitada; no hay integración ni prueba de alertas.
+- Ciencia/NEO/UAP: no se atribuye un nuevo hallazgo ni una conclusión extraterrestre.
+- YouTube: no se generó ni publicó contenido; etiquetas y aprobación humana permanecen obligatorias.
+- Materials: no se atribuyen reservas ni yacimientos nuevos al Valle del Cauca.
+- Resto de Cybertron: sin modificación de cuentas, repositorios, ramas, CI/CD, infraestructura ni servicios.
+
+D) CAPACIDAD, CUOTAS Y PERMISOS
+Comprobación: 30-12-2026, 08:53–09:05, hora Colombia.
+- Web pública: EJECUTABLE AHORA; consultas y aperturas realizadas.
+- GitHub conectado: EJECUTABLE AHORA; lectura y escritura documental confirmadas en la rama indicada. No se tocó main ni código.
+- GitLab/Codeberg: NO VERIFICABLE en esta ejecución.
+- NASA/ICANH/UPME y páginas públicas: consultables; acceso autenticado/subconjuntos específicos no comprobado.
+- Descarga/procesamiento de datos geoespaciales: BLOQUEADO por falta de autorización específica; no se ejecutó.
+- Modelos locales/OpenUltron: PREPARACIÓN DOCUMENTAL ejecutable; descarga/instalación/ejecución no autorizadas.
+- CPU exacta y build Windows: NO VERIFICABLES.
+- FIRMS MAP_KEY: no solicitada; clave/saldo NO VERIFICABLES.
+- ChatGPT/OpenAI: herramientas web y GitHub observadas disponibles. Cuota personal NO VERIFICABLE; ventana de reinicio DESCONOCIDA. No se consumieron créditos de imagen/voz/vídeo ni se verificaron saldos.
+- Codex y proveedores externos: saldo/cuotas NO VERIFICABLES; no se ejecutaron.
+- Automatización Radar: habilitada y activa según listado; última ejecución figura IN_PROGRESS con inicio 30-12-2026 13:53:05 UTC (08:53:05 Colombia), sin hora de finalización todavía. Último resultado previo corresponde al 29-12-2026 y su estado fue COMPLETED. La entrega de esta ejecución aún no se puede marcar completada desde el registro mientras está en curso.
+
+E) TAREAS PRIORIZADAS
+P1 — Alfred/OpenUltron (asistente, documental): comparar el tag android-v1.0.12-test con la auditoría previa; registrar cambios de almacenamiento, sincronización, proveedores y permisos. Resultado: matriz de diferencias; no instalar.
+P1 — Alfred (usuario + asistente): el usuario aporta CPU exacta y Windows build; el asistente prepara corpus español y benchmark reproducible. Ejecución local solo después de autorización explícita.
+P1 — Arqueología (asistente): completar matriz de cobertura de MDT/DEM y huellas GEDI/ATL08 por zona, sin divulgar coordenadas sensibles. Consulta/descarga/procesamiento de datos restringidos requiere autorización y acceso.
+P2 — Anticitera (asistente): contrastar trenes I–VI y VII–X, referencias de tablas/figuras, relaciones, centros y reconstrucciones rivales; no fabricar ni fijar cotas.
+P2 — Atlas (asistente): continuar verificación de proyectos y estados oficiales, sin confundir anuncios con operación.
+
+F) PENDIENTES DEL USUARIO
+Se conservan los tres pendientes principales, sin evidencia nueva de cierre:
+1. ALFRED-PC-CPU — PRIORIDAD ALTA — pendiente. Facilitar modelo exacto de CPU y versión/build de Windows para poder evaluar compatibilidad real y benchmark. No hay ruta de cuenta; dato se obtiene en el PC.
+2. SEMILLITAS-VOZ — PRIORIDAD MEDIA — pendiente de confirmación. Entregar la muestra de voz infantil acordada; no se ha confirmado recepción.
+3. CYB-SOCIAL-14 — PRIORIDAD MEDIA — estado de creación no verificable. Crear personalmente las cuentas pendientes del paquete confirmado: 14 canales de YouTube y, por cada marca, Instagram, página de Facebook, TikTok y Pinterest (70 presencias previstas); después conceder accesos autorizados. No se afirma que las cuentas ya existan.
+El trabajo documental y de preparación corresponde al asistente. Cualquier instalación, conexión, publicación o programación requiere autorización/aprobación humana específica.
+
+G) ALMACENAMIENTO Y CONTINUIDAD
+- Se comprobó que radar/historico/2026-12-30-informe-diario.txt no existía en la rama al iniciar esta ejecución.
+- Se leyó el README y el registro recuperacion-2026-12-02_25.md. El registro de recuperación sigue enlazado como vigente; los históricos Markdown anteriores se conservan.
+- Se actualizarán de forma aditiva el README y las fichas de Alfred y Ciencia/Anticitera. No se borró ni movió ningún archivo.
+- Estado final de almacenamiento se marcará solo después de crear el TXT, leerlo de vuelta y comprobar URL y commit SHA.
