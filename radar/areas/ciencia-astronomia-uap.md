@@ -71,3 +71,15 @@ ESA publicó el 02-12-2026 Gaia DR4: https://www.esa.int/articles/about-us/direc
 ### Mecanismo de Anticitera — artículo localizado
 Voulgaris, Mouratidis y Roumeliotis, Heritage 2026, 9(3), 95. Publicado 28-02-2026. DOI: https://doi.org/10.3390/heritage9030095
 Propone reconstrucciones funcionales y una interpretación de piezas perdidas del engranaje b1 y disco de cubierta. Tratar como hipótesis/reconstrucción de autores, contrastar con fragmentos y reconstrucciones rivales. No adoptar como consenso ni usar cotas para fabricación. Pendiente análisis de figuras, tablas, relaciones, incertidumbres y clasificación A/B/C de piezas.
+
+
+## Actualización técnica documental — engranaje b1 (30-12-2026)
+
+Artículo de Voulgaris et al., Heritage 2026, 9(3), 95, publicado 28-02-2026: https://doi.org/10.3390/heritage9030095. Se revisaron texto, figuras y tablas del artículo.
+
+- Los autores proponen dos tiras delgadas de bronce superpuestas en niveles distintos y un disco de cubierta para el engranaje b1; interpretan que la cubierta gira una vuelta por año tropical.
+- Tabla 4: tren I–VI, dientes 24/60, 20/48 y 18/57; relación compuesta declarada 1/19 para el ciclo de 19 años tropicales.
+- Tabla 5: tren VII–X, dientes 24/60 y 30/48; relación compuesta declarada 1/4 para el recordatorio de calendario egipcio.
+- Los autores defienden una función de calculador luni-solar de tiempo y cuestionan un planetario que requeriría más de 60 piezas hipotéticas. Aclaran que los restos mecánicos de b1 no prueban por sí solos el tren de indicación planetaria.
+- Clasificación provisional: restos preservados y huellas documentadas = A solo donde la identificación esté respaldada por imágenes/CT; piezas perdidas inferidas = B; geometrías y funciones sin evidencia directa = C. Los trenes y funciones descritos son hipótesis de reconstrucción, no consenso.
+- Pendiente: contrastar con reconstrucciones rivales y literatura primaria; comprobar relaciones, ejes, centros, sentido de giro, perfil de diente, holguras e interferencias. No usar cifras como cotas de mecanizado ni incorporarlas a la réplica clásica sin decisión expresa.
