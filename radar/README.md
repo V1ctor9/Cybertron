@@ -79,3 +79,10 @@ GitHub es el inventario documental central. GitLab queda reservado para expedien
 - OpenUltron Android 1.0.12-test (29-12, probado en emulador); LFM2.5-350M y cuantizaciones GGUF; documentación ATL08 V7/GEDI; análisis de hipótesis del engranaje b1 de Anticitera; referencia UPME solar/eólica.
 - Arqueología predictiva: ATL08/GEDI documentados, cobertura La Lindosa/Cerro Azul no comprobada; área procesada 0 ha; anomalías propias 0.
 - Alfred: shortlist sin cambio de modelos principales; OpenUltron Android 1.0.12 requiere reauditoría del almacenamiento; CPU/build Windows y benchmark pendientes.
+
+
+## Informe diario — 31-12-2026
+- [Radar tecnológico 2026-12-31](historico/2026-12-31-informe-diario.txt)
+- OpenUltron iOS early-access (30-12) y Android 1.0.12-test (29-12); OpenCode v2.7.0 (29-12); formatos OpenVINO/ONNX de LFM2.5-350M; Geovisor ICANH/ATL08; UPME FNCER actualizado 24-12; AARO FY2025.
+- Arqueología: cobertura de La Lindosa/Cerro Azul no comprobada; área procesada 0 ha; anomalías propias 0; candidatos contrastados 0.
+- Alfred: benchmark local y CPU/build Windows pendientes; no se instaló ni ejecutó software.
