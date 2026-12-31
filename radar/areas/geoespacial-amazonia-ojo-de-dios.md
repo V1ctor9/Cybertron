@@ -107,3 +107,12 @@ Siguiente paso: matriz de intersección entre MDT/DEM y polígonos generales no 
 - ICANH publicó el 09-02-2026 un tutorial del Geovisor con capas de sitios, áreas arqueológicas protegidas, parques, investigaciones y arqueología preventiva: https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia. La disponibilidad del visor no equivale a una intersección espacial ya comprobada.
 - Estado por zona: MDT San José del Guaviare localizado; intersección con polígonos generales de La Lindosa/Cerro Azul no comprobada; cobertura ATL08/GEDI en esas áreas no consultada; área Cybertron procesada 0 ha; anomalías propias 0; candidatos contrastados 0; falsos positivos descartados 0.
 - Siguiente paso: consulta de huellas/granules por polígonos generales no sensibles, con registro de fechas, calidad, separación y vacíos. No descargar grandes volúmenes ni ejecutar análisis sin autorización específica.
+
+
+## Actualización — ICANH y estado de cobertura (31-12-2026)
+
+- Página oficial del Geovisor ICANH confirma capas de sitios registrados, áreas arqueológicas protegidas, parques, investigaciones y arqueología preventiva: https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh
+- Tutorial oficial publicado 09-02-2026: https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia
+- NASA define ATL08 como elevación de terreno/vegetación a lo largo de trayectorias: https://icesat-2.gsfc.nasa.gov/science/data-products. No equivale a LiDAR aerotransportado continuo.
+- No se comprobó intersección de trayectorias GEDI/ATL08 con La Lindosa/Cerro Azul. Área procesada 0 ha; anomalías propias 0; candidatos contrastados 0; falsos positivos descartados 0.
+- Siguiente paso: comprobar cobertura por polígonos generales no sensibles, registrar granules/huellas y vacíos. No descargar grandes volúmenes ni ejecutar procesamiento sin autorización.
