@@ -67,3 +67,8 @@ La guía indica que contiene buenas prácticas y que no sustituye las normas del
 Sirve como referencia regional para iniciar la revisión de unidades geológicas del Valle del Cauca. No prueba ocurrencias, recursos, reservas, títulos mineros, producción ni viabilidad económica. Debe cruzarse con capas de recursos minerales y registros oficiales ANM.
 
 **Estado:** fuente cartográfica DOCUMENTADA; consulta de capas específicas del Valle PENDIENTE.
+
+
+## Atlas — actualización tablero UPME (31-12-2026)
+
+El tablero oficial Seguimiento FNCER figura actualizado el 24-12-2026: https://www.upme.gov.co/simec/seguimiento-fncer/. Muestra 5,52 GW solar y eólico combinados, 21,86% de la capacidad instalada del sistema mostrado. La definición incluye operación/pruebas, generación distribuida y autogeneración. Es capacidad, no generación efectiva. El total de “energías limpias” de la página incluye PCH; mantener el indicador solar/eólico separado. No se verificaron proyectos individuales en esta ejecución.
