@@ -198,3 +198,12 @@ Shortlist vigente: Qwen3-0.6B GGUF (baseline), LFM2.5-350M (nuevo candidato), Sm
 - Shortlist: Qwen3-0.6B GGUF; LFM2.5-350M; SmolLM2-135M como baseline pequeño; SmolLM2-360M como comparador. SmolLM2 cards están orientadas a inglés y Apache-2.0; no asumir paridad de español. Gemma 3 270M usa licencia Gemma.
 - llama.cpp sigue siendo alternativa GGUF/CPU. Ollama para Windows exige Windows 10 22H2 o posterior según su documentación: https://github.com/ollama/ollama/blob/main/docs/windows.mdx. La build del usuario no está confirmada.
 - Estado: modelos/requisitos DOCUMENTADOS; rendimiento en español, RAM total, latencia, tools y compatibilidad PC NO VERIFICABLES. Nada descargado, instalado ni ejecutado. Siguiente paso: comparar tag 1.0.12 con la auditoría anterior y obtener CPU/build Windows.
+
+
+## Actualización — OpenUltron iOS early y OpenCode/formatos de inferencia (31-12-2026)
+
+- OpenUltron publicó el tag iOS early-access el 30-12-2026: https://github.com/codeWithNitish01/OpenUltron/releases/tag/ios-early. Requiere iOS 17+ y supporter key hasta el lanzamiento público. Es una pre-release, no una alternativa validada para Alfred.
+- Android 1.0.12-test permanece como versión de prueba publicada el 29-12; el mantenedor indica pruebas en emulador, no en teléfono real. Reauditoría diferencial de persistencia/sync pendiente.
+- La model card LFM2.5-350M lista además ONNX y OpenVINO, junto con GGUF/llama.cpp, MLX y formato nativo: https://huggingface.co/LiquidAI/LFM2.5-350M. OpenVINO es relevante para evaluar CPU/Intel integrada, pero no se ha probado aceleración en el equipo Cybertron.
+- La ficha declara español, 350M y contexto 32.768. La medición publicada de 313 tok/s es en CPU AMD y no predice rendimiento Intel. Archivo de pesos no equivale a RAM total.
+- Estado: documentado; rendimiento local, calidad de español, tool calling, RAM total y privacidad end-to-end pendientes. Nada descargado ni ejecutado.
