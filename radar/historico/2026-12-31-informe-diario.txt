@@ -1,0 +1,86 @@
+RADAR TECNOLÓGICO DE CYBERTRON
+Fecha: 2026-12-31 (corte 08:49, Colombia)
+
+A. RESUMEN EJECUTIVO
+Novedades verificadas: OpenUltron publicó una versión temprana para iPhone el 30-12 y mantiene Android 1.0.12-test del 29-12; OpenCode publicó v2.7.0 el 29-12; la ficha oficial LFM2.5-350M añade soporte OpenVINO además de GGUF/llama.cpp; UPME actualizó el tablero FNCER al 24-12; AARO lista el informe FY2025 desde el 20-07-2026.
+No se instaló ni ejecutó software, no se descargaron datasets ni se procesaron imágenes geoespaciales. No se detectaron anomalías arqueológicas propias.
+
+B. NOVEDADES VERIFICADAS
+
+1) ALFRED / OPENULTRON
+Repositorio tercero confirmado: https://github.com/codeWithNitish01/OpenUltron
+Release Android 1.0.12-test: https://github.com/codeWithNitish01/OpenUltron/releases/tag/android-v1.0.12-test (publicada 29-12-2026). Chats guardados y alarmas mejoradas; probada en emulador, no en teléfono real. Requiere Android 11+ para Pilot.
+Novedad adicional: release iOS early-access publicada 30-12-2026: https://github.com/codeWithNitish01/OpenUltron/releases/tag/ios-early. Requiere iOS 17+ y supporter key hasta la publicación general. No es opción aprobada ni evaluada para Alfred.
+El README afirma que el PC escucha en 127.0.0.1 y que telemetría upstream está desactivada; también ofrece proveedores/API externos y modo local móvil Gemma, recomendado por el proyecto con 6 GB RAM o más. Estas son afirmaciones del mantenedor, no auditoría independiente ni garantía de que todas las rutas permanezcan offline.
+Pendiente crítico: comparar código de 1.0.12 con commit auditado previamente; revisar sincronización, persistencia, telemetría, proveedores y permisos. No se ha probado.
+Fuentes: https://github.com/codeWithNitish01/OpenUltron/releases ; https://github.com/codeWithNitish01/OpenUltron
+
+2) OPENCode
+Repositorio tercero: https://github.com/anomalyco/opencode
+Release v2.7.0, 29-12-2026: web fetch pasa a Code Mode bajo permiso webfetch; se habilita execute en explore por defecto; los subagentes esperan sus trabajos en segundo plano y persistent mantiene servidores activos. Fuente oficial: https://opencode.ai/changelog
+Implicación: revisar configuración de permisos antes de actualizar; no habilitar ejecución de forma amplia en Cybertron. No se actualizó el OpenCode del usuario.
+
+3) MODELO LFM2.5-350M
+Model card oficial: https://huggingface.co/LiquidAI/LFM2.5-350M
+350M parámetros, contexto declarado 32.768, español entre idiomas indicados. Formatos declarados: GGUF para llama.cpp, ONNX, MLX, OpenVINO y formato nativo. La ficha informa ejecución bajo 1 GB en su contexto de medición y 313 tok/s en CPU AMD; no extrapolar al Intel del usuario. El soporte OpenVINO merece evaluación por los gráficos Intel integrados, pero no garantiza aceleración en la generación/modelo concreto.
+Model card/artefactos: https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF
+Tamaños previamente registrados: Q4_0 219 MB; Q4_K_M 229 MB; Q5_K_M 260 MB; Q6_K 293 MB; Q8_0 379 MB; BF16/F16 711 MB. Tamaño de archivo no equivale a RAM total. Licencia declarada LFM 1.0; revisar sus términos antes de adoptar.
+Comparación oficial de benchmarks publicada por Liquid: https://huggingface.co/LiquidAI/LFM2-350M. Son benchmarks del fabricante y no miden español real, uso de herramientas ni el PC Cybertron.
+Shortlist sin cambio de núcleo: Qwen3-0.6B GGUF, LFM2.5-350M, SmolLM2-135M y SmolLM2-360M. No hay benchmark local.
+
+4) ARQUEOLOGÍA COLOMBIANA
+ICANH mantiene el Geovisor con capas de sitios arqueológicos registrados, áreas protegidas, parques, investigaciones y arqueología preventiva: https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh
+Tutorial oficial publicado 09-02-2026: https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia
+ICESat-2 ATL08 se define como producto de elevación de terreno/vegetación a lo largo de trayectorias: https://icesat-2.gsfc.nasa.gov/science/data-products
+Estado de cobertura La Lindosa/Cerro Azul: NO COMPROBADO. No se consultaron intersecciones de huellas ATL08/GEDI ni se ejecutó análisis.
+Métricas: MDT San José del Guaviare localizado; área procesada 0 ha; anomalías propias 0; candidatos contrastados 0; falsos positivos descartados 0. Mantener protección de coordenadas.
+
+5) ATLAS
+Tablero oficial UPME, actualizado 24-12-2026: https://www.upme.gov.co/simec/seguimiento-fncer/
+Indica 5,52 GW solar y eólico combinados, 21,86% de la capacidad instalada mostrada. Es capacidad instalada (incluye operación/pruebas, generación distribuida y autogeneración), no generación efectiva. La fuente incluye PCH en el total de “energías limpias”; para Atlas mantener separado solar/eólico.
+ 
+6) UAP
+AARO lista el informe FY2025 Consolidated Annual Report, añadido el 20-07-2026: https://www.aaro.mil/Congressional-Press-Products/
+NASA mantiene su informe final del estudio independiente publicado 14-09-2023: https://science.nasa.gov/uap/
+Existencia documentada; lectura integral y clasificación caso por caso pendiente. No identificado no significa extraterrestre.
+
+7) ANTICITERA / ARQUEOLOGÍA HISTÓRICA
+Sin novedad primaria nueva desde el artículo ya registrado del 28-02-2026 sobre b1: https://doi.org/10.3390/heritage9030095. Se conserva como interpretación de autores, no consenso. Pendiente contraste con reconstrucciones rivales; sin fabricación ni cotas.
+
+C. CONTINUIDAD
+- Alfred: comparar tag Android 1.0.12 con commit auditado; identificar CPU y build de Windows; preparar protocolo reproducible, sin ejecutar.
+- Arqueología: comprobar cobertura orbital y cartográfica por polígonos generales; después, con autorización, procesamiento reproducible.
+- OpenCode: revisar permisos execute/webfetch antes de cualquier actualización.
+- Anticitera: contrastar trenes b1 con reconstrucciones rivales.
+- Atlas: registrar proyectos eólicos/solares individuales con estado oficial, conexión y licencias.
+- YouTube: sin generación/publicación; mantener aprobación humana y etiquetas de IA aplicables. Política oficial: https://support.google.com/youtube/answer/14328491?hl=es-419
+- Materials, Ojo de Dios, Corporate Intelligence y GLPI: sin novedad nueva suficientemente contrastada en esta ejecución.
+
+D. CAPACIDAD / CUOTAS / PERMISOS
+Búsqueda web: ejecutable ahora; fuentes públicas consultadas.
+GitHub conectado: lectura y escritura disponibles en esta ejecución; se verificará el archivo al final.
+GitLab/Codeberg: no comprobación exhaustiva en esta ejecución.
+ChatGPT/OpenAI: herramientas web y conector GitHub observados disponibles; cuota personal no verificable; ventana de reinicio desconocida.
+Codex/OpenCode/voz/imagen/vídeo: saldos y cuotas personales no verificables.
+FIRMS MAP_KEY: no solicitada; saldo desconocido.
+Procesamiento geoespacial: no ejecutado; requiere autorización específica y datos/cobertura comprobados.
+Modelos locales: investigación documental; ninguna descarga/instalación/prueba.
+No asumir que ausencia de error equivale a cuota ilimitada.
+
+E. TAREAS PRIORIZADAS
+P1 Alfred (asistente): auditoría diferencial del tag 1.0.12 y documentación de privacidad; sin instalar/ejecutar.
+P1 Arqueología (asistente): matriz de cobertura GEDI/ATL08/MDT por zonas generales; no descargar grandes volúmenes.
+P1 OpenCode (asistente): revisar permisos v2.7.0 y evaluar riesgo de execute por defecto; no actualizar.
+P2 Anticitera (asistente): contraste bibliográfico y matemático de trenes.
+P2 Atlas (asistente): seguimiento de proyectos solar/eólicos con fuentes oficiales.
+
+F. PENDIENTES DEL USUARIO
+ALFRED-PC-CPU: facilitar modelo exacto de CPU y versión/build Windows, si no se ha comunicado; prioridad alta; requerido para evaluación real.
+SEMILLITAS-VOZ: entregar muestra de voz infantil acordada; prioridad media; recepción no confirmada.
+CYB-SOCIAL-14: creación manual de las cuentas aún no creadas y posterior concesión de accesos autorizados. Objetivo confirmado: 14 canales YouTube + Instagram + página Facebook + TikTok + Pinterest por marca = 70 presencias. No se confirma ninguna cuenta individual sin evidencia.
+No convertir trabajo del asistente en tarea manual del usuario.
+
+G. REPOSITORIOS EXTERNOS Y PROPIEDAD
+OpenUltron y OpenCode son repositorios de terceros. Se excluyen repositorios V1ctor9 de candidatos externos. No se clonó ni modificó ningún repositorio. GitHub se utilizó para el archivo documental de Cybertron, no para cambios de código.
+
+FIN DEL INFORME
