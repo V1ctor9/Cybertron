@@ -71,3 +71,14 @@ Licencia declarada: Apache-2.0.
 Framework Python modular con herramientas, MCP, memoria opcional, LightSwarm, LightFlow, LightDAG y runtime durable con políticas/aprobaciones. La documentación indica que no incluye sandbox de código integrado; los efectos externos requieren idempotencia y controles externos. Los extras (MCP, Mem0, tracing, storage, signing) agregan dependencias y algunos servicios.
 
 Estado: PRESELECCIONADO para auditoría comparativa, no aprobado ni probado para Cybertron. Pendiente revisar dependencias, aislamiento, permisos por herramienta, persistencia, proveedores, privacidad y consumo en PC modesto. No instalar ni ejecutar sin autorización.
+
+
+## OpenCode v2.7.0 — revisión documental (31-12-2026)
+
+Repositorio tercero: https://github.com/anomalyco/opencode. Release v2.7.0 publicada 29-12-2026; changelog oficial: https://opencode.ai/changelog
+
+- Web fetch se mueve a Code Mode y permanece bajo permiso webfetch.
+- Se habilita execute en explore por defecto.
+- Subagentes esperan sus trabajos de fondo antes de informar; persistent mantiene servidores activos.
+
+Implicación: revisar permisos y aislamiento antes de cualquier actualización/uso en Cybertron. No se actualizó ni ejecutó OpenCode. Estado: documentado, evaluación local pendiente.
