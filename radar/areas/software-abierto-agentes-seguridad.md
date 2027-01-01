@@ -82,3 +82,8 @@ Repositorio tercero: https://github.com/anomalyco/opencode. Release v2.7.0 publi
 - Subagentes esperan sus trabajos de fondo antes de informar; persistent mantiene servidores activos.
 
 Implicación: revisar permisos y aislamiento antes de cualquier actualización/uso en Cybertron. No se actualizó ni ejecutó OpenCode. Estado: documentado, evaluación local pendiente.
+
+
+## Qwen Code v0.36.0 — revisión documental (01-01-2027)
+
+Repositorio tercero verificado: https://github.com/QwenLM/qwen-code. Release oficial v0.36.0 publicada 01-01-2027: https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0. Cambios: controles de esfuerzo de razonamiento en sesiones gestionadas; aprobación para comandos shell de solo lectura con opciones no reconocidas o lecturas fuera del workspace/directorios de producto; Shells/Monitors de fondo persistentes en Workers externos. Incluye controles de permisos y rutas. Estado: DOCUMENTADO; no se instaló ni ejecutó. Antes de adoptar, revisar permisos, sesiones gestionadas, ejecución de herramientas y costes del modelo/proveedor.
