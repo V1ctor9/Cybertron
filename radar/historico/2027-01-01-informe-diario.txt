@@ -1,0 +1,125 @@
+RADAR TECNOLÓGICO DE CYBERTRON
+Fecha: 2027-01-01 (corte 08:40, Colombia)
+
+A. RESUMEN EJECUTIVO
+Novedades nuevas desde el informe del 31-12:
+1. llama.cpp publicó la versión estable v1.3.0 el 31-12-2026 y un pre-release b13880 el 01-01-2027.
+2. Qwen Code publicó v0.36.0 el 01-01-2027. La release endurece aprobaciones de shell de solo lectura fuera del workspace y agrega controles de esfuerzo de razonamiento; mantiene trabajos de fondo en Workers externos.
+3. La ficha de Qwen3-0.6B-GGUF confirma tamaños Q4_0 429 MB, Q8_0 805 MB y BF16/F16 1,51 GB. La página GGUF presenta una etiqueta de 0,8B, mientras que la ficha fuente Qwen declara 0,6B; conservar discrepancia de metadatos, no cambiar los parámetros de referencia sin verificar arquitectura/embeddings.
+4. OpenUltron mantiene las releases Android 1.0.12-test (29-12) e iOS early (30-12); no se detectó en esta consulta otra release posterior.
+5. UPME conserva el tablero FNCER actualizado 24-12-2026. GEDI mantiene tabla de disponibilidad con corte 28-10-2026; no es una actualización nueva de enero.
+
+No se instaló, ejecutó ni descargó software/modelos. No se realizó análisis geoespacial. No se detectaron anomalías arqueológicas propias. No se publicaron contenidos ni se modificaron cuentas.
+
+B. NOVEDADES VERIFICADAS
+
+1) ALFRED — LLAMA.CPP v1.3.0
+Repositorio tercero confirmado: https://github.com/ggml-org/llama.cpp
+Release estable v1.3.0 publicada 31-12-2026, commit corto f1abd29. Incluye soporte de nuevos modelos, mejoras de caché MoE, ajuste automático de memoria, caché persistente de prompts y nuevas APIs multimodales/servidor. El release lista builds Windows x64 CPU y OpenVINO; ello confirma artefactos de plataforma, no aceleración disponible en el PC del usuario.
+El 01-01-2027 aparece b13880 como pre-release, commit corto 2836c22. Es canal preliminar; no candidato para instalar en el equipo sin pruebas y autorización.
+Fuente primaria: https://github.com/ggml-org/llama.cpp/releases
+Contraste: listado de releases consultado el 01-01-2027; no se ejecutó benchmark.
+Licencia: MIT (repositorio). Coste de software: gratuito; hardware/consumo no evaluado.
+Utilidad: mantiene llama.cpp como motor candidato de baja dependencia y control directo de GGUF. Para Alfred priorizar release estable, no pre-release.
+Estado: DOCUMENTADO; compatibilidad/rendimiento local PENDIENTES.
+
+2) ALFRED — QWEN3-0.6B GGUF: TAMAÑOS Y METADATOS
+Model card fuente: https://huggingface.co/Qwen/Qwen3-0.6B-GGUF
+Conversión GGUF: https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF
+La ficha fuente Qwen declara 0,6B parámetros, contexto 32.768, Apache-2.0 y soporte multilingüe/instrucciones/uso de herramientas. El repositorio GGUF muestra Q4_0 429 MB, Q8_0 805 MB y BF16/F16 1,51 GB. El modelo GGUF de ggml-org aparece con etiqueta 0,8B en su metadata; se registra discrepancia de representación entre ficha fuente y ficha convertida.
+No confundir peso en disco con RAM total: faltan caché KV, contexto activo, runtime, memoria de Windows y procesos de Alfred. El soporte de tool calling descrito por la familia/model card no garantiza fiabilidad con el framework OpenUltron ni en español real.
+La página incluye instalación mediante WinGet y ejecución llama.cpp/Ollama, pero Cybertron no ejecutó esos comandos.
+Licencia: Apache-2.0. Coste: pesos publicados gratuitamente; cuota/hosting de terceros no necesario si se ejecuta offline tras obtener artefactos.
+Estado: DOCUMENTADO; rendimiento, RAM real y español práctico PENDIENTES.
+
+3) QWEN CODE v0.36.0
+Repositorio tercero verificado por GitHub connector: https://github.com/QwenLM/qwen-code
+Release oficial: https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0
+Publicación: 01-01-2027, 07:03 UTC. Añade controles de esfuerzo de razonamiento en sesiones gestionadas; pide aprobación para comandos shell aparentemente de solo lectura si usan opciones no reconocidas o leen fuera de workspace/directorios de producto; habilita Shells y Monitors de fondo en Workers externos, con persistencia tras reinicios. Incluye mejoras de sesiones, permisos y rutas de trabajo.
+Licencia del proyecto: Apache-2.0 (verificar la versión/tag antes de adopción). El uso del agente puede implicar proveedor/modelo con costes separados; no asumir que el software abierto implica inferencia gratuita.
+Utilidad Cybertron: referencia para diseño de permisos y control de herramientas, no una recomendación de instalar. Es un agente de desarrollo con superficie de ejecución y sesiones gestionadas; no confundir con modelo LLM local pequeño.
+Estado: DOCUMENTADO; evaluación de seguridad/configuración PENDIENTE.
+
+4) OPENULTRON
+Repositorio tercero: https://github.com/codeWithNitish01/OpenUltron
+Releases: https://github.com/codeWithNitish01/OpenUltron/releases
+Sin release posterior comprobada desde Android 1.0.12-test (29-12) e iOS early (30-12). En GitHub se observan PRs recientes de 31-12 y 01-01, entre ellos cambios Android, correcciones del brain server y mejoras de scheduler; PR abierto no equivale a release integrada.
+Estado: revisión de cambios/PRs pendiente; no afirmar que están incluidos en el tag estable. La auditoría diferencial del tag 1.0.12 sigue abierta.
+
+5) OPENCode v2.7.0
+Changelog oficial: https://opencode.ai/changelog
+Publicado 29-12-2026. Sin novedad posterior comprobada en esta búsqueda. Mantener la observación de que execute está habilitado por defecto en explore y revisar permisos antes de actualizar. No se actualizó el cliente.
+
+6) ARQUEOLOGÍA PREDICTIVA — COBERTURA DE DATOS
+ICANH Geovisor: https://www.icanh.gov.co/sobre-nosotros/subdireccion-de-gestion-del-patrimonio/proyectos/geovisor-icanh
+Tutorial oficial (09-02-2026): https://www.icanh.gov.co/prensa/actualidad-icanh/icanh-invita-a-consultar-el-tutorial-del-geovisor-para-la-gestion-del-patrimonio-arqueologico-de-colombia
+NASA ATL08: https://icesat-2.gsfc.nasa.gov/science/data-products
+GEDI productos y disponibilidad (tabla actualizada 28-10-2026): https://gedi.umd.edu/data/products/
+El ICANH documenta capas de sitios arqueológicos registrados, áreas protegidas, parques, investigaciones y arqueología preventiva. ATL08 ofrece alturas de terreno/vegetación a lo largo de trayectorias; GEDI usa huellas orbitales discretas. No son LiDAR aerotransportado continuo.
+La tabla GEDI consultada indica L1B/L2A V003 público hasta MW343 (09-07-2025) y datos entregados hasta MW375 (18-02-2026) todavía no públicos en la tabla; L2B V003 entregado hasta MW367 (24-12-2025). Es información de disponibilidad, no prueba de cobertura sobre zonas arqueológicas colombianas.
+Estado: MDT San José del Guaviare localizado; cobertura La Lindosa/Cerro Azul NO COMPROBADA; área procesada 0 ha; anomalías propias 0; candidatos contrastados 0; falsos positivos descartados 0. No se consultaron intersecciones espaciales ni se descargaron datos.
+
+7) ATLAS — UPME
+Tablero oficial: https://www.upme.gov.co/simec/seguimiento-fncer/
+Corte de datos publicado en tablero: 24-12-2026. La página consultada muestra 5.522,84 MW de capacidad instalada total FNCER; 4.497,64 MW en operación y 1.025,20 MW en pruebas. El indicador solar y eólico combinado muestra 5,52 GW y 21,86% de la capacidad instalada indicada. No confundir potencia instalada con energía generada. Para Atlas se mantiene solar/eólica separado de hidráulica/PCH.
+No hay actualización fechada el 01-01 que justifique cambiar los valores anteriores.
+
+8) YOUTUBE, UAP, ANTICITERA, MATERIALS, CORPORATE, OJO DE DIOS
+YouTube: política oficial de divulgación de IA realista/alteraciones significativas: https://support.google.com/youtube/answer/14328491?hl=es-419. La revisión humana antes de publicar/programar sigue siendo obligatoria. No se generó contenido.
+UAP: AARO mantiene su FY2025 Consolidated Annual Report añadido 20-07-2026: https://www.aaro.mil/Congressional-Press-Products/. Sin informe posterior identificado en esta búsqueda; no identificado no implica extraterrestre.
+Anticitera: no se identificó artículo primario posterior al trabajo sobre b1 publicado 28-02-2026: https://doi.org/10.3390/heritage9030095. Se conserva como interpretación académica, no consenso.
+Materials: no hay nueva evidencia contrastada para atribuir reservas al Valle del Cauca.
+Corporate Intelligence: no se verificó una convocatoria concreta nueva de interés y requisitos completos para Cybertron.
+Ojo de Dios: no se pidió MAP_KEY ni se conectó FIRMS; sin integración ni alertas probadas.
+Ciencia: sin nueva publicación primaria suficientemente contrastada en esta ejecución.
+
+C. CONTINUIDAD POR PROYECTO
+- Alfred: auditoría diferencial OpenUltron 1.0.12; contrastar Qwen3-0.6B y LFM2.5-350M en protocolo común; evaluar llama.cpp v1.3.0 estable y build Windows CPU/OpenVINO documentalmente.
+- Software/AI Manager: analizar permisos de Qwen Code 0.36.0 y OpenCode 2.7.0; no actualizar ni ampliar permisos.
+- Arqueología: siguiente paso es comprobar huellas GEDI/ATL08 y extensión real de MDT/DEM sobre polígonos generales no sensibles. Ningún procesamiento ni descubrimiento propio.
+- Atlas: mantener tablero UPME como referencia y avanzar a proyectos individuales eólicos/solares con estado oficial.
+- Ojo de Dios: FIRMS permanece pendiente de credencial y autorización; trabajo documental puede continuar.
+- Anticitera: contraste de relaciones b1 con reconstrucciones rivales, sin fijar cotas de fabricación.
+- YouTube: guiones, voz, imágenes y vídeos requieren aprobación humana; revisar etiqueta de IA según cada contenido.
+- Materials/Corporate/Research Lab: sin cambio verificado relevante; mantener backlog y separar indicios, recursos, reservas y contratos.
+- UAP: continuar clasificación de archivos oficiales; no presentar hipótesis como hechos.
+
+D. CAPACIDAD, CUOTAS Y PERMISOS (comprobación 01-01-2027, 08:40 Colombia)
+Web pública: ejecutada; fuentes públicas consultadas.
+GitHub conectado: lectura y escritura disponibles en esta ejecución; se usará solo rama research/catalogo-open-source y documentación. Sin cambios en main/código/workflows.
+GitLab/Codeberg: no comprobación exhaustiva.
+ChatGPT/OpenAI: búsqueda web y conector GitHub observados disponibles. Cuota personal no verificable; ventanas de reinicio desconocidas. No asumir saldo ilimitado.
+Codex/OpenCode, voz, imagen y vídeo: cuotas personales no verificables; no se gastaron créditos.
+FIRMS MAP_KEY: no solicitada; saldo desconocido; no se usó.
+Datos geoespaciales: consulta de cobertura y procesamiento no ejecutados; no se descargó nada.
+Modelos locales: documentación consultada; sin instalación, descarga ni prueba.
+Permisos de escritura GitHub: la escritura del archivo diario requiere autorización dada por la instrucción permanente del usuario; no se tocaron archivos de código.
+
+Automatización Radar tecnológico diario: la tarea guardada aparece habilitada/activa; última ejecución registrada 31-12-2026 13:50:47 UTC. La ejecución actual no se puede certificar como completada desde el registro de estado consultado. La programación activa no garantiza que el informe se haya entregado o archivado.
+
+E. TAREAS PRIORIZADAS
+P1 Alfred (asistente): revisión diferencial de OpenUltron 1.0.12 y PRs recientes; confirmar qué cambios entraron realmente al tag y revisar rutas de historial/sync/telemetría.
+P1 Alfred (asistente): preparar matriz comparativa LFM2.5-350M vs Qwen3-0.6B GGUF vs llama.cpp v1.3.0, incluyendo RAM total y protocolo de español. Pruebas locales requieren autorización y datos de CPU.
+P1 Arqueología (asistente): matriz de cobertura orbital y cartográfica por áreas generales; requiere consultas espaciales específicas, sin descarga masiva.
+P1 Seguridad (asistente): documentar controles de Qwen Code 0.36.0/OpenCode 2.7.0 y matriz de permisos. Sin actualizar.
+P2 Atlas (asistente): identificar proyectos solares/eólicos individuales con fuentes oficiales y estados separados.
+
+F. PENDIENTES DEL USUARIO
+ALFRED-PC-CPU — Pendiente, prioridad alta. Facilitar CPU exacta y versión/build de Windows. Motivo: sin ello no se puede seleccionar binario ni interpretar rendimiento.
+SEMILLITAS-VOZ — Pendiente, prioridad media. Entregar muestra de voz infantil acordada; recepción no confirmada.
+CYB-SOCIAL-14 — Estado no verificable. Crear personalmente las cuentas aún no creadas y luego conceder accesos autorizados. Objetivo: 14 canales YouTube y 56 perfiles/páginas sociales (Instagram, página Facebook, TikTok, Pinterest). No afirmar que ninguna cuenta individual existe sin confirmación.
+No se convierten tareas del asistente en tareas manuales del usuario. Máximo tres pendientes manuales principales; los restantes permanecen en backlog.
+
+G. REPOSITORIOS Y PROPIEDAD
+Repositorios externos verificados: ggml-org/llama.cpp, QwenLM/qwen-code, codeWithNitish01/OpenUltron, anomalyco/opencode. No pertenecen a V1ctor9. Repositorio propio V1ctor9/Cybertron se usa solo para archivo del Radar, no como candidato externo.
+No se clonó, instaló ni ejecutó ningún repositorio. No se modificó código, rama main, CI/CD, secretos ni configuraciones.
+
+H. RESULTADOS NEGATIVOS Y MÉTRICAS ARQUEOLÓGICAS
+No se comprobó cobertura espacial en La Lindosa/Cerro Azul.
+Áreas procesadas: 0 ha.
+Anomalías propias: 0.
+Candidatos contrastados: 0.
+Falsos positivos descartados: 0.
+No se puede atribuir a Cybertron ningún descubrimiento publicado por terceros.
+
+FIN DEL INFORME
