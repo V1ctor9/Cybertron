@@ -1,6 +1,6 @@
 # Radar Tecnológico de Cybertron
 
-**Corte documental:** 30 de diciembre de 2026 (informe diario TXT archivado y verificado)  
+**Corte documental:** 1 de enero de 2027 (informe diario TXT archivado y verificado)  
 **Repositorio:** V1ctor9/Cybertron  
 **Rama:** research/catalogo-open-source  
 **Estado:** histórico diario actualizado; investigación documental. Sin análisis geoespacial propio ejecutado en esta fecha.
@@ -86,3 +86,10 @@ GitHub es el inventario documental central. GitLab queda reservado para expedien
 - OpenUltron iOS early-access (30-12) y Android 1.0.12-test (29-12); OpenCode v2.7.0 (29-12); formatos OpenVINO/ONNX de LFM2.5-350M; Geovisor ICANH/ATL08; UPME FNCER actualizado 24-12; AARO FY2025.
 - Arqueología: cobertura de La Lindosa/Cerro Azul no comprobada; área procesada 0 ha; anomalías propias 0; candidatos contrastados 0.
 - Alfred: benchmark local y CPU/build Windows pendientes; no se instaló ni ejecutó software.
+
+
+## Informe diario — 01-01-2027
+- [Radar tecnológico 2027-01-01](historico/2027-01-01-informe-diario.txt)
+- Novedades: llama.cpp v1.3.0 estable (31-12) y b13880 pre-release (01-01); Qwen Code v0.36.0 (01-01); metadatos Qwen3-0.6B GGUF; revisión de OpenUltron PRs/release; UPME/ICESat-2/GEDI/ICANH sin nueva cobertura territorial comprobada.
+- Arqueología predictiva: La Lindosa/Cerro Azul sin cobertura comprobada; área procesada 0 ha; anomalías propias 0.
+- Alfred: CPU/build Windows y benchmark siguen pendientes; no se instaló ni descargó software.
