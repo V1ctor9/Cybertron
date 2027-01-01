@@ -207,3 +207,11 @@ Shortlist vigente: Qwen3-0.6B GGUF (baseline), LFM2.5-350M (nuevo candidato), Sm
 - La model card LFM2.5-350M lista además ONNX y OpenVINO, junto con GGUF/llama.cpp, MLX y formato nativo: https://huggingface.co/LiquidAI/LFM2.5-350M. OpenVINO es relevante para evaluar CPU/Intel integrada, pero no se ha probado aceleración en el equipo Cybertron.
 - La ficha declara español, 350M y contexto 32.768. La medición publicada de 313 tok/s es en CPU AMD y no predice rendimiento Intel. Archivo de pesos no equivale a RAM total.
 - Estado: documentado; rendimiento local, calidad de español, tool calling, RAM total y privacidad end-to-end pendientes. Nada descargado ni ejecutado.
+
+
+## Actualización documental — llama.cpp v1.3.0 y Qwen3-0.6B GGUF (01-01-2027)
+
+- Repositorio tercero llama.cpp: https://github.com/ggml-org/llama.cpp. Release estable v1.3.0 publicada 31-12-2026; release page: https://github.com/ggml-org/llama.cpp/releases. Incluye builds Windows x64 CPU y OpenVINO; esto no garantiza aceleración ni rendimiento en el PC Cybertron. Pre-release b13880 aparece el 01-01-2027; no se recomienda como base inicial de evaluación estable.
+- Qwen3-0.6B fuente: https://huggingface.co/Qwen/Qwen3-0.6B-GGUF. Conversión GGUF: https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF. Tamaños publicados por la conversión: Q4_0 429 MB, Q8_0 805 MB, BF16/F16 1,51 GB. La ficha Qwen declara 0,6B parámetros; la ficha convertida muestra 0,8B en el resumen de metadata. Registrar discrepancia sin alterar el dato fuente. Apache-2.0 declarado por Qwen.
+- No confundir tamaño de archivo con RAM total; siguen pendientes CPU exacta, memoria libre, caché KV, runtime y medición en equipo real.
+- Estado: DOCUMENTADO; ninguna descarga, instalación ni prueba realizada.
